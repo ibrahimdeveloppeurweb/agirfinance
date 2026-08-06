@@ -1,0 +1,21 @@
+/* Custom timeline styling */
+.custom-timeline {
+  position: relative;
+  padding-left: 15px;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 29px; /* Centered relative to the 30px icon + 15px padding */
+    width: 2px;
+    background: #e8ebf1;
+    z-index: 0;
+  }
+  
+  .custom-timeline-item {
+    position: relative;
+    z-index: 1;
+  }
+}

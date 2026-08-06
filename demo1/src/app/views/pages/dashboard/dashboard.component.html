@@ -1,0 +1,466 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Tableau de Bord Global</h4>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <div class="input-group w-200px me-2 mb-2 mb-md-0">
+      <button class="btn btn-outline-primary btn-icon calendar" type="button" (click)="d.toggle()">
+        <i data-feather="calendar" appFeatherIcon></i>
+      </button>
+      <input class="form-control border-primary bg-transparent" placeholder="yyyy-mm-dd"
+          name="dp" [(ngModel)]="currentDate" ngbDatepicker #d="ngbDatepicker">
+    </div>
+    <button type="button" class="btn btn-outline-primary btn-icon-text me-2 mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="printer" appFeatherIcon></i>
+      Imprimer
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="download-cloud" appFeatherIcon></i>
+      Télécharger le Rapport
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-xl-12 stretch-card">
+    <div class="row flex-grow-1">
+      <div class="col-md-4 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h6 class="card-title mb-0">Nouveaux Clients (KYC)</h6>
+              <div ngbDropdown class="mb-2">
+                <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton">
+                  <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+                </a>
+                <div ngbDropdownMenu aria-labelledby="dropdownMenuButton">
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 col-md-12 col-xl-5">
+                <h3 class="mb-2">3,897</h3>
+                <div class="d-flex align-items-baseline">
+                  <p class="text-success">
+                    <span>+3.3%</span>
+                    <i data-feather="arrow-up" appFeatherIcon class="icon-sm mb-1"></i>
+                  </p>
+                </div>
+              </div>
+              <div class="col-6 col-md-12 col-xl-7">
+                <div class="mt-md-3 mt-xl-0">
+                  <apx-chart
+                    [series]="customersChartOptions.series"
+                    [chart]="customersChartOptions.chart"
+                    [colors]="customersChartOptions.colors"
+                    [xaxis]="customersChartOptions.xaxis"
+                    [stroke]="customersChartOptions.stroke"
+                    [markers]="customersChartOptions.markers"
+                  ></apx-chart>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h6 class="card-title mb-0">Volume Transactions</h6>
+              <div ngbDropdown class="mb-2">
+                <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton1">
+                  <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+                </a>
+                <div ngbDropdownMenu aria-labelledby="dropdownMenuButton1">
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 col-md-12 col-xl-5">
+                <h3 class="mb-2">35,084</h3>
+                <div class="d-flex align-items-baseline">
+                  <p class="text-danger">
+                    <span>-2.8%</span>
+                    <i data-feather="arrow-down" appFeatherIcon class="icon-sm mb-1"></i>
+                  </p>
+                </div>
+              </div>
+              <div class="col-6 col-md-12 col-xl-7">
+                <div class="mt-md-3 mt-xl-0">
+                  <apx-chart
+                    [series]="ordersChartOptions.series"
+                    [chart]="ordersChartOptions.chart"
+                    [colors]="ordersChartOptions.colors"
+                    [plotOptions]="ordersChartOptions.plotOptions"
+                    [xaxis]="ordersChartOptions.xaxis"
+                  ></apx-chart>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h6 class="card-title mb-0">Taux de Recouvrement</h6>
+              <div ngbDropdown class="mb-2">
+                <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton2">
+                  <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+                </a>
+                <div ngbDropdownMenu aria-labelledby="dropdownMenuButton2">
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+                  <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 col-md-12 col-xl-5">
+                <h3 class="mb-2">89.87%</h3>
+                <div class="d-flex align-items-baseline">
+                  <p class="text-success">
+                    <span>+2.8%</span>
+                    <i data-feather="arrow-up" appFeatherIcon class="icon-sm mb-1"></i>
+                  </p>
+                </div>
+              </div>
+              <div class="col-6 col-md-12 col-xl-7">
+                <div class="mt-md-3 mt-xl-0">
+                  <apx-chart
+                    [series]="growthChartOptions.series"
+                    [chart]="growthChartOptions.chart"
+                    [colors]="growthChartOptions.colors"
+                    [xaxis]="growthChartOptions.xaxis"
+                    [stroke]="growthChartOptions.stroke"
+                    [markers]="growthChartOptions.markers"
+                  ></apx-chart>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> <!-- row -->
+
+<div class="row">
+  <div class="col-12 col-xl-12 grid-margin stretch-card">
+    <div class="card overflow-hidden">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-4 mb-md-3">
+          <h6 class="card-title mb-0">Flux Financiers Globaux</h6>
+          <div ngbDropdown>
+            <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton3">
+              <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownMenuButton3">
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="row align-items-start">
+          <div class="col-md-7">
+            <p class="text-secondary fs-13px mb-3 mb-md-0">Aperçu global des flux financiers (Dépôts vs Retraits) traités par la plateforme AGIR Finance sur la période donnée.</p>
+          </div>
+          <div class="col-md-5 d-flex justify-content-md-end">
+            <div class="btn-group mb-3 mb-md-0" role="group" aria-label="Basic example">
+              <button type="button" class="btn btn-outline-primary">Aujourd'hui</button>
+              <button type="button" class="btn btn-outline-primary d-none d-md-block">Semaine</button>
+              <button type="button" class="btn btn-primary">Mois</button>
+              <button type="button" class="btn btn-outline-primary">Année</button>
+            </div>
+          </div>
+        </div>
+        <div class="flot-wrapper">
+          <apx-chart
+            [series]="revenueChartOptions.series"
+            [chart]="revenueChartOptions.chart"
+            [colors]="revenueChartOptions.colors"
+            [grid]="revenueChartOptions.grid"
+            [xaxis]="revenueChartOptions.xaxis"
+            [yaxis]="revenueChartOptions.yaxis"
+            [markers]="revenueChartOptions.markers"
+            [stroke]="revenueChartOptions.stroke"
+          ></apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> <!-- row -->
+
+<div class="row">
+  <div class="col-lg-7 col-xl-8 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h6 class="card-title mb-0">Octrois de Crédits par mois</h6>
+          <div ngbDropdown class="mb-2">
+            <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton4">
+              <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownMenuButton4">
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="text-secondary">Volume total des crédits décaissés sur chaque mois par les différentes agences et franchisés.</p>
+        <apx-chart
+          [series]="monthlySalesChartOptions.series"
+          [chart]="monthlySalesChartOptions.chart"
+          [colors]="monthlySalesChartOptions.colors"
+          [fill]="monthlySalesChartOptions.fill"
+          [grid]="monthlySalesChartOptions.grid"
+          [xaxis]="monthlySalesChartOptions.xaxis"
+          [yaxis]="monthlySalesChartOptions.yaxis"
+          [legend]="monthlySalesChartOptions.legend"
+          [stroke]="monthlySalesChartOptions.stroke"
+          [dataLabels]="monthlySalesChartOptions.dataLabels"
+          [plotOptions]="monthlySalesChartOptions.plotOptions"
+        ></apx-chart>
+      </div> 
+    </div>
+  </div>
+  <div class="col-lg-5 col-xl-4 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h6 class="card-title mb-0">Santé du Portefeuille Crédit</h6>
+          <div ngbDropdown class="mb-2">
+            <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton5">
+              <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownMenuButton5">
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+            </div>
+          </div>
+        </div>
+        <apx-chart
+          [series]="cloudStorageChartOptions.series"
+          [chart]="cloudStorageChartOptions.chart"
+          [colors]="cloudStorageChartOptions.colors"
+          [plotOptions]="cloudStorageChartOptions.plotOptions"
+          [fill]="cloudStorageChartOptions.fill"
+          [stroke]="cloudStorageChartOptions.stroke"
+          [labels]="cloudStorageChartOptions.labels"
+        ></apx-chart>
+        <div class="row mb-3">
+          <div class="col-6 d-flex justify-content-end">
+            <div>
+              <label class="d-flex align-items-center justify-content-end fs-10px text-uppercase fw-bold">Total Octroyé <span class="p-1 ms-1 rounded-circle bg-secondary"></span></label>
+              <h5 class="fw-bolder mb-0 text-end">8.5 M</h5>
+            </div>
+          </div>
+          <div class="col-6">
+            <div>
+              <label class="d-flex align-items-center fs-10px text-uppercase fw-bold"><span class="p-1 me-1 rounded-circle bg-primary"></span> Performants</label>
+              <h5 class="fw-bolder mb-0">8.0 M</h5>
+            </div>
+          </div>
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-primary">Voir les impayés (NPL)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> <!-- row -->
+
+<div class="row">
+  <div class="col-lg-5 col-xl-4 grid-margin grid-margin-lg-0 stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h6 class="card-title mb-0">Demandes de Crédit à valider</h6>
+          <div ngbDropdown class="mb-2">
+            <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton6">
+              <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownMenuButton6">
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-column">
+          <a href="" (click)="false" class="d-flex align-items-center border-bottom pb-3">
+            <div class="me-3">
+              <div class="bg-primary text-white d-flex align-items-center justify-content-center rounded-circle w-35px h-35px">AK</div>
+            </div>
+            <div class="w-100">
+              <div class="d-flex justify-content-between">
+                <h6 class="text-body mb-2">Amadou K.</h6>
+                <p class="text-secondary fs-12px">Il y a 2h</p>
+              </div>
+              <p class="text-secondary fs-13px fw-bold text-success">Crédit Équipement : 1,500,000 XOF</p>
+            </div>
+          </a>
+          <a href="" (click)="false" class="d-flex align-items-center border-bottom py-3">
+            <div class="me-3">
+              <div class="bg-danger text-white d-flex align-items-center justify-content-center rounded-circle w-35px h-35px">MJ</div>
+            </div>
+            <div class="w-100">
+              <div class="d-flex justify-content-between">
+                <h6 class="text-body mb-2">Marie Jeanne (PME)</h6>
+                <p class="text-secondary fs-12px">Il y a 5h</p>
+              </div>
+              <p class="text-secondary fs-13px fw-bold text-success">Fonds de Roulement : 5,000,000 XOF</p>
+            </div>
+          </a>
+          <a href="" (click)="false" class="d-flex align-items-center border-bottom py-3">
+            <div class="me-3">
+              <div class="bg-info text-white d-flex align-items-center justify-content-center rounded-circle w-35px h-35px">TS</div>
+            </div>
+            <div class="w-100">
+              <div class="d-flex justify-content-between">
+                <h6 class="text-body mb-2">Tontine Solidarité+</h6>
+                <p class="text-secondary fs-12px">Hier</p>
+              </div>
+              <p class="text-secondary fs-13px fw-bold text-success">Crédit de Groupe : 500,000 XOF</p>
+            </div>
+          </a>
+          <a href="" (click)="false" class="d-flex align-items-center border-bottom py-3">
+            <div class="me-3">
+              <div class="bg-warning text-white d-flex align-items-center justify-content-center rounded-circle w-35px h-35px">AB</div>
+            </div>
+            <div class="w-100">
+              <div class="d-flex justify-content-between">
+                <h6 class="text-body mb-2">Ali Bamba</h6>
+                <p class="text-secondary fs-12px">Hier</p>
+              </div>
+              <p class="text-secondary fs-13px fw-bold text-success">Prêt Personnel : 250,000 XOF</p>
+            </div>
+          </a>
+          <a href="" (click)="false" class="d-flex align-items-center border-bottom py-3">
+            <div class="me-3">
+              <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded-circle w-35px h-35px">CD</div>
+            </div>
+            <div class="w-100">
+              <div class="d-flex justify-content-between">
+                <h6 class="text-body mb-2">Coopérative Daloa</h6>
+                <p class="text-secondary fs-12px">21 Jui</p>
+              </div>
+              <p class="text-secondary fs-13px fw-bold text-success">Crédit Agricole : 10,000,000 XOF</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7 col-xl-8 stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h6 class="card-title mb-0">Performance des Franchisés</h6>
+          <div ngbDropdown class="mb-2">
+            <a class="no-dropdown-toggle-icon" ngbDropdownToggle id="dropdownMenuButton7">
+              <i class="icon-lg text-secondary pb-3px" data-feather="more-horizontal" appFeatherIcon></i>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownMenuButton7">
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="eye" appFeatherIcon class="icon-sm me-2"></i> <span class="">Voir</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="edit-2" appFeatherIcon class="icon-sm me-2"></i> <span class="">Modifier</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="trash" appFeatherIcon class="icon-sm me-2"></i> <span class="">Supprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="printer" appFeatherIcon class="icon-sm me-2"></i> <span class="">Imprimer</span></a>
+              <a ngbDropdownItem class="d-flex align-items-center" href="" (click)="false"><i data-feather="download" appFeatherIcon class="icon-sm me-2"></i> <span class="">Télécharger</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="pt-0">#</th>
+                <th class="pt-0">Franchisé (Agent)</th>
+                <th class="pt-0">Localisation</th>
+                <th class="pt-0">Dernière Activité</th>
+                <th class="pt-0">Statut Réseau</th>
+                <th class="pt-0">Superviseur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Point Kiosque Plateau</td>
+                <td>Abidjan, Plateau</td>
+                <td>23/07/2026 10:45</td>
+                <td><span class="badge bg-success">En ligne</span></td>
+                <td>Amadou K.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Pharmacie Santé+</td>
+                <td>Bouaké, Centre</td>
+                <td>23/07/2026 09:30</td>
+                <td><span class="badge bg-success">En ligne</span></td>
+                <td>Jean-Marc D.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Boutique Alimata</td>
+                <td>San Pédro</td>
+                <td>22/07/2026 18:00</td>
+                <td><span class="badge bg-danger">Hors Ligne</span></td>
+                <td>Fatou S.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Station Service Total</td>
+                <td>Yamoussoukro</td>
+                <td>23/07/2026 11:15</td>
+                <td><span class="badge bg-warning">En maintenance</span>
+                </td>
+                <td>Ali B.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Kiosque Orange Money</td>
+                <td>Korhogo</td>
+                <td>21/07/2026 14:20</td>
+                <td><span class="badge bg-danger text-white">Inactif</span></td>
+                <td>Amadou K.</td>
+              </tr>
+              <tr>
+                <td class="border-bottom">6</td>
+                <td class="border-bottom">Supermarché King Cash</td>
+                <td class="border-bottom">Abidjan, Cocody</td>
+                <td class="border-bottom">23/07/2026 12:00</td>
+                <td class="border-bottom"><span class="badge bg-success">En ligne</span></td>
+                <td class="border-bottom">Fatou S.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div> 
+    </div>
+  </div>
+</div> <!-- row -->

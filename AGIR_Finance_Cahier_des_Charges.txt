@@ -1,0 +1,235 @@
+CAHIER DES CHARGES ENRICHI
+PLATEFORME FINTECH INCLUSIVE — AGIR FINANCE S.A.
+Intégration du modèle de banque inclusive « Equity Bank / James Mwangi » — Frais transparents, agents bancaires, caution morale et crédit de groupe
+Institution de Microfinance agréée BCEAO/UEMOA — Abidjan, Côte d'Ivoire
+Document de travail — Version enrichie
+
+SOMMAIRE
+0. Préambule — Source d'enrichissement	3
+1. Contexte & Objectifs (enrichis)	3
+2. Vision d'inclusion sociale totale	3
+3. Synthèse des 4 enseignements clés du modèle analysé	4
+4. Modules fonctionnels (9 modules)	6
+5. Volet franchisation — renforcé par le modèle « agent bancaire »	8
+6. Segmentation & parcours par couche sociale	8
+7. Architecture technique & conformité (enrichie)	10
+8. Gouvernance opérationnelle de la caution morale et du crédit de groupe	10
+9. Planning, livrables et phasage (enrichi)	11
+10. Facteurs clés de succès & recommandations	12
+11. Conclusion	12
+
+0. PRÉAMBULE — SOURCE D'ENRICHISSEMENT
+Ce document enrichit le cahier des charges initial de la plateforme FinTech d'AGIR Finance S.A. à partir de l'analyse d'un témoignage bancaire portant sur la transformation d'Equity Bank au Kenya, pilotée par son promoteur James Mwangi. Partie d'une coopérative agricole classée 54ᵉ banque du pays, Equity Bank est devenue la première banque d'Afrique de l'Est, passant d'un bilan d'environ 200 millions à plus de 14 milliards de dollars.
+La thèse centrale de ce témoignage est simple : les grandes banques internationales appliquent des ratios et des critères pensés ailleurs, qui ne correspondent pas toujours aux réalités africaines (économie informelle, absence de titres fonciers pour les femmes, activités saisonnières, faible bancarisation). Les acteurs bancaires africains, en comprenant ces réalités, peuvent construire des mécanismes de confiance et d'inclusion difficilement réplicables par les grandes banques internationales. C'est cette logique que nous proposons d'intégrer à AGIR Finance, pour que la plateforme profite réellement à toutes les couches sociales — des femmes commerçantes de zones rurales aux agents boutiquiers, en passant par les salariés urbains et les PME.
+1. CONTEXTE & OBJECTIFS (ENRICHIS)
+AGIR Finance S.A., IMF agréée BCEAO/UEMOA, lance sa transformation digitale avec une plateforme FinTech complète permettant à ses clients d'accéder à l'ensemble de ses services financiers depuis un smartphone ou le web, 24h/24 — tout en étendant son réseau sur tout le territoire via un modèle de franchisation.
+Objectif complémentaire assumé dans cette version enrichie : faire de l'inclusion financière totale un critère de conception à part entière, et non un simple effet secondaire. Chaque module, chaque écran, chaque règle de scoring doit être pensé pour intégrer les personnes aujourd'hui exclues du système bancaire classique : femmes sans garantie foncière, commerçants informels, agriculteurs, jeunes sans historique bancaire, populations rurales éloignées des agences.
+1.1 Objectifs stratégiques mis à jour
+	•	Digitaliser 100% du parcours client tout en gardant un point d'entrée humain de proximité (agent bancaire) pour les publics peu digitalisés.
+	•	Supprimer tout frais caché ou peu compréhensible (frais de tenue de compte) pour restaurer la confiance, en particulier chez les clients à faibles revenus.
+	•	Remplacer la seule garantie matérielle par des mécanismes de confiance communautaire (caution morale, groupes de remboursement solidaire) pour atteindre les personnes sans collatéral.
+	•	Faire des agents de proximité (boutiquiers, commerçantes, coopératives) de véritables points d'accès bancaires, sous supervision AGIR Finance et conformité BCEAO.
+	•	Construire un système de scoring qui valorise la régularité du comportement financier ET la réputation communautaire, pas uniquement les données financières formelles.
+2. VISION D'INCLUSION SOCIALE TOTALE
+Le principe directeur de cette version enrichie : toute couche sociale doit pouvoir se reconnaître et bénéficier concrètement de la plateforme, dans son quotidien réel. Cela implique de concevoir des parcours différenciés — et non un produit unique « taille unique » qui ne conviendrait qu'aux clients déjà bancarisés.
+2.1 Quatre leviers d'inclusion (issus de l'analyse du modèle étudié)
+	•	Transparence totale — suppression des frais cachés qui érodent la confiance et l'épargne des plus modestes.
+	•	Proximité physique — les agents bancaires (boutiquiers, pharmacies, coopératives) deviennent des points d'accès reconnus, sans heures de fermeture qui pénalisent les clients.
+	•	Garantie de confiance — la caution morale portée par une autorité communautaire reconnue remplace la garantie matérielle absente chez de nombreux clients (notamment les femmes).
+	•	Solidarité financière — le crédit de groupe transforme la pression sociale en mécanisme de discipline de remboursement, réduisant le risque sans exiger de garantie.
+« Ça signifie que tu as maintenant des acteurs bancaires locaux, nationaux, africains qui comprennent les réalités africaines et qui peuvent mieux financer » — reformulation d'un extrait du témoignage analysé, illustrant la thèse d'un modèle bancaire pensé pour les réalités locales.
+3. SYNTHÈSE DES 4 ENSEIGNEMENTS CLÉS DU MODÈLE ANALYSÉ
+Cette section explique, point par point, les mécanismes identifiés dans le témoignage et la manière dont chacun est traduit en fonctionnalité concrète pour AGIR Finance.
+3.1 Enseignement 1 — Supprimer les frais cachés
+Constat : les clients déposaient leur argent et voyaient leur solde diminuer progressivement sans comprendre pourquoi, ce qui détruisait la confiance envers l'institution.
+Traduction pour AGIR Finance : un module de transparence tarifaire totale (section 4, Module 7) où chaque frais est visible, expliqué en langage clair, et où les frais de tenue de compte standards sont supprimés ou strictement plafonnés.
+3.2 Enseignement 2 — Les agents bancaires de proximité
+Constat : les horaires d'ouverture et de fermeture des agences pénalisaient les clients ; la solution a été de transformer des commerçants de quartier en points bancaires, avec l'accord de la banque centrale (statut de licence bancaire secondaire).
+Traduction pour AGIR Finance : le modèle « Agent Point de Service » déjà prévu dans le cahier des charges initial est renforcé et positionné comme pilier central du dispositif d'inclusion, avec extension des horaires, simplicité d'usage, et statut réglementaire clarifié avec la BCEAO.
+3.3 Enseignement 3 — La caution morale communautaire
+Constat : de nombreux emprunteurs, en particulier des femmes, n'ont pas de titre foncier ni de garantie matérielle. La solution observée a consisté à s'appuyer sur une autorité morale reconnue localement, qui accepte de garantir la réputation de l'emprunteur, créant un tri naturel et une pression positive au remboursement.
+Traduction pour AGIR Finance : un module de scoring communautaire numérique (section 4, Module 8) permettant à un référent local reconnu (responsable d'association, leader coopératif, notable communautaire) de se porter garant moral, de façon digitale et traçable, pour un groupe de bénéficiaires.
+3.4 Enseignement 4 — Le crédit de groupe
+Constat : en prêtant à un groupe solidaire plutôt qu'à un individu isolé, le groupe lui-même filtre ses membres et exerce une pression positive au remboursement, réduisant le risque global sans garantie matérielle.
+Traduction pour AGIR Finance : un module de crédit de groupe / tontine digitale solidaire (section 4, Module 9), où les groupes se forment eux-mêmes, valident leurs membres, et remboursent collectivement.
+Résultat rapporté à titre d'illustration de l'impact potentiel de ces principes : une banque passée de la 54ᵉ position nationale à la première place d'Afrique de l'Est en quelques années — sans innovation technologique complexe, mais par une meilleure compréhension des réalités locales.
+
+4. MODULES FONCTIONNELS (9 MODULES — 6 INITIAUX + 3 NOUVEAUX)
+Les 6 modules initiaux sont conservés ; 3 nouveaux modules sont ajoutés pour intégrer les enseignements de la section 3. Les lignes surlignées sont les nouveautés.
+N°
+Module
+Description
+Ajustement / Nouveauté
+1
+Compte Digital
+Ouverture et gestion de compte 100% en ligne, KYC 3 niveaux (OCR + liveness), relevés PDF
+Ajout d'un parcours KYC simplifié « guidé » pour clients non-digitalisés, assisté par l'agent bancaire
+2
+Mobile Money
+Interconnexion Orange Money, MTN, Wave, Moov, rapprochement automatique quotidien
+Inchangé
+3
+Carte Prépayée
+Carte virtuelle & physique VISA/Mastercard, tokenisation PCI-DSS, plafonds et blocage instantané
+Inchangé
+4
+Virement / Transfert
+Transactions internes, Mobile Money, virement bancaire, bénéficiaires enregistrés
+Inchangé
+5
+Tableau de Bord
+Solde temps réel, graphiques dépenses, export CSV/PDF, notifications push
+Ajout d'un mode « lecture simplifiée » (icônes, audio) pour utilisateurs peu lettrés
+6
+Crédit Instantané
+Micro-prêt automatisé par scoring comportemental, octroi < 2 min, contrat PDF signé
+Le scoring comportemental devient un des 3 piliers du score global (voir Module 8)
+7
+Transparence Totale & Zéro Frais Caché
+Affichage clair de tous les frais avant toute opération ; suppression ou plafonnement des frais de tenue de compte
+NOUVEAU — traduit l'enseignement n°1 (ledger fees)
+8
+Scoring Communautaire & Caution Morale Digitale
+Un référent communautaire reconnu (chef, association, coopérative) valide et garantit moralement un groupe de clients
+NOUVEAU — traduit l'enseignement n°3
+9
+Crédit de Groupe / Tontine Digitale Solidaire
+Prêt accordé à un groupe solidaire de 3 à 8 membres, auto-sélection des membres, remboursement collectif suivi en temps réel
+NOUVEAU — traduit l'enseignement n°4
+
+4.7 Détail — Module 7 : Transparence Totale & Zéro Frais Caché
+Fonctionnement point par point :
+	•	Avant toute opération (dépôt, retrait, virement, souscription), l'application affiche un récapitulatif clair : montant, frais exact, solde après opération.
+	•	Suppression des frais de tenue de compte pour le compte simplifié ; plafonnement strict et affiché pour les comptes standard et pro.
+	•	Historique des frais consultable à tout moment, avec explication en langage simple de chaque ligne (pas de jargon bancaire).
+	•	Alerte automatique si un frais inhabituel est sur le point d'être prélevé, avec possibilité d'annuler l'opération avant validation.
+	•	Indicateur « coût réel mensuel » affiché sur le tableau de bord, agrégeant tous les frais payés, pour une transparence cumulée et non plus seulement transaction par transaction.
+4.8 Détail — Module 8 : Scoring Communautaire & Caution Morale Digitale
+Fonctionnement point par point :
+	•	Un référent communautaire (responsable d'association de femmes, leader de coopérative agricole, notable local) peut être enregistré dans la plateforme après vérification par AGIR Finance.
+	•	Ce référent peut « adosser » sa caution morale numérique à un client ou à un groupe de clients qu'il connaît et recommande, via une validation dans l'application ou par SMS/USSD pour les référents non-smartphone.
+	•	La caution morale constitue un des trois piliers du score de crédit global, aux côtés du comportement financier (Module 6) et de l'historique de remboursement en groupe (Module 9).
+	•	En cas d'incident de remboursement, le référent est notifié en priorité — pas pour le sanctionner financièrement, mais pour activer le même ressort social de responsabilisation observé dans le modèle analysé (perte de réputation en cas de mauvaise recommandation répétée).
+	•	Un tableau de bord dédié permet au référent de suivre la performance du groupe qu'il cautionne, avec des indicateurs simples (taux de remboursement, alertes).
+	•	Garde-fou éthique : le mécanisme reste incitatif et non coercitif — aucune sanction sociale, judiciaire ou d'exclusion n'est organisée ou facilitée par la plateforme ; seule la réputation du référent en tant que garant de futures recommandations est affectée.
+4.9 Détail — Module 9 : Crédit de Groupe / Tontine Digitale Solidaire
+Fonctionnement point par point :
+	•	Un client peut créer un groupe solidaire (3 à 8 membres) directement dans l'application, ou rejoindre un groupe existant sur invitation.
+	•	Les membres du groupe valident eux-mêmes l'entrée de nouveaux membres — reproduisant le mécanisme de sélection par les pairs observé dans le modèle analysé, où le groupe refuse les profils jugés peu fiables.
+	•	Chaque membre peut solliciter un micro-crédit individuel, mais le remboursement est suivi au niveau du groupe : un tableau de bord commun affiche la progression collective.
+	•	En cas de retard d'un membre, le groupe est notifié et peut choisir d'appuyer temporairement le remboursement (mécanisme de solidarité optionnel, jamais obligatoire ni automatiquement prélevé sur les autres comptes).
+	•	Un système de « points de groupe » valorise les groupes réguliers, débloquant progressivement des plafonds de crédit plus élevés et des taux préférentiels — incitation positive plutôt que sanction.
+	•	Compatible avec les pratiques de tontine déjà existantes : un groupe de tontine traditionnel peut migrer directement ses règles (cotisation, tour de rôle) vers une version digitale suivie par la plateforme.
+
+5. VOLET FRANCHISATION — RENFORCÉ PAR LE MODÈLE « AGENT BANCAIRE »
+Le cahier des charges initial prévoyait déjà deux modèles de franchise : l'Agent Point de Service et l'Agence Franchisée. Cette version enrichie élève l'Agent Point de Service au rang de pilier stratégique du dispositif d'inclusion, à l'image du rôle joué par les agents bancaires dans le modèle analysé.
+5.1 Statut et fonctionnement de l'Agent Point de Service enrichi
+	•	L'agent (boutiquier, pharmacien, gérant de station, responsable de coopérative) opère sous l'agrément d'AGIR Finance, dans un cadre BCEAO clarifié — équivalent fonctionnel d'une « licence bancaire secondaire ».
+	•	Horaires étendus : contrairement aux agences classiques, l'agent suit ses propres horaires commerciaux (souvent plus larges), supprimant la contrainte d'horaires bancaires évoquée dans le modèle analysé.
+	•	Services couverts : dépôt / retrait Mobile Money, ouverture de compte simplifié, recharge carte, et désormais validation de premier niveau pour l'inscription à un groupe de crédit solidaire (Module 9).
+	•	Rémunération à la commission, avec bonus de performance lié à la qualité (taux de remboursement des clients qu'il a accompagnés), et non au seul volume de transactions.
+5.2 Gouvernance et contrôle
+	•	Module de gestion des franchisés dans le back-office central, avec suivi des performances et commissions par agent en temps réel.
+	•	Onboarding digital du franchisé avec formation et certification en ligne, incluant un module spécifique sur la caution morale et le crédit de groupe.
+	•	Géolocalisation de tous les points de service sur carte interactive, pour orienter les clients vers l'agent ou l'agence le plus proche.
+	•	Contrôle qualité et audit à distance des opérations des agents ; chaque agent opère sous la conformité réglementaire d'AGIR Finance.
+6. SEGMENTATION & PARCOURS PAR COUCHE SOCIALE
+Pour garantir que « toutes les couches sociales » se retrouvent dans le projet, chaque segment identifié ci-dessous dispose d'un parcours et d'une combinaison de modules adaptée.
+Couche sociale
+Besoin principal
+Modules mobilisés
+Femmes commerçantes / rurales sans garantie
+Accès au crédit sans titre foncier, proximité, confiance
+Modules 7, 8, 9, Agent Point de Service
+Agriculteurs / saisonniers
+Crédit adapté aux cycles de revenus irréguliers, groupe solidaire
+Modules 6, 8, 9
+Commerçants informels / boutiquiers
+Dépôt-retrait simple, devenir eux-mêmes agents
+Modules 1, 2, Agent Point de Service
+Jeunes urbains sans historique bancaire
+Compte digital rapide, carte prépayée, premier crédit
+Modules 1, 3, 6, 7
+Salariés / classe moyenne urbaine
+Virements, épargne, suivi budgétaire
+Modules 4, 5, 7
+PME et professionnels
+Compte pro, crédit plus élevé, reporting
+Modules 1, 4, 5, 6, Agence Franchisée
+Populations rurales éloignées
+Point d'accès physique proche, sans connexion internet fiable
+Agent Point de Service, USSD, Module 8
+
+6.1 Accessibilité transverse (tous segments)
+	•	Compatibilité USSD / SMS pour les opérations essentielles, en complément de l'application, pour les zones à connectivité limitée ou les téléphones non-smartphone.
+	•	Interface multilingue incluant le français et, à terme, des options en langues locales pour les messages clés (confirmation, alertes).
+	•	Mode « lecture simplifiée » (icônes, synthèse vocale) sur le tableau de bord pour les utilisateurs peu à l'aise avec l'écrit.
+	•	Assistance humaine systématique via l'agent de proximité pour toute opération jugée complexe par le client.
+
+7. ARCHITECTURE TECHNIQUE & CONFORMITÉ (ENRICHIE)
+7.1 Socle technique (inchangé)
+	•	Flutter (iOS & Android) + Next.js (web)
+	•	Backend Laravel / Spring Boot + API Gateway
+	•	PostgreSQL + Redis + RabbitMQ
+	•	Chiffrement AES-256, TLS 1.3, PCI-DSS
+	•	SLA 99,9% — disponibilité 24h/24, 7j/7
+7.2 Composants ajoutés pour les nouveaux modules
+	•	Moteur de scoring communautaire : service dédié combinant score comportemental (Module 6), statut de caution morale (Module 8) et historique de groupe (Module 9) en un score global pondéré.
+	•	Registre des groupes solidaires : structure de données dédiée pour suivre membres, cotisations, remboursements collectifs et historique de performance de chaque groupe.
+	•	Passerelle USSD/SMS : intégration opérateur pour les opérations essentielles sans smartphone (consultation solde, dépôt/retrait via agent, alertes).
+	•	Module de transparence tarifaire : moteur de calcul et d'affichage des frais en temps réel, avec journal d'audit consultable par le client et le régulateur.
+	•	Annuaire des référents communautaires : base vérifiée des référents habilités à cautionner moralement des clients, avec statut et historique de réputation.
+7.3 Conformité (inchangée, renforcée par les nouveaux modules)
+	•	KYC 3 niveaux conforme BCEAO/UEMOA — le niveau simplifié est celui privilégié pour l'inclusion des nouveaux segments.
+	•	LBC/FT : détection automatique + déclaration CENTIF-CI, y compris pour les flux de crédit de groupe.
+	•	Respect du Règlement ARTCI sur les données personnelles, en particulier pour les données de réputation communautaire (traitement proportionné, consentement explicite du référent et du client).
+	•	Pentest obligatoire avant chaque mise en production ; PRA avec RTO < 4h, RPO < 1h.
+8. GOUVERNANCE OPÉRATIONNELLE DE LA CAUTION MORALE ET DU CRÉDIT DE GROUPE
+Cette section détaille, étape par étape, le fonctionnement opérationnel des deux mécanismes les plus novateurs du projet.
+8.1 Parcours de mise en place d'une caution morale
+	•	Étape 1 — Identification et vérification du référent communautaire par l'agence franchisée ou le back-office AGIR Finance (pièce d'identité, reconnaissance par la communauté, absence d'antécédent litigieux).
+	•	Étape 2 — Enregistrement du référent dans l'annuaire vérifié, avec signature d'une charte d'engagement moral (non contractuelle financièrement, mais engageant sa réputation).
+	•	Étape 3 — Le référent recommande un ou plusieurs clients via l'application ou par validation assistée par l'agent.
+	•	Étape 4 — Le score du client bénéficie d'une bonification liée à cette recommandation, dans les limites définies par la politique de risque d'AGIR Finance.
+	•	Étape 5 — Suivi continu : le référent reçoit un résumé périodique de la performance de ses recommandés, purement informatif et incitatif.
+8.2 Parcours de mise en place d'un crédit de groupe
+	•	Étape 1 — Un client initie la création d'un groupe et invite 2 à 7 autres membres via l'application ou par code partagé auprès de l'agent.
+	•	Étape 2 — Les membres valident mutuellement leur participation ; le groupe désigne un référent interne (rotatif ou fixe) pour les échanges avec AGIR Finance.
+	•	Étape 3 — Chaque membre soumet une demande de micro-crédit individuel, évaluée avec le score global (comportemental + communautaire + groupe).
+	•	Étape 4 — Le remboursement est suivi individuellement mais visible collectivement ; le groupe peut activer un fonds de solidarité optionnel alimenté volontairement par ses membres.
+	•	Étape 5 — À l'échéance, la performance du groupe (taux de remboursement global) détermine l'évolution des plafonds de crédit futurs pour l'ensemble des membres.
+9. PLANNING, LIVRABLES ET PHASAGE (ENRICHI)
+Le planning initial de 34 semaines est conservé dans sa structure, avec les nouveaux modules intégrés aux phases existantes plutôt qu'ajoutés en fin de projet — pour que l'inclusion sociale soit présente dès le socle du produit et non comme une couche ajoutée après coup.
+Phase
+Contenu initial
+Ajout enrichi
+Phase 0 — Cadrage & UX/UI (3 sem.)
+Cadrage général, maquettes
+Ateliers de co-conception avec des représentants des segments cibles (femmes rurales, boutiquiers, jeunes urbains)
+Phase 1 — Compte + Tableau de bord (8 sem.)
+Compte digital, tableau de bord
+Intégration du Module 7 (transparence tarifaire) et du mode lecture simplifiée
+Phase 2 — Mobile Money + Virements (6 sem.)
+Interconnexion Mobile Money, virements
+Passerelle USSD/SMS pour les opérations essentielles
+Phase 3 — Carte + Crédit instantané (8 sem.)
+Carte prépayée, crédit instantané
+Développement du Module 8 (scoring communautaire) et du Module 9 (crédit de groupe)
+Phase 4 — Back-office + Franchisation (5 sem.)
+Back-office, gestion des franchisés
+Annuaire des référents communautaires, renforcement du statut Agent Point de Service
+Phase 5 — Tests, sécurité & lancement (4 sem.)
+Tests, pentest, lancement
+Tests d'usage terrain avec des groupes pilotes représentant chaque couche sociale ciblée
+
+9.1 Conditions (inchangées)
+	•	Code source remis au client à la livraison finale.
+	•	Garantie bugs critiques : 12 mois post-lancement.
+10. FACTEURS CLÉS DE SUCCÈS & RECOMMANDATIONS
+	•	Piloter d'abord un projet pilote géographique limité (une région ou un quartier) pour tester la caution morale et le crédit de groupe avant généralisation.
+	•	Associer dès la conception des représentants réels des segments visés (associations de femmes, coopératives agricoles, boutiquiers) pour valider l'ergonomie et la pertinence culturelle.
+	•	Former les agents et référents communautaires avec un contenu pédagogique simple, y compris pour des publics peu digitalisés.
+	•	Mettre en place un suivi d'impact social (nombre de nouveaux clients inclus, montant de crédit accordé sans garantie matérielle, taux de remboursement des groupes) en complément des indicateurs financiers classiques.
+	•	Maintenir un garde-fou éthique strict autour de la caution morale : aucun mécanisme de la plateforme ne doit servir à exercer une pression abusive, une exclusion sociale ou une sanction en dehors du cadre financier.
+11. CONCLUSION
+Cette version enrichie du cahier des charges conserve l'intégralité des 6 modules initiaux et de l'architecture technique prévue, tout en ajoutant trois modules et un ensemble de règles de gouvernance directement inspirés d'un modèle de banque inclusive ayant fait ses preuves à grande échelle sur le continent. L'objectif reste celui formulé au départ par vous : que la plateforme AGIR Finance ne soit pas seulement un outil digital, mais un véritable levier de changement dans le quotidien de toutes les couches sociales — y compris celles que les circuits bancaires classiques laissent aujourd'hui de côté.

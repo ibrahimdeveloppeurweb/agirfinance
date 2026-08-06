@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Moteur de Scoring IA & Comportemental</h4>
+    <p class="text-secondary">Configuration des pondérations pour l'octroi automatique de micro-crédits (Inclusion Financière).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Sauvegarder le modèle
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Pondération des 3 Piliers du Score Global</h6>
+        
+        <form>
+          <!-- Pilier 1 : Flux Financiers -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-bold text-primary mb-0"><i data-feather="activity" class="icon-sm me-2"></i>1. Régularité des Flux Financiers (Historique de Dépôts)</label>
+              <span class="badge bg-primary">40% du score</span>
+            </div>
+            <p class="fs-12px text-muted mb-3">Mesure la fréquence et le volume des dépôts sur le compte courant ou épargne sur les 6 derniers mois.</p>
+            <input type="range" class="form-range" min="0" max="100" value="40">
+          </div>
+
+          <!-- Pilier 2 : Caution Morale -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-bold text-success mb-0"><i data-feather="users" class="icon-sm me-2"></i>2. Caution Morale (Communauté / Tontine)</label>
+              <span class="badge bg-success">35% du score</span>
+            </div>
+            <p class="fs-12px text-muted mb-3">Mesure la réputation du client au sein de son groupe de solidarité (Soutien des pairs, paiements Tontine).</p>
+            <input type="range" class="form-range" min="0" max="100" value="35">
+          </div>
+
+          <!-- Pilier 3 : Données Alternatives -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-bold text-info mb-0"><i data-feather="smartphone" class="icon-sm me-2"></i>3. Comportement Alternatif (Mobile Money / Télécom)</label>
+              <span class="badge bg-info">25% du score</span>
+            </div>
+            <p class="fs-12px text-muted mb-3">Analyse des habitudes de paiement de factures (CIE, SODECI) et utilisation des services Mobile Money.</p>
+            <input type="range" class="form-range" min="0" max="100" value="25">
+          </div>
+
+        </form>
+
+        <div class="alert alert-secondary mt-4 mb-0">
+          <strong>Total actuel : 100%</strong>. Le modèle est équilibré.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-warning border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Règles de Décision (Auto-Approbation)</h6>
+        
+        <div class="mb-4">
+          <label class="fw-bold fs-13px d-block mb-2">Score A (Excellente solvabilité)</label>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" role="switch" checked>
+            <label class="form-check-label fs-13px">Décaissement Automatique < 5M FCFA</label>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="fw-bold fs-13px d-block mb-2">Score B (Bonne solvabilité)</label>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" role="switch" checked>
+            <label class="form-check-label fs-13px">Décaissement Automatique < 1M FCFA</label>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="fw-bold fs-13px d-block mb-2">Score C (Risque Modéré)</label>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" role="switch" checked>
+            <label class="form-check-label fs-13px">Exiger Revue Manuelle (Comité)</label>
+          </div>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" role="switch" checked>
+            <label class="form-check-label fs-13px">Exiger Garantie Solidaire obligatoire</label>
+          </div>
+        </div>
+
+        <div class="mb-0">
+          <label class="fw-bold fs-13px text-danger d-block mb-2">Score D (Haut Risque)</label>
+          <p class="fs-12px text-muted border-start border-danger ps-2 border-3">Rejet automatique. Le client doit assainir son compte pendant 3 mois.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

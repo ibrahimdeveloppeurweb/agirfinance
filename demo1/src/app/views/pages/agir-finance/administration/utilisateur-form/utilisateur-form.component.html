@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">{{ isEditMode ? 'Modifier Utilisateur' : 'Créer un Nouvel Utilisateur' }}</h4>
+    <p class="text-secondary">Veuillez renseigner les informations et affecter les habilitations RBAC correspondantes.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/administration/utilisateurs">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body p-5">
+        <form>
+          <h5 class="mb-4 text-primary">Informations Personnelles</h5>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Nom <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="Entrez le nom" [value]="isEditMode ? 'Koffi' : ''">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Prénom <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="Entrez le prénom" [value]="isEditMode ? 'Awa' : ''">
+            </div>
+          </div>
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Adresse Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" placeholder="prenom.nom@agirfinance.ci" [value]="isEditMode ? 'a.koffi@agirfinance.ci' : ''">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Téléphone</label>
+              <input type="text" class="form-control" placeholder="+225 0102030405">
+            </div>
+          </div>
+
+          <hr class="my-5">
+          <h5 class="mb-4 text-primary">Habilitations Systèmes (RBAC)</h5>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Rôle Assigné <span class="text-danger">*</span></label>
+              <select class="form-select">
+                <option value="">Sélectionnez un rôle</option>
+                <option value="1">Super Admin</option>
+                <option value="2" [selected]="isEditMode">Directeur Risque</option>
+                <option value="3">Agent Crédit</option>
+                <option value="4">Compliance Officer</option>
+                <option value="5">Guichetier</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Agence de Rattachement</label>
+              <select class="form-select">
+                <option value="siege" [selected]="isEditMode">Siège (Abidjan)</option>
+                <option value="agence1">Agence Plateau</option>
+                <option value="agence2">Agence Yopougon</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="my-5">
+          <h5 class="mb-4 text-primary">Permissions Spécifiques (Overrides)</h5>
+          <p class="text-muted mb-4">En plus du rôle assigné, vous pouvez accorder des droits supplémentaires ou restreindre certains accès pour cet utilisateur spécifique.</p>
+          
+          <div class="row mb-5">
+            <div class="col-md-4">
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm1" checked>
+                <label class="form-check-label" for="perm1">Lecture Globale (Tableaux de bord)</label>
+              </div>
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm2">
+                <label class="form-check-label" for="perm2">Création de dossiers de crédit</label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm3" [checked]="isEditMode">
+                <label class="form-check-label" for="perm3">Validation Finale (Comité)</label>
+              </div>
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm4">
+                <label class="form-check-label" for="perm4">Gestion des utilisateurs</label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm5">
+                <label class="form-check-label text-danger" for="perm5">Accès Configuration Système</label>
+              </div>
+              <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" id="perm6">
+                <label class="form-check-label" for="perm6">Export de données (Excel/PDF)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top">
+            <button type="submit" class="btn btn-primary me-2" routerLink="/agir-finance/administration/utilisateurs">Enregistrer l'utilisateur</button>
+            <button class="btn btn-light" routerLink="/agir-finance/administration/utilisateurs">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Habilitations & Utilisateurs (RBAC)</h4>
+    <p class="text-secondary">Gestion des droits d'accès, rôles et privilèges du personnel interne d'AGIR Finance.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-info btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/administration/roles">
+      <i class="btn-icon-prepend" data-feather="settings"></i>
+      Gérer les Rôles
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/administration/utilisateurs/new">
+      <i class="btn-icon-prepend" data-feather="user-plus"></i>
+      Nouvel Utilisateur
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Personnel & Accès Système</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Employé</th>
+                <th>Email</th>
+                <th>Rôle (RBAC)</th>
+                <th>Agence de rattachement</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of users">
+                <td class="fw-bold">{{u.id}}</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                      {{u.nom.charAt(0)}}{{u.prenom.charAt(0)}}
+                    </div>
+                    <span>{{u.nom}} {{u.prenom}}</span>
+                  </div>
+                </td>
+                <td>{{u.email}}</td>
+                <td>
+                  <span class="badge bg-light text-dark border">{{u.role}}</span>
+                </td>
+                <td>{{u.agence}}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="u.statut === 'Actif'" [class.bg-secondary]="u.statut === 'Inactif'">{{u.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-info me-2" [routerLink]="['/agir-finance/administration/utilisateurs/detail', u.id]">Détails</button>
+                  <button class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/agir-finance/administration/utilisateurs/edit', u.id]">Modifier droits</button>
+                  <button class="btn btn-sm btn-outline-danger" *ngIf="u.statut === 'Actif'" (click)="suspendre(u)">Suspendre</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

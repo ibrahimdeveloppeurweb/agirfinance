@@ -1,0 +1,83 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Centrale des Risques (Intégration BIC UEMOA)</h4>
+    <p class="text-secondary">Conformité réglementaire : Déclaration mensuelle des crédits et impayés à la Banque Centrale.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-info btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="search"></i>
+      Interroger le BIC (Solvabilité Client)
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-success border-3 bg-success bg-opacity-10">
+      <div class="card-body text-center">
+        <i data-feather="upload-cloud" class="icon-xxl text-success mb-3 mt-4"></i>
+        <h5 class="fw-bold mb-3">Déclaration Mensuelle (Mois en cours)</h5>
+        <p class="text-muted mb-4 px-3">Générez le fichier standardisé contenant l'état de tous les crédits actifs et des impayés (NPL) pour transmission au Bureau d'Information sur le Crédit (BIC).</p>
+        
+        <div class="row w-100 justify-content-center mb-4">
+          <div class="col-5">
+            <h4 class="fw-bold text-dark mb-0">1 520</h4>
+            <span class="fs-12px text-muted">Dossiers sains</span>
+          </div>
+          <div class="col-5 border-start">
+            <h4 class="fw-bold text-danger mb-0">128</h4>
+            <span class="fs-12px text-muted">Dossiers en défaut</span>
+          </div>
+        </div>
+
+        <button class="btn btn-success fw-bold w-100 mb-2">Générer le Fichier d'Export (XML BIC)</button>
+        <button class="btn btn-outline-success w-100">Transmettre automatiquement via API</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Historique des Déclarations</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Période</th>
+                <th>Dossiers Actifs</th>
+                <th>En Défaut (NPL)</th>
+                <th>Date de Transmission</th>
+                <th>Statut</th>
+                <th>Reçu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dec of historiqueDeclarations">
+                <td class="fw-bold text-dark">{{ dec.mois }}</td>
+                <td>{{ dec.totalDossiers }}</td>
+                <td class="text-danger fw-bold">{{ dec.totalNPL }}</td>
+                <td class="text-muted">{{ dec.dateTransmission }}</td>
+                <td>
+                  <span class="badge bg-light text-success border border-success"><i data-feather="check" class="icon-xs me-1"></i> {{ dec.statut }}</span>
+                </td>
+                <td>
+                  <button class="btn btn-icon btn-sm btn-outline-secondary"><i data-feather="download"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-warning mt-4 mb-0 d-flex align-items-center">
+          <i data-feather="alert-triangle" class="icon-md me-3"></i>
+          <div class="fs-13px">
+            <strong>Rappel Sanctions BCEAO :</strong> Le défaut de déclaration ou le retard dans la transmission des données au BIC expose l'institution financière à des pénalités sévères. Assurez-vous que l'export est réalisé avant le 10 de chaque mois.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

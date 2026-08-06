@@ -1,0 +1,93 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Détails de l'Utilisateur : {{ userId || 'USR-101' }}</h4>
+    <p class="text-secondary">Informations, habilitations et historique d'activité du collaborateur.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/administration/utilisateurs">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" [routerLink]="['/agir-finance/administration/utilisateurs/edit', userId]">
+      <i class="btn-icon-prepend" data-feather="edit-2"></i>
+      Modifier droits
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body text-center">
+        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; font-size: 30px;">
+          KA
+        </div>
+        <h5 class="mb-1">Koffi Awa</h5>
+        <p class="text-muted mb-3">a.koffi&#64;agirfinance.ci</p>
+        <span class="badge bg-success mb-4">Statut: Actif</span>
+
+        <div class="text-start border-top pt-3">
+          <p class="mb-2"><span class="text-muted me-2">Téléphone :</span> +225 0102030405</p>
+          <p class="mb-2"><span class="text-muted me-2">Dernière connexion :</span> Aujourd'hui, 08:30</p>
+          <p class="mb-2"><span class="text-muted me-2">Agence :</span> Siège (Abidjan)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <h6 class="mb-4 text-primary border-bottom pb-2">Rôle & Privilèges (RBAC)</h6>
+        <div class="row mb-4">
+          <div class="col-sm-4 text-muted">Rôle Actuel :</div>
+          <div class="col-sm-8 fw-bold">Directeur Risque</div>
+        </div>
+        <div class="row mb-4">
+          <div class="col-sm-4 text-muted">Permissions clés :</div>
+          <div class="col-sm-8">
+            <span class="badge bg-light text-dark border me-1 mb-1">Lecture Globale</span>
+            <span class="badge bg-light text-dark border me-1 mb-1">Validation Crédits D</span>
+            <span class="badge bg-light text-dark border me-1 mb-1">Rapports BCEAO</span>
+          </div>
+        </div>
+
+        <h6 class="mb-4 mt-5 text-primary border-bottom pb-2">Dernières Actions (Audit Log)</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover text-muted">
+            <thead>
+              <tr>
+                <th>Date / Heure</th>
+                <th>Action</th>
+                <th>Cible</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aujourd'hui, 09:14</td>
+                <td>Validation Client</td>
+                <td>KYC-8891</td>
+                <td>192.168.1.45</td>
+              </tr>
+              <tr>
+                <td>Hier, 16:20</td>
+                <td>Approbation Prêt</td>
+                <td>PRT-1029</td>
+                <td>192.168.1.45</td>
+              </tr>
+              <tr>
+                <td>20/07/2026, 11:10</td>
+                <td>Connexion réussie</td>
+                <td>Système</td>
+                <td>10.0.0.8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

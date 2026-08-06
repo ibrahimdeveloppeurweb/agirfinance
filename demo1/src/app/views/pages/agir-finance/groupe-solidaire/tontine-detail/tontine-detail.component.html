@@ -1,0 +1,136 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Groupe Solidaire : <span class="text-primary">{{ groupeId }}</span></h4>
+    <p class="text-secondary">Suivi des remboursements croisés et validation des membres du groupe <strong>{{ groupe.nom }}</strong>.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/groupe/tontine">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour aux groupes
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Informations du Groupe</h6>
+        
+        <div class="mb-3">
+          <label class="tx-11 fw-bolder mb-0 text-uppercase">Nom du Groupe :</label>
+          <p class="fw-bold">{{ groupe.nom }}</p>
+        </div>
+        <div class="mb-3">
+          <label class="tx-11 fw-bolder mb-0 text-uppercase">Référent Interne (Président) :</label>
+          <p class="text-muted">{{ groupe.referentInterne }}</p>
+        </div>
+        <div class="mb-3">
+          <label class="tx-11 fw-bolder mb-0 text-uppercase">Date de Création :</label>
+          <p class="text-muted">{{ groupe.dateCreation }}</p>
+        </div>
+
+        <hr>
+
+        <h6 class="card-title mt-4 mb-3">Fonds de Solidarité (Optionnel)</h6>
+        <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded">
+          <span class="text-muted">Cagnotte de secours :</span>
+          <h4 class="text-success fw-bold mb-0">{{ groupe.fondsSolidarite }}</h4>
+        </div>
+        <small class="text-muted mt-2 d-block">Peut être activé pour couvrir le retard d'un membre.</small>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h6 class="card-title mb-0">Performance Collective</h6>
+          <span class="badge bg-light text-dark border">Indicateur de Crédit Futur</span>
+        </div>
+
+        <div class="row align-items-center mb-5">
+          <div class="col-md-4 text-center">
+            <h1 class="display-3 fw-bold text-success mb-0">{{ groupe.tauxRemboursementGlobal }}%</h1>
+            <p class="text-muted fs-13px">Taux de Remboursement</p>
+          </div>
+          <div class="col-md-8">
+            <p class="text-muted fs-13px mb-2">Un taux global maintenu à 100% permet de débloquer automatiquement un cycle de crédit supérieur pour tous les membres du groupe.</p>
+            <div class="progress" style="height: 10px;">
+              <div class="progress-bar bg-success" role="progressbar" [style.width]="groupe.tauxRemboursementGlobal + '%'"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="card-title mb-0">Membres du Groupe ({{ membres.length }}/8)</h6>
+          <button class="btn btn-sm btn-outline-primary" (click)="openInviteModal(inviteModal)" [disabled]="membres.length >= 8"><i data-feather="plus" class="icon-sm"></i> Inviter</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Membre</th>
+                <th>Validation Groupe</th>
+                <th>Dette Individuelle</th>
+                <th>Reste à Payer</th>
+                <th>Statut Remb.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let membre of membres">
+                <td>
+                  <span class="fw-bold d-block">{{ membre.nom }}</span>
+                  <span class="fs-12px text-muted">{{ membre.role }}</span>
+                </td>
+                <td>
+                  <span class="badge" [class.bg-success]="membre.statutMembre === 'Validé'" [class.bg-warning]="membre.statutMembre === 'En attente de validation'">
+                    {{ membre.statutMembre }}
+                  </span>
+                </td>
+                <td>{{ membre.pret }}</td>
+                <td class="fw-bold">{{ membre.resteAPayer }}</td>
+                <td>
+                  <span class="fw-bold" [class.text-success]="membre.statutPret === 'À jour' || membre.statutPret === 'Soldé'" [class.text-muted]="membre.statutPret === 'Non applicable'">
+                    {{ membre.statutPret }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info mt-4 mb-0 d-flex align-items-center">
+          <i data-feather="users" class="icon-md me-3"></i>
+          <div class="fs-13px">
+            <strong>Mécanisme Solidaire :</strong> Les membres d'une tontine digitale se valident mutuellement. L'institution ne porte pas le risque de l'asymétrie d'information : c'est le groupe qui choisit de refuser ou d'accepter un nouveau membre.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Inviter un membre -->
+<ng-template #inviteModal let-modal>
+  <div class="modal-header border-0 pb-0">
+    <h5 class="modal-title" id="inviteModalLabel">Inviter un nouveau membre</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')" aria-label="Close"></button>
+  </div>
+  <div class="modal-body">
+    <p class="text-muted fs-13px mb-4">Recherchez un client KYC pour l'ajouter à ce groupe solidaire. Il devra ensuite être validé par les autres membres.</p>
+    <div class="mb-3">
+      <label class="form-label">Nom du client</label>
+      <input type="text" class="form-control" placeholder="Entrez le nom du client" [(ngModel)]="newMembreNom">
+    </div>
+  </div>
+  <div class="modal-footer border-0 pt-0">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss('Cancel')">Annuler</button>
+    <button type="button" class="btn btn-primary" (click)="modal.close('Inviter')" [disabled]="!newMembreNom">Inviter au groupe</button>
+  </div>
+</ng-template>

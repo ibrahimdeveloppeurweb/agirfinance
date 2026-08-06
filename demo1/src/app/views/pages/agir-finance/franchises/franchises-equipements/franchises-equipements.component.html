@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Parc TPE & Équipements</h4>
+    <p class="text-secondary">Inventaire logistique des terminaux mPOS biométriques et kits déployés chez les agents.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="box"></i>
+      Nouvelle Expédition
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-4 text-primary">Matériel en circulation</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>ID / Numéro de Série</th>
+                <th>Type de Matériel</th>
+                <th>Affecté à (Agent / Pays)</th>
+                <th>Date Déploiement</th>
+                <th>Statut</th>
+                <th>Batterie / État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of equipements">
+                <td class="fw-bold">{{e.id}}</td>
+                <td>{{e.type}}</td>
+                <td>{{e.agent}}</td>
+                <td>{{e.date}}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="e.statut === 'En service' || e.statut === 'Livré'" [class.bg-danger]="e.statut === 'En réparation'">{{e.statut}}</span>
+                </td>
+                <td>
+                  <span *ngIf="e.batterie !== 'N/A'" class="badge" [class.bg-success]="e.batterie > '20%'" [class.bg-danger]="e.batterie <= '20%'">{{e.batterie}}</span>
+                  <span *ngIf="e.batterie === 'N/A'" class="text-muted">N/A</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

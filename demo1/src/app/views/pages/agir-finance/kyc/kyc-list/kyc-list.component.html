@@ -1,0 +1,152 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Clients (KYC)</h4>
+    <p class="text-secondary">Gérez l'enrôlement et la validation des clients AGIR Finance.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" (click)="toggleAdvancedFilters()">
+      <i class="btn-icon-prepend" data-feather="filter"></i>
+      {{ showAdvancedFilters ? 'Masquer Filtres' : 'Filtres Avancés' }}
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/kyc/new">
+      <i class="btn-icon-prepend" data-feather="user-plus"></i>
+      Nouveau Client
+    </button>
+  </div>
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #6c757d;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Total Clients</p>
+            <h4 class="fw-bold mb-0">{{ totalCount }}</h4>
+          </div>
+          <i data-feather="users" class="icon-lg text-secondary"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #2ecc71;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Dossiers Validés</p>
+            <h4 class="fw-bold mb-0 text-success">{{ validatedCount }}</h4>
+          </div>
+          <i data-feather="check-circle" class="icon-lg text-success"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100" style="border-left: 4px solid #f39c12;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">En Attente</p>
+            <h4 class="fw-bold mb-0 text-warning">{{ pendingCount }}</h4>
+          </div>
+          <i data-feather="clock" class="icon-lg text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100" style="border-left: 4px solid #e74c3c;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Dossiers Rejetés</p>
+            <h4 class="fw-bold mb-0 text-danger">{{ rejectedCount }}</h4>
+          </div>
+          <i data-feather="x-circle" class="icon-lg text-danger"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filtres Avancés -->
+@if (showAdvancedFilters) {
+<div class="row mb-3">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Filtres de recherche</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Recherche libre</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Nom, Téléphone..." (keyup)="updateFilter($event)">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Statut KYC</label>
+            <select class="form-select form-select-sm" (change)="filterByStatus($event)">
+              <option value="">Tous</option>
+              <option value="Validé">Validé</option>
+              <option value="En attente">En attente</option>
+              <option value="Rejeté">Rejeté</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Type de Pièce</label>
+            <select class="form-select form-select-sm">
+              <option value="">Tous</option>
+              <option value="cni">CNI</option>
+              <option value="passeport">Passeport</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-sm btn-outline-secondary w-100" (click)="resetFilters()">
+              <i data-feather="refresh-cw" class="icon-sm me-1"></i> Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Liste des Clients KYC</h6>
+        <div class="table-responsive">
+          <ngx-datatable
+            #table
+            class="bootstrap"
+            [rows]="rows"
+            [loadingIndicator]="loadingIndicator"
+            [columnMode]="ColumnMode.force"
+            [footerHeight]="50"
+            [limit]="10"
+            rowHeight="auto"
+          >
+            <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+            <ngx-datatable-column name="Nom" prop="nom"></ngx-datatable-column>
+            <ngx-datatable-column name="Prénom" prop="prenom"></ngx-datatable-column>
+            <ngx-datatable-column name="Téléphone" prop="telephone"></ngx-datatable-column>
+            <ngx-datatable-column name="Date" prop="date"></ngx-datatable-column>
+            <ngx-datatable-column name="Statut" prop="statut">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge" [class.bg-success]="value === 'Validé'" [class.bg-warning]="value === 'En attente'" [class.bg-danger]="value === 'Rejeté'">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Actions" [sortable]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <a [routerLink]="['/agir-finance/kyc/detail', row.id]" class="btn btn-sm btn-outline-info me-2">Détails</a>
+                <a [routerLink]="['/agir-finance/kyc/edit', row.id]" class="btn btn-sm btn-outline-primary">Éditer</a>
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

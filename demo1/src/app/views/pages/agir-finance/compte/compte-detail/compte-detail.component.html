@@ -1,0 +1,144 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/compte/list">Comptes & Soldes</a></li>
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/compte/list">Liste des Comptes</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Détail : {{ compte.id }}</li>
+  </ol>
+</nav>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h4 class="mb-1">{{ compte.client }} <span class="badge ms-2" [ngClass]="{'bg-success': compte.statut === 'Actif', 'bg-danger': compte.statut === 'Bloqué'}">{{ compte.statut }}</span></h4>
+            <p class="text-secondary mb-0">N° Compte: {{ compte.id }} | {{ compte.type }}</p>
+          </div>
+          <div class="text-end">
+            <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Solde Disponible</p>
+            <h3 class="text-primary fw-bold mb-0">{{ compte.solde }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs nav-tabs-line p-3 border-bottom">
+          <!-- Historique -->
+          <li [ngbNavItem]="1">
+            <a ngbNavLink>Historique des Transactions</a>
+            <ng-template ngbNavContent>
+              <div class="mt-4 px-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0">Dernières opérations</h6>
+                  <button class="btn btn-sm btn-outline-secondary"><i data-feather="filter" class="icon-sm"></i> Filtrer</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Date & Heure</th>
+                        <th>Référence</th>
+                        <th>Libellé</th>
+                        <th>Montant</th>
+                        <th>Solde après op.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let trx of transactions">
+                        <td class="text-muted">{{ trx.date }}</td>
+                        <td class="fs-12px">{{ trx.ref }}</td>
+                        <td>{{ trx.libelle }}</td>
+                        <td class="fw-bold" [ngClass]="{'text-success': trx.montant.startsWith('+'), 'text-danger': trx.montant.startsWith('-')}">{{ trx.montant }}</td>
+                        <td class="text-muted">{{ trx.soldeApres }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+          
+          <!-- Plafonds KYC -->
+          <li [ngbNavItem]="2">
+            <a ngbNavLink>Plafonds & Limites (KYC)</a>
+            <ng-template ngbNavContent>
+              <div class="row mt-4 px-3">
+                <div class="col-md-12 mb-4">
+                  <div class="alert alert-info d-flex align-items-center" role="alert">
+                    <i data-feather="shield" class="icon-md me-2"></i>
+                    <div>
+                      Niveau de vérification actuel : <strong>{{ compte.tierKYC }}</strong>. <br>
+                      Les limites transactionnelles sont fixées par la conformité (BCEAO). Pour augmenter ces limites, le client doit fournir des justificatifs supplémentaires.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <h6 class="mb-2">Limite de Solde Maximum</h6>
+                  <div class="d-flex justify-content-between fs-12px text-muted mb-1">
+                    <span>Actuel : 150 000 FCFA</span>
+                    <span>Max : 2 000 000 FCFA</span>
+                  </div>
+                  <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 7.5%;" aria-valuenow="7.5" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <h6 class="mb-2">Cumul des Dépôts (Mois en cours)</h6>
+                  <div class="d-flex justify-content-between fs-12px text-muted mb-1">
+                    <span>Cumul : 450 000 FCFA</span>
+                    <span>Plafond Mensuel : 500 000 FCFA</span>
+                  </div>
+                  <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <small class="text-danger mt-1 d-block"><i data-feather="alert-triangle" class="icon-sm"></i> Attention : Plafond mensuel presque atteint.</small>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+
+          <!-- Relevés -->
+          <li [ngbNavItem]="3">
+            <a ngbNavLink>Relevés de Compte</a>
+            <ng-template ngbNavContent>
+              <div class="mt-4 px-3">
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Période</th>
+                        <th>Date de génération</th>
+                        <th>Format</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let rel of releves">
+                        <td class="fw-medium">{{ rel.mois }}</td>
+                        <td class="text-muted">{{ rel.dateGen }}</td>
+                        <td><span class="badge bg-danger">PDF</span></td>
+                        <td>
+                          <button class="btn btn-sm btn-outline-primary"><i data-feather="download" class="icon-sm"></i> Télécharger</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+        </ul>
+        <div [ngbNavOutlet]="nav" class="p-3"></div>
+      </div>
+    </div>
+  </div>
+</div>

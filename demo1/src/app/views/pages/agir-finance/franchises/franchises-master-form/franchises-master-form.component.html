@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Agréer un Master Agent</h4>
+    <p class="text-secondary">Enregistrer un nouveau Super Franchisé (Grossiste) pour l'approvisionnement régional.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <form>
+          <h6 class="text-primary mb-3">Informations de l'Entreprise</h6>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Nom de l'entreprise</label>
+              <input type="text" class="form-control" placeholder="Ex: Groupe Kassoum & Frères">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Numéro de Registre de Commerce (RCCM)</label>
+              <input type="text" class="form-control" placeholder="Ex: CI-ABJ-2026-B-1234">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3 mt-4">Localisation & Déploiement</h6>
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label class="form-label">Pays</label>
+              <select class="form-select">
+                <option>Mali</option>
+                <option>Burkina Faso</option>
+                <option>Côte d'Ivoire</option>
+                <option>Guinée</option>
+                <option>Sénégal</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Région Centrale</label>
+              <input type="text" class="form-control" placeholder="Ex: Bamako">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Objectif Sous-Agents (1ère année)</label>
+              <input type="number" class="form-control" placeholder="Ex: 50">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3 mt-4">Garantie & Caution (Float Initial)</h6>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Dépôt de Garantie (Cash Collateral)</label>
+              <div class="input-group">
+                <input type="number" class="form-control" placeholder="Montant">
+                <span class="input-group-text">FCFA</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Banque Partenaire</label>
+              <select class="form-select">
+                <option>Ecobank</option>
+                <option>BIAO</option>
+                <option>UBA</option>
+                <option>BOA</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3" routerLink="/agir-finance/franchises/master">Valider l'Agrément</button>
+          <button type="button" class="btn btn-outline-secondary mt-3 ms-2" routerLink="/agir-finance/franchises/master">Annuler</button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

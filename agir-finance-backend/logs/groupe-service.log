@@ -1,0 +1,140 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:53:00.878Z  INFO 6969 --- [groupe-service] [           main] c.a.g.GroupeServiceApplication           : Starting GroupeServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 6969 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/groupe-service/target/groupe-service-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:53:00.885Z  INFO 6969 --- [groupe-service] [           main] c.a.g.GroupeServiceApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T13:53:01.055Z  INFO 6969 --- [groupe-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-07-20T13:53:01.057Z  INFO 6969 --- [groupe-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=groupe-service, profiles=[default], label=null, version=null, state=null
+2026-07-20T13:53:04.561Z  INFO 6969 --- [groupe-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-20T13:53:05.285Z  INFO 6969 --- [groupe-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 694 ms. Found 2 JPA repository interfaces.
+2026-07-20T13:53:06.788Z  INFO 6969 --- [groupe-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=42ffa6f6-062f-3908-bb4c-53022fa7fa5c
+2026-07-20T13:53:08.646Z  INFO 6969 --- [groupe-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-07-20T13:53:08.686Z  INFO 6969 --- [groupe-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:53:08.686Z  INFO 6969 --- [groupe-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:53:08.808Z  INFO 6969 --- [groupe-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 7738 ms
+2026-07-20T13:53:10.215Z  INFO 6969 --- [groupe-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-20T13:53:10.474Z  INFO 6969 --- [groupe-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-07-20T13:53:12.689Z  INFO 6969 --- [groupe-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-20T13:53:12.809Z  INFO 6969 --- [groupe-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-20T13:53:13.479Z  INFO 6969 --- [groupe-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@123e9094
+2026-07-20T13:53:13.484Z  INFO 6969 --- [groupe-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-20T13:53:13.581Z  WARN 6969 --- [groupe-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-20T13:53:13.688Z  INFO 6969 --- [groupe-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/groupe-service_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 15.18
+	Default catalog/schema: groupe-service_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-07-20T13:53:17.914Z  INFO 6969 --- [groupe-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-20T13:53:18.315Z  INFO 6969 --- [groupe-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T13:53:18.538Z  INFO 6969 --- [groupe-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-20T13:53:19.306Z  WARN 6969 --- [groupe-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-20T13:53:21.630Z  WARN 6969 --- [groupe-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 977f9ab8-e38e-4635-83cf-fae8601d377a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-07-20T13:53:21.759Z  INFO 6969 --- [groupe-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-20T13:53:22.386Z  INFO 6969 --- [groupe-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-20T13:53:22.629Z  INFO 6969 --- [groupe-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:53:22.742Z  WARN 6969 --- [groupe-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:53:22.894Z  INFO 6969 --- [groupe-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49968 (http) with context path '/'
+2026-07-20T13:53:22.897Z  INFO 6969 --- [groupe-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 49968
+2026-07-20T13:53:22.912Z  INFO 6969 --- [groupe-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:53:23.004Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:53:23.022Z  INFO 6969 --- [groupe-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:53:23.048Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:53:23.049Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:53:23.823Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:53:23.829Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:53:23.838Z  INFO 6969 --- [groupe-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:53:23.841Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555603840 with initial instances count: 5
+2026-07-20T13:53:23.852Z  INFO 6969 --- [groupe-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application GROUPE-SERVICE with eureka with status UP
+2026-07-20T13:53:23.854Z  INFO 6969 --- [groupe-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555603853, current=UP, previous=STARTING]
+2026-07-20T13:53:23.857Z  INFO 6969 --- [groupe-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GROUPE-SERVICE/192.168.1.14:groupe-service:0: registering service...
+2026-07-20T13:53:23.895Z  INFO 6969 --- [groupe-service] [           main] c.a.g.GroupeServiceApplication           : Started GroupeServiceApplication in 27.635 seconds (process running for 29.954)
+2026-07-20T13:53:23.952Z  INFO 6969 --- [groupe-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GROUPE-SERVICE/192.168.1.14:groupe-service:0 - registration status: 204
+2026-07-20T13:58:23.093Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:03:23.088Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:08:23.112Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:13:23.109Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:18:23.375Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:23:23.382Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:28:23.429Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:30:43.939Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s764ms), soft-evicting connections from pool.
+2026-07-20T14:33:23.192Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:38:23.180Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:43:23.217Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:48:23.207Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:53:23.198Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:58:23.275Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:03:23.265Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:08:23.304Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:13:23.311Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:18:23.326Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:23:23.481Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:28:23.476Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:33:23.518Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:38:23.511Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:43:23.548Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:48:23.541Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:53:23.586Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:58:23.608Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:03:23.636Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:08:23.629Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:10:14.707Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s870ms), soft-evicting connections from pool.
+2026-07-20T16:13:23.496Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:18:23.483Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:23:23.470Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:28:23.477Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:33:23.490Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:38:23.488Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:43:23.497Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:48:23.500Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:53:23.485Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:14.791Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s869ms), soft-evicting connections from pool.
+2026-07-20T16:58:23.389Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:03:23.374Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:08:23.398Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:13:23.803Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:18:23.833Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:23:23.846Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:28:23.891Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:33:23.898Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:38:23.914Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:43:23.920Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:44:45.292Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s777ms), soft-evicting connections from pool.
+2026-07-20T17:48:23.695Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:53:23.683Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:58:23.701Z  INFO 6969 --- [groupe-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:55.078Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@35ad97a6 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:55.530Z  WARN 6969 --- [groupe-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@115896a3 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:58.110Z  INFO 6969 --- [groupe-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application GROUPE-SERVICE with eureka with status DOWN
+2026-07-20T18:00:58.111Z  INFO 6969 --- [groupe-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458111, current=DOWN, previous=UP]
+2026-07-20T18:00:58.115Z  INFO 6969 --- [groupe-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GROUPE-SERVICE/192.168.1.14:groupe-service:0: registering service...
+2026-07-20T18:00:58.167Z  INFO 6969 --- [groupe-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_GROUPE-SERVICE/192.168.1.14:groupe-service:0 - registration status: 204
+2026-07-20T18:00:58.246Z  INFO 6969 --- [groupe-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.289Z  INFO 6969 --- [groupe-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.461Z  INFO 6969 --- [groupe-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T18:00:58.495Z  INFO 6969 --- [groupe-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-20T18:01:00.228Z  INFO 6969 --- [groupe-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-20T18:01:00.229Z  INFO 6969 --- [groupe-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

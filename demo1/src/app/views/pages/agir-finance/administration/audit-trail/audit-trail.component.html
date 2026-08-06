@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Journal d'Audit & Sécurité Globale</h4>
+    <p class="text-secondary">Traçabilité complète des actions utilisateurs (JPA Auditing) : qui a fait quoi, quand et depuis où.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="download"></i>
+      Exporter le journal (PDF)
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        
+        <div class="d-flex align-items-center mb-4">
+          <i data-feather="search" class="icon-md text-muted me-2"></i>
+          <input type="text" class="form-control border-0 bg-light" placeholder="Rechercher par utilisateur, action, IP..." style="max-width: 400px;">
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Date / Heure</th>
+                <th>Utilisateur</th>
+                <th>Module</th>
+                <th>Action & Cible</th>
+                <th>Détails</th>
+                <th>Adresse IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of audits">
+                <td class="text-muted fs-12px">{{a.date}}</td>
+                <td class="fw-bold">{{a.user}}</td>
+                <td>
+                  <span class="badge bg-light text-dark border">{{a.module}}</span>
+                </td>
+                <td>
+                  <span [ngClass]="{
+                    'text-primary': a.level === 'info',
+                    'text-success': a.level === 'success',
+                    'text-warning': a.level === 'warning',
+                    'text-danger': a.level === 'danger'
+                  }">{{a.action}}</span> sur <b>{{a.cible}}</b>
+                </td>
+                <td>{{a.detail}}</td>
+                <td class="text-muted"><code class="bg-light">{{a.ip}}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

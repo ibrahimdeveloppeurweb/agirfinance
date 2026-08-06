@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.agirfinance</groupId>
+    <artifactId>agir-finance-backend</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>agir-finance-backend</name>
+    <description>Monorepo for AGIR Finance Microservices</description>
+
+    <modules>
+        <!-- Common Library -->
+        <module>common-lib</module>
+
+        <!-- Infrastructure Services -->
+        <module>discovery-service</module>
+        <module>config-server</module>
+        <module>gateway-service</module>
+
+        <!-- Business Services -->
+        <module>compte-service</module>
+        <module>kyc-service</module>
+        <module>mobilemoney-service</module>
+        <module>notification-service</module>
+        <module>dashboard-service</module>
+        <module>virement-service</module>
+        <module>tarification-service</module>
+        <module>credit-service</module>
+        <module>communaute-service</module>
+        <module>groupe-service</module>
+        <module>contrat-service</module>
+        <module>franchise-service</module>
+        <module>carte-service</module>
+    </modules>
+
+</project>

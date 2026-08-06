@@ -1,0 +1,139 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:52:33.630Z  INFO 6721 --- [mobilemoney-service] [           main] c.a.m.MobilemoneyServiceApplication      : Starting MobilemoneyServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 6721 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/mobilemoney-service/target/mobilemoney-service-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:52:33.636Z  INFO 6721 --- [mobilemoney-service] [           main] c.a.m.MobilemoneyServiceApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T13:52:33.779Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-07-20T13:52:33.780Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=mobilemoney-service, profiles=[default], label=null, version=null, state=null
+2026-07-20T13:52:36.672Z  INFO 6721 --- [mobilemoney-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-20T13:52:37.055Z  INFO 6721 --- [mobilemoney-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 359 ms. Found 1 JPA repository interface.
+2026-07-20T13:52:38.303Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=127d80b6-21c4-351a-ba21-24b1629827fd
+2026-07-20T13:52:40.541Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-07-20T13:52:40.585Z  INFO 6721 --- [mobilemoney-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:52:40.586Z  INFO 6721 --- [mobilemoney-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:52:40.658Z  INFO 6721 --- [mobilemoney-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 6865 ms
+2026-07-20T13:52:42.033Z  INFO 6721 --- [mobilemoney-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-20T13:52:42.190Z  INFO 6721 --- [mobilemoney-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-07-20T13:52:43.501Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-20T13:52:43.588Z  INFO 6721 --- [mobilemoney-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-20T13:52:44.020Z  INFO 6721 --- [mobilemoney-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@709c6768
+2026-07-20T13:52:44.024Z  INFO 6721 --- [mobilemoney-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-20T13:52:44.152Z  WARN 6721 --- [mobilemoney-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-20T13:52:44.213Z  INFO 6721 --- [mobilemoney-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/mobilemoney-service_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 15.18
+	Default catalog/schema: mobilemoney-service_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-07-20T13:52:46.780Z  INFO 6721 --- [mobilemoney-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-20T13:52:47.020Z  INFO 6721 --- [mobilemoney-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T13:52:47.619Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-20T13:52:49.321Z  WARN 6721 --- [mobilemoney-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-20T13:52:55.189Z  WARN 6721 --- [mobilemoney-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ddba518d-4eb3-4148-8277-1247f0866ae7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-07-20T13:52:55.533Z  INFO 6721 --- [mobilemoney-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-20T13:52:56.759Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-20T13:52:57.798Z  INFO 6721 --- [mobilemoney-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:52:58.542Z  WARN 6721 --- [mobilemoney-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:52:58.954Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49900 (http) with context path '/'
+2026-07-20T13:52:58.956Z  INFO 6721 --- [mobilemoney-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 49900
+2026-07-20T13:52:58.986Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:52:59.084Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:52:59.131Z  INFO 6721 --- [mobilemoney-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:52:59.174Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:52:59.174Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:52:59.175Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:52:59.175Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:52:59.175Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:52:59.175Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:52:59.175Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:53:00.346Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:53:00.361Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:53:00.376Z  INFO 6721 --- [mobilemoney-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:53:00.380Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555580379 with initial instances count: 2
+2026-07-20T13:53:00.430Z  INFO 6721 --- [mobilemoney-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MOBILEMONEY-SERVICE with eureka with status UP
+2026-07-20T13:53:00.434Z  INFO 6721 --- [mobilemoney-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555580434, current=UP, previous=STARTING]
+2026-07-20T13:53:00.439Z  INFO 6721 --- [mobilemoney-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MOBILEMONEY-SERVICE/192.168.1.14:mobilemoney-service:0: registering service...
+2026-07-20T13:53:00.513Z  INFO 6721 --- [mobilemoney-service] [           main] c.a.m.MobilemoneyServiceApplication      : Started MobilemoneyServiceApplication in 29.308 seconds (process running for 30.887)
+2026-07-20T13:53:00.534Z  INFO 6721 --- [mobilemoney-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MOBILEMONEY-SERVICE/192.168.1.14:mobilemoney-service:0 - registration status: 204
+2026-07-20T13:57:59.222Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:02:59.220Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:07:59.238Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:12:59.235Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:17:59.500Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:22:59.507Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:27:59.556Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:30:44.502Z  WARN 6721 --- [mobilemoney-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s766ms), soft-evicting connections from pool.
+2026-07-20T14:32:59.320Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:37:59.308Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:42:59.346Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:47:59.333Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:52:59.319Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:57:59.404Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:02:59.393Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:07:59.438Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:12:59.442Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:17:59.459Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:22:59.616Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:27:59.613Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:32:59.657Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:37:59.659Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:42:59.694Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:47:59.707Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:52:59.754Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:57:59.792Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:02:59.815Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:07:59.813Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:12:59.684Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:17:59.671Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:22:59.659Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:27:59.669Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:32:59.662Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:37:59.690Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:42:59.697Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:47:59.698Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:52:59.685Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:15.432Z  WARN 6721 --- [mobilemoney-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s868ms), soft-evicting connections from pool.
+2026-07-20T16:57:59.587Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:02:59.576Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:07:59.603Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:13:00.007Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:18:00.039Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:23:00.051Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:28:00.096Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:33:00.104Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:38:00.123Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:43:00.134Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:44:45.995Z  WARN 6721 --- [mobilemoney-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s776ms), soft-evicting connections from pool.
+2026-07-20T17:47:59.909Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:52:59.904Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:57:59.944Z  INFO 6721 --- [mobilemoney-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:44.346Z  WARN 6721 --- [mobilemoney-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@1a4ddcb3 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:54.013Z  WARN 6721 --- [mobilemoney-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@21dc26f0 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:58.119Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application MOBILEMONEY-SERVICE with eureka with status DOWN
+2026-07-20T18:00:58.120Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458120, current=DOWN, previous=UP]
+2026-07-20T18:00:58.125Z  INFO 6721 --- [mobilemoney-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MOBILEMONEY-SERVICE/192.168.1.14:mobilemoney-service:0: registering service...
+2026-07-20T18:00:58.211Z  INFO 6721 --- [mobilemoney-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MOBILEMONEY-SERVICE/192.168.1.14:mobilemoney-service:0 - registration status: 204
+2026-07-20T18:00:58.373Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.391Z  INFO 6721 --- [mobilemoney-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.656Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T18:00:58.683Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-20T18:00:59.481Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-20T18:00:59.483Z  INFO 6721 --- [mobilemoney-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

@@ -1,0 +1,3 @@
+/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/common-lib/src/main/java/com/agirfinance/common_lib/audit/AuditableEntity.java
+/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/common-lib/src/main/java/com/agirfinance/common_lib/audit/JpaAuditingConfig.java
+/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/common-lib/src/main/java/com/agirfinance/common_lib/audit/SecurityAuditorAware.java

@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">GED & Contrats - Suivi des Signatures</h4>
+    <p class="text-secondary">Gestion électronique des documents et validation des contrats de prêts et cautions.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/contrats/create">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Nouveau Contrat
+    </button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-4 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #6c757d;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Contrats en attente</p>
+        <h4 class="fw-bold mb-1">45</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #2ecc71;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Contrats Signés (30j)</p>
+        <h4 class="fw-bold mb-1 text-success">1,250</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #e74c3c;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Signatures Expirées</p>
+        <h4 class="fw-bold mb-1 text-danger">12</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Dernières signatures électroniques</h6>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Réf. Contrat</th>
+                <th>Client</th>
+                <th>Type de Document</th>
+                <th>Date d'Envoi</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#CTR-9823</td>
+                <td>Kouakou Jean</td>
+                <td>Contrat de Prêt Agricole</td>
+                <td>24/07/2026</td>
+                <td><span class="badge bg-warning">En attente</span></td>
+                <td><button class="btn btn-sm btn-outline-primary" (click)="relancer('#CTR-9823')">Relancer</button></td>
+              </tr>
+              <tr>
+                <td>#CTR-9822</td>
+                <td>Entreprise SOCOTRA</td>
+                <td>Caution Solidaire</td>
+                <td>23/07/2026</td>
+                <td><span class="badge bg-success">Signé</span></td>
+                <td><button class="btn btn-sm btn-outline-secondary" (click)="voirPDF('#CTR-9822')">Voir PDF</button></td>
+              </tr>
+              <tr>
+                <td>#CTR-9820</td>
+                <td>Tontine Les Mamans</td>
+                <td>Charte de Groupe</td>
+                <td>20/07/2026</td>
+                <td><span class="badge bg-danger">Expiré</span></td>
+                <td><button class="btn btn-sm btn-outline-danger" (click)="annulerContrat('#CTR-9820')">Annuler</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+com/agirfinance/common_lib/audit/AuditableEntity.class
+com/agirfinance/common_lib/audit/SecurityAuditorAware.class
+com/agirfinance/common_lib/audit/JpaAuditingConfig.class

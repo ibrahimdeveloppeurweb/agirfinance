@@ -1,0 +1,117 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Annuaire des Franchisés</h4>
+    <p class="text-secondary">Liste de tous les Agents Bancaires (Points de Service) agréés.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" (click)="toggleAdvancedFilters()">
+      <i class="btn-icon-prepend" data-feather="filter"></i>
+      {{ showAdvancedFilters ? 'Masquer Filtres' : 'Filtres Avancés' }}
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/franchises/new">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Ajouter un Agent
+    </button>
+  </div>
+</div>
+
+<!-- Filtres Avancés -->
+@if (showAdvancedFilters) {
+<div class="row mb-3">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Filtres Avancés</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Statut</label>
+            <select class="form-select form-select-sm">
+              <option value="">Tous les statuts</option>
+              <option value="Actif">Actif</option>
+              <option value="Inactif">Inactif</option>
+              <option value="Suspendu">Suspendu</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Localisation</label>
+            <select class="form-select form-select-sm">
+              <option value="">Toutes</option>
+              <option value="Abidjan">Abidjan</option>
+              <option value="Bouaké">Bouaké</option>
+              <option value="Korhogo">Korhogo</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fs-12px text-secondary mb-1">Trésorerie</label>
+            <select class="form-select form-select-sm">
+              <option value="">Tous les niveaux</option>
+              <option value="high">> 50,000 FCFA</option>
+              <option value="low">< 50,000 FCFA (Alerte)</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fs-12px text-secondary mb-1">Recherche libre</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Nom, ID Agent...">
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-sm btn-primary w-100">Appliquer les filtres</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID Agent</th>
+                <th>Nom de l'Enseigne</th>
+                <th>Responsable</th>
+                <th>Localisation</th>
+                <th>Trésorerie (E-Money)</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let agent of agents">
+                <td class="fw-bold">{{agent.id}}</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                      <i data-feather="briefcase" class="icon-sm"></i>
+                    </div>
+                    <span>{{agent.nom}}</span>
+                  </div>
+                </td>
+                <td>{{agent.responsable}}</td>
+                <td>
+                  <span class="d-block">{{agent.ville}}</span>
+                  <small class="text-muted">{{agent.quartier}}</small>
+                </td>
+                <td class="fw-bold" [class.text-danger]="agent.solde < 50000" [class.text-success]="agent.solde >= 50000">
+                  {{agent.solde | number}} FCFA
+                </td>
+                <td>
+                  <span class="badge" [class.bg-success]="agent.statut === 'Actif'" [class.bg-danger]="agent.statut === 'Suspendu'">{{agent.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary" [routerLink]="['/agir-finance/franchises/detail', agent.id]">Gérer</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

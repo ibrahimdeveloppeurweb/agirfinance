@@ -1,0 +1,139 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:52:42.330Z  INFO 6806 --- [virement-service] [           main] c.a.v.VirementServiceApplication         : Starting VirementServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 6806 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/virement-service/target/virement-service-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:52:42.336Z  INFO 6806 --- [virement-service] [           main] c.a.v.VirementServiceApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T13:52:42.442Z  INFO 6806 --- [virement-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-07-20T13:52:42.443Z  INFO 6806 --- [virement-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=virement-service, profiles=[default], label=null, version=null, state=null
+2026-07-20T13:52:44.634Z  INFO 6806 --- [virement-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-20T13:52:45.078Z  INFO 6806 --- [virement-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 416 ms. Found 1 JPA repository interface.
+2026-07-20T13:52:45.972Z  INFO 6806 --- [virement-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=973e2e08-2400-3153-bdb7-eb76b65a5e22
+2026-07-20T13:52:47.493Z  INFO 6806 --- [virement-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-07-20T13:52:47.534Z  INFO 6806 --- [virement-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:52:47.535Z  INFO 6806 --- [virement-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:52:47.615Z  INFO 6806 --- [virement-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 5163 ms
+2026-07-20T13:52:48.574Z  INFO 6806 --- [virement-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-20T13:52:48.774Z  INFO 6806 --- [virement-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-07-20T13:52:50.498Z  INFO 6806 --- [virement-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-20T13:52:50.591Z  INFO 6806 --- [virement-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-20T13:52:51.139Z  INFO 6806 --- [virement-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@39451d92
+2026-07-20T13:52:51.142Z  INFO 6806 --- [virement-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-20T13:52:51.244Z  WARN 6806 --- [virement-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-20T13:52:51.301Z  INFO 6806 --- [virement-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/virement-service_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 15.18
+	Default catalog/schema: virement-service_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-07-20T13:52:54.438Z  INFO 6806 --- [virement-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-20T13:52:54.656Z  INFO 6806 --- [virement-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T13:52:54.911Z  INFO 6806 --- [virement-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-20T13:52:57.127Z  WARN 6806 --- [virement-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-20T13:52:59.641Z  WARN 6806 --- [virement-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 141f8b97-2b8c-415e-a981-ec46a2e5a6ab
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-07-20T13:52:59.763Z  INFO 6806 --- [virement-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-20T13:53:00.663Z  INFO 6806 --- [virement-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-20T13:53:00.933Z  INFO 6806 --- [virement-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:53:01.089Z  WARN 6806 --- [virement-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:53:01.305Z  INFO 6806 --- [virement-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49904 (http) with context path '/'
+2026-07-20T13:53:01.307Z  INFO 6806 --- [virement-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 49904
+2026-07-20T13:53:01.327Z  INFO 6806 --- [virement-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:53:01.447Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:53:01.457Z  INFO 6806 --- [virement-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:53:01.502Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:53:01.503Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:53:02.598Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:53:02.602Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:53:02.609Z  INFO 6806 --- [virement-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:53:02.613Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555582612 with initial instances count: 5
+2026-07-20T13:53:02.621Z  INFO 6806 --- [virement-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application VIREMENT-SERVICE with eureka with status UP
+2026-07-20T13:53:02.634Z  INFO 6806 --- [virement-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555582634, current=UP, previous=STARTING]
+2026-07-20T13:53:02.640Z  INFO 6806 --- [virement-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VIREMENT-SERVICE/192.168.1.14:virement-service:0: registering service...
+2026-07-20T13:53:02.691Z  INFO 6806 --- [virement-service] [           main] c.a.v.VirementServiceApplication         : Started VirementServiceApplication in 23.187 seconds (process running for 25.022)
+2026-07-20T13:53:02.724Z  INFO 6806 --- [virement-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VIREMENT-SERVICE/192.168.1.14:virement-service:0 - registration status: 204
+2026-07-20T13:58:01.550Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:03:01.550Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:08:01.565Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:13:01.561Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:18:01.826Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:23:01.827Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:28:01.875Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:30:51.624Z  WARN 6806 --- [virement-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s766ms), soft-evicting connections from pool.
+2026-07-20T14:33:01.638Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:38:01.627Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:43:01.666Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:48:01.653Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:53:01.640Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:58:01.722Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:03:01.709Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:08:01.750Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:13:01.755Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:18:01.773Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:23:01.924Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:28:01.923Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:33:01.977Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:38:01.973Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:43:02.006Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:48:02.002Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:53:02.051Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:58:02.071Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:03:02.098Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:08:02.093Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:10:22.506Z  WARN 6806 --- [virement-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s871ms), soft-evicting connections from pool.
+2026-07-20T16:13:01.962Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:18:01.948Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:23:01.935Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:28:01.943Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:33:01.933Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:38:01.957Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:43:01.993Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:48:01.997Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:53:01.984Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:22.602Z  WARN 6806 --- [virement-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s866ms), soft-evicting connections from pool.
+2026-07-20T16:58:01.887Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:03:01.870Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:08:01.897Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:13:02.303Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:18:02.332Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:23:02.348Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:28:02.392Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:33:02.399Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:38:02.421Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:43:02.425Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:44:53.185Z  WARN 6806 --- [virement-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s779ms), soft-evicting connections from pool.
+2026-07-20T17:48:02.199Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:53:02.193Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:58:02.227Z  INFO 6806 --- [virement-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:55.984Z  WARN 6806 --- [virement-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@14308a3 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:58.148Z  INFO 6806 --- [virement-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application VIREMENT-SERVICE with eureka with status DOWN
+2026-07-20T18:00:58.149Z  INFO 6806 --- [virement-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458149, current=DOWN, previous=UP]
+2026-07-20T18:00:58.155Z  INFO 6806 --- [virement-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VIREMENT-SERVICE/192.168.1.14:virement-service:0: registering service...
+2026-07-20T18:00:58.220Z  INFO 6806 --- [virement-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VIREMENT-SERVICE/192.168.1.14:virement-service:0 - registration status: 204
+2026-07-20T18:00:58.231Z  INFO 6806 --- [virement-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.275Z  INFO 6806 --- [virement-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.376Z  INFO 6806 --- [virement-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T18:00:58.510Z  INFO 6806 --- [virement-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-20T18:00:58.560Z  INFO 6806 --- [virement-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-20T18:00:58.562Z  INFO 6806 --- [virement-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Recouvrement & Prêts Non-Performants (NPL)</h4>
+    <p class="text-secondary">Gestion des impayés, actions de relance et restructuration de la dette.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-danger btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="mail"></i>
+      Campagne de Relance SMS (Groupe)
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 stretch-card">
+    <div class="card border-0 shadow-sm border-top border-danger border-3">
+      <div class="card-body">
+        
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <h6 class="card-title mb-0">Dossiers en souffrance</h6>
+          <div class="d-flex gap-2">
+            <span class="badge bg-warning text-dark border p-2">NPL > 30j : 4.5M FCFA</span>
+            <span class="badge bg-danger p-2">NPL > 90j : 12.8M FCFA</span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Crédit</th>
+                <th>Client</th>
+                <th>Reste à Payer</th>
+                <th>Jours de Retard</th>
+                <th>Phase Actuelle</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let npl of nplList">
+                <td class="text-muted fw-bold">{{ npl.ref }}</td>
+                <td>{{ npl.client }}</td>
+                <td class="fw-bold text-danger">{{ npl.montant }}</td>
+                <td><span class="badge bg-light text-danger border border-danger">{{ npl.joursRetard }} jours</span></td>
+                <td>{{ npl.phase }}</td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-warning]="npl.statut.includes('30j')" 
+                    [class.bg-danger]="npl.statut.includes('90j') || npl.statut.includes('Sévère')">
+                    {{ npl.statut }}
+                  </span>
+                </td>
+                <td>
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      Action
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item"><i data-feather="phone" class="icon-xs me-2"></i> Enregistrer Appel</a></li>
+                      <li><a class="dropdown-item"><i data-feather="refresh-ccw" class="icon-xs me-2"></i> Restructurer Dette</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger"><i data-feather="alert-octagon" class="icon-xs me-2"></i> Activer Caution Solidaire</a></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info mt-4 d-flex align-items-center mb-0" role="alert">
+          <i data-feather="info" class="icon-md me-3"></i>
+          <div>
+            <strong>Politique "Zéro Frais Caché" :</strong> Conformément aux règles d'inclusion financière, les pénalités de retard sont plafonnées à 10% du capital restant dû. Ne pas facturer d'agios non prévus au contrat.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

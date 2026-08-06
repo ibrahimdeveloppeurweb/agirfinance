@@ -1,0 +1,63 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Générer un Nouveau Contrat</h4>
+    <p class="text-secondary">Création et émission d'un nouveau contrat de prêt ou convention.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/contrats/dashboard">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-uppercase mb-4">Informations du Document</h6>
+        <form>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Client</label>
+              <select class="form-select">
+                <option selected disabled>Sélectionner un client...</option>
+                <option>Kouakou Jean (ID: 10293)</option>
+                <option>Entreprise SOCOTRA (ID: 10294)</option>
+                <option>Tontine Les Mamans (ID: 10295)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Type de Contrat (Modèle GED)</label>
+              <select class="form-select">
+                <option selected disabled>Sélectionner un modèle...</option>
+                <option>Contrat de Prêt Personnel</option>
+                <option>Convention de Caution Solidaire</option>
+                <option>Conditions Générales d'Ouverture</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Mode de Signature Privilégié</label>
+              <select class="form-select">
+                <option>Signature Électronique (Envoi SMS/OTP)</option>
+                <option>Signature Manuscrite (Téléchargement & Scan PDF)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Pièces jointes optionnelles</label>
+              <input class="form-control" type="file" id="formFile">
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center mt-4 border-top pt-4">
+            <button class="btn btn-primary me-2" type="button" routerLink="/agir-finance/contrats/dashboard">Générer et Envoyer</button>
+            <button class="btn btn-outline-secondary" routerLink="/agir-finance/contrats/dashboard" type="button">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

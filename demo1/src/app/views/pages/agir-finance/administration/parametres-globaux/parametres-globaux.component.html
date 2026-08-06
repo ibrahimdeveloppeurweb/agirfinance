@@ -1,0 +1,77 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Paramètres Globaux</h4>
+    <p class="text-secondary">Configuration des règles métiers transverses (Taux BCEAO, Plafonds KYC, Limites).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Enregistrer les modifications
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4"><i data-feather="percent" class="icon-sm text-primary me-2"></i> Taux & Tarifications (Zéro Frais Caché)</h6>
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Taux d'Usure Maximum (BCEAO)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="24.00">
+              <span class="input-group-text">% annuel</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Plafond des Pénalités de Retard</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="5.00">
+              <span class="input-group-text">% du capital</span>
+            </div>
+            <small class="text-muted">Conformément à la politique d'inclusion, les pénalités ne peuvent excéder ce plafond.</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Taux de Rémunération Épargne (Taux Minimum)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="3.50">
+              <span class="input-group-text">% annuel</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4"><i data-feather="shield" class="icon-sm text-primary me-2"></i> Limites Réglementaires (KYC)</h6>
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Plafond Solde - Compte Tier 1 (Simplifié)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="2000000">
+              <span class="input-group-text">FCFA</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Limite Mensuelle Cumulée (Tier 1)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="10000000">
+              <span class="input-group-text">FCFA</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Délai conservation données inactives (RGPD/ARTCI)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="10">
+              <span class="input-group-text">Années</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

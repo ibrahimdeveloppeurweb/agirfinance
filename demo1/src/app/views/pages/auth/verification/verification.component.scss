@@ -1,0 +1,46 @@
+.full-screen-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* Image de fond : Thème Finance / Banque / Microfinance */
+  background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+  background-size: cover;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0, 0.4); 
+    backdrop-filter: blur(8px);
+    z-index: 1001;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1002;
+  border-radius: 8px; /* Match standard template radius */
+  background-color: #ffffff;
+  border: 1px solid rgba(0,0,0,0.05); /* very light border */
+}
+
+.otp-input {
+  width: 55px;
+  height: 60px;
+  border-radius: 8px; /* Softer radius */
+  border: 1px solid #e8ebf1; /* NobleUI typical border color */
+  transition: all 0.2s ease-in-out;
+  color: #000;
+  background-color: #fff;
+  
+  &:focus {
+    border-color: #6571ff; /* Primary color */
+    box-shadow: 0 0 0 0.2rem rgba(101, 113, 255, 0.15); /* Softer shadow */
+    outline: none;
+  }
+}

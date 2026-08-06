@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Tableau de Bord du Référent : <span class="text-primary">{{ referentId }}</span></h4>
+    <p class="text-secondary">Suivi de la réputation de <strong>{{ referent.nom }}</strong> et des performances de remboursement de ses recommandés.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/groupe/caution">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour à l'annuaire
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Profil du Garant Moral</h6>
+        
+        <div class="text-center mb-4">
+          <div class="wd-80 ht-80 rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3">
+            <h2 class="text-primary fw-bold mb-0">{{ referent.nom.charAt(0) }}</h2>
+          </div>
+          <h5 class="fw-bold">{{ referent.nom }}</h5>
+          <p class="text-muted">{{ referent.communaute }}</p>
+          <span class="badge bg-success mt-1">{{ referent.statut }}</span>
+        </div>
+
+        <hr>
+
+        <div class="mt-3">
+          <label class="tx-11 fw-bolder mb-0 text-uppercase">Téléphone :</label>
+          <p class="text-muted">{{ referent.telephone }}</p>
+        </div>
+        <div class="mt-3">
+          <label class="tx-11 fw-bolder mb-0 text-uppercase">Enrôlé le :</label>
+          <p class="text-muted">{{ referent.dateEnrolement }}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-success border-3">
+      <div class="card-body">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h6 class="card-title mb-0">Indicateur de Réputation</h6>
+          <span class="badge bg-light text-dark border">Basé sur les remboursements</span>
+        </div>
+
+        <div class="row align-items-center mb-5">
+          <div class="col-md-4 text-center">
+            <h1 class="display-3 fw-bold text-success mb-0">{{ referent.reputationScore }}</h1>
+            <p class="text-muted fs-13px">Score de Réputation / 100</p>
+          </div>
+          <div class="col-md-8">
+            <p class="text-muted fs-13px mb-2">Un score élevé confère à ce référent un pouvoir de recommandation maximal (Plafonds de crédits plus élevés pour ses filleuls).</p>
+            <div class="progress" style="height: 10px;">
+              <div class="progress-bar bg-success" role="progressbar" [style.width]="referent.reputationScore + '%'"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-1">
+              <small class="text-danger">Risque</small>
+              <small class="text-warning">Moyen</small>
+              <small class="text-success">Excellent</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="card-title mb-0">Dossiers Cautionnés (Filleuls)</h6>
+          <button class="btn btn-primary btn-sm btn-icon-text" (click)="openAddClientModal(addClientModal)">
+            <i class="btn-icon-prepend icon-sm" data-feather="plus"></i>
+            Associer un Client
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Nom du Client</th>
+                <th>Montant Octroyé</th>
+                <th>Statut du Crédit</th>
+                <th>Incidents (Retards)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let client of clients">
+                <td class="fw-bold">{{ client.nom }}</td>
+                <td>{{ client.montant }}</td>
+                <td>
+                  <span class="badge" [class.bg-info]="client.statut === 'En cours'" [class.bg-secondary]="client.statut === 'Soldé'">{{ client.statut }}</span>
+                </td>
+                <td>
+                  <span class="fw-bold" [class.text-danger]="client.retards > 0" [class.text-success]="client.retards === 0">
+                    {{ client.retards }} retard(s)
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-warning mt-4 mb-0 d-flex align-items-center">
+          <i data-feather="alert-circle" class="icon-md me-3"></i>
+          <p class="mb-0 fs-13px"><strong>Gouvernance éthique :</strong> Le garant n'est pas tenu de rembourser financièrement à la place de ses filleuls. Si les incidents se multiplient, c'est son <strong>Score de Réputation</strong> qui baissera, l'empêchant de recommander d'autres membres de la communauté à l'avenir.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Associer un Client -->
+<ng-template #addClientModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Associer un Client (Filleul)</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')" aria-label="Close"></button>
+  </div>
+  <div class="modal-body">
+    <form>
+      <div class="mb-3">
+        <label class="form-label">Sélectionner un Client</label>
+        <select class="form-select">
+          <option selected disabled>Choisir un client...</option>
+          <option value="1">Traoré Ibrahim - 150 000 FCFA</option>
+          <option value="2">N'Guessan Akissi - 300 000 FCFA</option>
+          <option value="3">Ouédraogo Salif - 50 000 FCFA</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Lien de parenté / Connaissance</label>
+        <input type="text" class="form-control" placeholder="Ex: Membre de la coopérative">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Date de validation de la caution</label>
+        <input type="date" class="form-control">
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss('Cancel')">Annuler</button>
+    <button type="button" class="btn btn-primary" (click)="modal.close('Save')">Associer le Client</button>
+  </div>
+</ng-template>

@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Audits & Conformité (Contrôle à distance)</h4>
+    <p class="text-secondary">Surveillance anti-blanchiment (AML) et respect des normes opérationnelles par les agents.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-danger border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-4 text-danger">Alertes de Conformité et Transactions Suspectes</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Date de détection</th>
+                <th>Agent incriminé</th>
+                <th>Type d'anomalie</th>
+                <th>Niveau de Gravité</th>
+                <th>Statut / Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of anomalies">
+                <td class="text-muted">{{a.date}}</td>
+                <td class="fw-bold">{{a.agent}}</td>
+                <td>{{a.type}}</td>
+                <td>
+                  <span class="badge" [class.bg-danger]="a.gravite === 'Haute'" [class.bg-warning]="a.gravite === 'Moyenne'">{{a.gravite}}</span>
+                </td>
+                <td>{{a.statut}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+# Cette configuration sera partagée avec TOUS les microservices
+
+spring:
+  flyway:
+    enabled: false
+  # Base de données PostgreSQL (L'URL s'adapte au nom du service)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${spring.application.name}_db
+    username: agir
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # RabbitMQ
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  # Redis
+  redis:
+    host: localhost
+    port: 6379
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true

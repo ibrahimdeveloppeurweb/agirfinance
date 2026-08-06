@@ -1,0 +1,137 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Analyse de la Demande : <span class="text-primary">{{ demandeId }}</span></h4>
+    <p class="text-secondary">Évaluation du risque et décision d'octroi basée sur le scoring comportemental.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/credit/demandes">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour aux demandes
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Informations du Demandeur</h6>
+        
+        <div class="mb-3">
+          <label class="text-muted fs-12px text-uppercase fw-bold">Client (Emprunteur)</label>
+          <p class="fw-bold fs-15px mb-0">{{ demande.client }}</p>
+          <span class="badge bg-light text-secondary border mt-1">{{ demande.kycLevel }}</span>
+        </div>
+
+        <div class="mb-3">
+          <label class="text-muted fs-12px text-uppercase fw-bold">Produit Sollicité</label>
+          <p class="fw-bold mb-0">{{ demande.produit }}</p>
+        </div>
+
+        <div class="mb-3">
+          <label class="text-muted fs-12px text-uppercase fw-bold">Montant Demandé</label>
+          <h4 class="text-success fw-bold">{{ demande.montant }}</h4>
+        </div>
+
+        <div class="mb-3">
+          <label class="text-muted fs-12px text-uppercase fw-bold">Durée / Taux</label>
+          <p class="fw-bold mb-0">{{ demande.duree }} (Taux: {{ demande.taux }})</p>
+        </div>
+
+        <hr>
+
+        <div class="d-flex flex-column gap-2 mt-4">
+          <button class="btn btn-success w-100 fw-bold"><i data-feather="check-circle" class="icon-sm me-2"></i>Approuver le Crédit</button>
+          <button class="btn btn-warning w-100"><i data-feather="shield" class="icon-sm me-2"></i>Exiger Garantie Solidaire</button>
+          <button class="btn btn-danger w-100"><i data-feather="x-circle" class="icon-sm me-2"></i>Rejeter la Demande</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h6 class="card-title mb-1">Score Comportemental & Recommandation IA</h6>
+            <p class="text-muted fs-13px mb-0">Basé sur l'analyse de l'algorithme d'inclusion financière.</p>
+          </div>
+          <div class="text-end">
+            <span class="d-block text-muted fs-12px text-uppercase">Score Global</span>
+            <h2 class="mb-0" [ngClass]="{'text-success': demande.scoreGlobal === 'A', 'text-info': demande.scoreGlobal === 'B', 'text-warning': demande.scoreGlobal === 'C', 'text-danger': demande.scoreGlobal === 'D'}">
+              Grade {{ demande.scoreGlobal }}
+            </h2>
+          </div>
+        </div>
+
+        <div class="alert mb-4" [ngClass]="{'alert-success': demande.decisionIA.includes('Auto'), 'alert-warning': demande.decisionIA.includes('Revue'), 'alert-danger': demande.decisionIA.includes('Élevé')}">
+          <div class="d-flex align-items-center">
+            <i data-feather="cpu" class="icon-md me-3"></i>
+            <div>
+              <h6 class="alert-heading mb-1 fw-bold">Recommandation du système : {{ demande.decisionIA }}</h6>
+              <span class="fs-13px" *ngIf="demande.scoreGlobal === 'B'">Ce profil présente un risque faible. L'historique des flux financiers est solide, bien que la caution morale soit moyenne. Approbation automatique recommandée pour ce montant.</span>
+            </div>
+          </div>
+        </div>
+
+        <h6 class="mb-3">Détail des Piliers de Scoring</h6>
+
+        <div class="row">
+          <!-- Pilier 1 -->
+          <div class="col-md-12 mb-3">
+            <div class="border p-3 rounded">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-primary"><i data-feather="activity" class="icon-sm me-2"></i>1. Régularité des Flux Financiers</span>
+                <span class="badge bg-primary">{{ piliers.flux.poids }} du score</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <div class="progress flex-grow-1 me-3" style="height: 8px;">
+                  <div class="progress-bar bg-primary" role="progressbar" [style.width]="piliers.flux.score + '%'"></div>
+                </div>
+                <span class="fw-bold">{{ piliers.flux.score }}/100</span>
+              </div>
+              <p class="text-muted fs-13px mb-0">{{ piliers.flux.detail }}</p>
+            </div>
+          </div>
+
+          <!-- Pilier 2 -->
+          <div class="col-md-12 mb-3">
+            <div class="border p-3 rounded">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-success"><i data-feather="users" class="icon-sm me-2"></i>2. Caution Morale (Communauté)</span>
+                <span class="badge bg-success">{{ piliers.caution.poids }} du score</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <div class="progress flex-grow-1 me-3" style="height: 8px;">
+                  <div class="progress-bar bg-success" role="progressbar" [style.width]="piliers.caution.score + '%'"></div>
+                </div>
+                <span class="fw-bold">{{ piliers.caution.score }}/100</span>
+              </div>
+              <p class="text-muted fs-13px mb-0">{{ piliers.caution.detail }}</p>
+            </div>
+          </div>
+
+          <!-- Pilier 3 -->
+          <div class="col-md-12 mb-1">
+            <div class="border p-3 rounded">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-info"><i data-feather="smartphone" class="icon-sm me-2"></i>3. Comportement Alternatif</span>
+                <span class="badge bg-info">{{ piliers.mobile.poids }} du score</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <div class="progress flex-grow-1 me-3" style="height: 8px;">
+                  <div class="progress-bar bg-info" role="progressbar" [style.width]="piliers.mobile.score + '%'"></div>
+                </div>
+                <span class="fw-bold">{{ piliers.mobile.score }}/100</span>
+              </div>
+              <p class="text-muted fs-13px mb-0">{{ piliers.mobile.detail }}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

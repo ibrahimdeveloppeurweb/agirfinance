@@ -1,0 +1,135 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Opérations & Flux (Virements & Mobile Money)</h4>
+    <p class="text-secondary">Pilotage centralisé des transferts financiers et suivi des API opérateurs.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text me-2 mb-2 mb-md-0" routerLink="/agir-finance/operations/mobile-money">
+      <i class="btn-icon-prepend" data-feather="smartphone"></i>
+      Dépôt / Retrait Mobile
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/operations/virements">
+      <i class="btn-icon-prepend" data-feather="repeat"></i>
+      Nouveau Virement
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-xl-12 stretch-card">
+    <div class="row flex-grow-1">
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card border-0 shadow-sm border-top border-success border-3">
+          <div class="card-body">
+            <h6 class="card-title mb-2 fs-13px text-uppercase">Volume du Jour</h6>
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h3 class="mb-0">125M <span class="fs-12px text-muted">FCFA</span></h3>
+              <p class="text-success fs-12px mb-0">
+                <i data-feather="arrow-up" class="icon-sm"></i> 12%
+              </p>
+            </div>
+            <p class="text-muted mt-2 fs-12px">En hausse par rapport à hier</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card border-0 shadow-sm border-top border-primary border-3">
+          <div class="card-body">
+            <h6 class="card-title mb-2 fs-13px text-uppercase">Transactions Orange/MTN</h6>
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h3 class="mb-0">4,250</h3>
+            </div>
+            <p class="text-muted mt-2 fs-12px">Total des opérations Mobile Money du jour</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card border-0 shadow-sm border-top border-warning border-3">
+          <div class="card-body">
+            <h6 class="card-title mb-2 fs-13px text-uppercase">Virements en attente</h6>
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h3 class="mb-0 text-warning">18</h3>
+            </div>
+            <p class="text-muted mt-2 fs-12px">Nécessitent une validation manuelle</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card border-0 shadow-sm border-top border-danger border-3">
+          <div class="card-body">
+            <h6 class="card-title mb-2 fs-13px text-uppercase">Échecs / Circuit Breaker</h6>
+            <div class="d-flex justify-content-between align-items-baseline">
+              <h3 class="mb-0 text-danger">0.8%</h3>
+              <p class="text-danger fs-12px mb-0">
+                <i data-feather="arrow-down" class="icon-sm"></i>
+              </p>
+            </div>
+            <p class="text-muted mt-2 fs-12px">Taux d'échec des API opérateurs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h6 class="card-title mb-0">Évolution des Flux (Cash-In vs Cash-Out)</h6>
+        </div>
+        <apx-chart
+          [series]="volumeChartOptions.series!"
+          [chart]="volumeChartOptions.chart!"
+          [colors]="volumeChartOptions.colors!"
+          [grid]="volumeChartOptions.grid!"
+          [xaxis]="volumeChartOptions.xaxis!"
+          [yaxis]="volumeChartOptions.yaxis!"
+          [stroke]="volumeChartOptions.stroke!"
+          [legend]="volumeChartOptions.legend!"
+          [dataLabels]="volumeChartOptions.dataLabels!">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h6 class="card-title mb-0">Répartition par Canal</h6>
+        </div>
+        <apx-chart
+          [series]="canalChartOptions.series!"
+          [chart]="canalChartOptions.chart!"
+          [colors]="canalChartOptions.colors!"
+          [labels]="canalChartOptions.labels!"
+          [legend]="canalChartOptions.legend!"
+          [dataLabels]="canalChartOptions.dataLabels!"
+          [plotOptions]="canalChartOptions.plotOptions!"
+          [stroke]="canalChartOptions.stroke!">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <i data-feather="info" class="text-primary me-3 icon-lg"></i>
+          <div>
+            <h6 class="mb-1">Circuit Breaker API (Mobile Money)</h6>
+            <p class="mb-0 fs-13px text-muted">Le système est actuellement en surveillance active. Les appels vers l'API Orange Money Côte d'Ivoire affichent un taux de latence de 400ms (Statut : <span class="badge bg-success">Normal</span>). En cas de dépassement, les requêtes seront automatiquement placées en file d'attente (RabbitMQ).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

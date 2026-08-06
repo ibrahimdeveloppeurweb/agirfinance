@@ -1,0 +1,47 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Gestion des Rôles & Habilitations</h4>
+    <p class="text-secondary">Définissez les niveaux de permissions et les accès par fonction.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="plus-circle"></i>
+      Créer un Rôle
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Nom du Rôle</th>
+                <th>Description</th>
+                <th>Utilisateurs associés</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of roles">
+                <td class="fw-bold">{{r.nom}}</td>
+                <td class="text-muted">{{r.description}}</td>
+                <td>
+                  <span class="badge bg-light text-dark border">{{r.users}} employés</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-2">Modifier Permissions</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

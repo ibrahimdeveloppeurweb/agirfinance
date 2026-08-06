@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Multi-Devises & Opérations de Change (Forex)</h4>
+    <p class="text-secondary">Gestion des taux de change et historiques des conversions monétaires internationales.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="refresh-cw"></i>
+      Mettre à jour les taux
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <!-- Table des Taux -->
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Taux de Change (Base : FCFA)</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Devise</th>
+                <th>Nom</th>
+                <th>Taux Achat (Nous achetons)</th>
+                <th>Taux Vente (Nous vendons)</th>
+                <th>Tendance</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rate of rates">
+                <td>
+                  <span class="badge bg-primary fs-12px">{{ rate.currency }}</span>
+                </td>
+                <td class="text-muted">{{ rate.code }}</td>
+                <td class="fw-bold text-success">{{ rate.buy | number:'1.2-2' }} FCFA</td>
+                <td class="fw-bold text-danger">{{ rate.sell | number:'1.2-2' }} FCFA</td>
+                <td>
+                  <i *ngIf="rate.trend === 'up'" data-feather="trending-up" class="icon-sm text-success"></i>
+                  <i *ngIf="rate.trend === 'down'" data-feather="trending-down" class="icon-sm text-danger"></i>
+                  <i *ngIf="rate.trend === 'stable'" data-feather="minus" class="icon-sm text-secondary"></i>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-info">Ajuster marge</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulateur / Calculateur -->
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4"><i data-feather="calculator" class="icon-sm me-2"></i>Simulateur de Change</h6>
+        
+        <div class="mb-3">
+          <label class="form-label fs-13px fw-bold">Montant à convertir</label>
+          <input type="number" class="form-control" [(ngModel)]="calcAmount" (input)="calculateExchange()" placeholder="Ex: 5000">
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label fs-13px text-muted">De</label>
+            <select class="form-select" [(ngModel)]="calcFrom" (change)="calculateExchange()">
+              <option value="FCFA">FCFA</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label fs-13px text-muted">Vers</label>
+            <select class="form-select" [(ngModel)]="calcTo" (change)="calculateExchange()">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="FCFA">FCFA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 bg-white border rounded text-center">
+          <p class="text-secondary fs-12px mb-1">Montant obtenu estimé</p>
+          <h3 class="fw-bold text-primary mb-0">{{ calcResult | number:'1.2-2' }} {{ calcTo }}</h3>
+          <small class="text-muted fs-11px mt-2 d-block">*Inclut la commission de change AGIR Finance.</small>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4">Exécuter l'opération pour un client</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Historique des Opérations de Change</h6>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Réf.</th>
+                <th>Client</th>
+                <th>Sens</th>
+                <th>Montant Base</th>
+                <th>Taux Appliqué</th>
+                <th>Date</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let log of exchangeLogs">
+                <td class="text-muted">{{ log.id }}</td>
+                <td class="fw-medium">{{ log.client }}</td>
+                <td><span class="badge bg-light text-dark border">{{ log.from }} <i data-feather="arrow-right" class="icon-xs mx-1"></i> {{ log.to }}</span></td>
+                <td class="fw-bold">{{ log.amount }} {{ log.from }}</td>
+                <td>{{ log.rate }}</td>
+                <td class="text-muted">{{ log.date }}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="log.status === 'Exécuté'" [class.bg-warning]="log.status === 'En attente'">{{ log.status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

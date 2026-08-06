@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Modèles de Messages (Templates)</h4>
+    <p class="text-secondary">Personnalisation des textes envoyés automatiquement par SMS, Push ou Email.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" (click)="createTemplate()">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Nouveau Modèle
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h6 class="card-title mb-2">Confirmation de Dépôt (SMS)</h6>
+          <span class="badge bg-success">Actif</span>
+        </div>
+        <div class="p-3 bg-light rounded mt-3 mb-3" style="font-family: monospace;">
+          "AGIR Finance: Votre dépôt de [montant] XOF a été crédité sur votre compte [compte_id]. Nouveau solde: [solde_actuel] XOF."
+        </div>
+        <button class="btn btn-sm btn-outline-primary mt-2" (click)="editTemplate('Confirmation de Dépôt')">Modifier le modèle</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h6 class="card-title mb-2">Alerte Échéance Crédit (Push)</h6>
+          <span class="badge bg-warning">En révision</span>
+        </div>
+        <div class="p-3 bg-light rounded mt-3 mb-3" style="font-family: monospace;">
+          "Rappel: Votre mensualité de [montant_echeance] arrive à échéance le [date_echeance]. Merci de provisionner votre compte."
+        </div>
+        <button class="btn btn-sm btn-outline-primary mt-2" (click)="editTemplate('Alerte Échéance Crédit')">Modifier le modèle</button>
+      </div>
+    </div>
+  </div>
+</div>

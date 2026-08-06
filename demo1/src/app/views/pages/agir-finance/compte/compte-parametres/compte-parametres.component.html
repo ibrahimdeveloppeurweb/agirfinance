@@ -1,0 +1,123 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Paramètres Généraux du Compte-Service</h4>
+    <p class="text-secondary">Configuration des taux d'intérêts, frais de tenue de compte et limites KYC (selon réglementation BCEAO).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Sauvegarder les modifications
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <!-- Taux d'intérêts & Frais -->
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4"><i data-feather="percent" class="icon-sm me-2"></i>Taux d'Intérêts & Frais de Tenue de Compte</h6>
+        
+        <form>
+          <div class="mb-4">
+            <label class="form-label fw-bold">Taux de Rémunération de l'Épargne (%)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" value="3.5" step="0.1">
+              <span class="input-group-text">% par an</span>
+            </div>
+            <small class="text-muted fs-12px mt-1 d-block">Intérêts calculés quotidiennement et versés à la fin du trimestre.</small>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold">Frais de Tenue de Compte (Mensuel)</label>
+            <div class="input-group">
+              <span class="input-group-text">Compte Courant</span>
+              <input type="number" class="form-control" value="1000">
+              <span class="input-group-text">FCFA</span>
+            </div>
+            <div class="input-group mt-2">
+              <span class="input-group-text bg-light text-muted">Compte Épargne (Zéro Frais)</span>
+              <input type="number" class="form-control bg-light text-muted" value="0" readonly>
+              <span class="input-group-text bg-light text-muted">FCFA</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="agiosSwitch" checked>
+              <label class="form-check-label fw-bold" for="agiosSwitch">Autoriser les découverts (Agios Automatiques)</label>
+            </div>
+            <small class="text-muted fs-12px d-block mt-1 ms-4">Si activé, le compte peut passer en négatif dans la limite autorisée par le module Crédit.</small>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Plafonds KYC -->
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4"><i data-feather="shield" class="icon-sm me-2"></i>Plafonds de Conformité (Limites KYC BCEAO)</h6>
+        
+        <form>
+          <div class="border p-3 rounded mb-3 bg-light">
+            <h6 class="mb-3 fw-bold text-primary">Niveau : Tier 1 (Ouverture Simplifiée)</h6>
+            <div class="row">
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Solde Maximum Autorisé</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" value="200000">
+                  <span class="input-group-text">FCFA</span>
+                </div>
+              </div>
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Cumul Dépôts / Mois</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" value="500000">
+                  <span class="input-group-text">FCFA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border p-3 rounded mb-3">
+            <h6 class="mb-3 fw-bold text-success">Niveau : Tier 2 (Standard / CNI)</h6>
+            <div class="row">
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Solde Maximum Autorisé</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" value="2000000">
+                  <span class="input-group-text">FCFA</span>
+                </div>
+              </div>
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Cumul Dépôts / Mois</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" value="10000000">
+                  <span class="input-group-text">FCFA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border p-3 rounded border-warning">
+            <h6 class="mb-3 fw-bold text-warning">Niveau : Tier 3 (Premium / B2B)</h6>
+            <div class="row">
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Solde Maximum Autorisé</label>
+                <input type="text" class="form-control form-control-sm bg-light" value="Illimité" readonly>
+              </div>
+              <div class="col-sm-6 mb-2">
+                <label class="form-label fs-13px text-muted mb-1">Cumul Dépôts / Mois</label>
+                <input type="text" class="form-control form-control-sm bg-light" value="Illimité" readonly>
+              </div>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

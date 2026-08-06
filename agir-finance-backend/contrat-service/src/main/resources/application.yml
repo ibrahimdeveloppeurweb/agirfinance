@@ -1,0 +1,40 @@
+spring.config.import: optional:configserver:http://localhost:8888
+server:
+  port: 8096
+
+spring:
+  application:
+    name: contrat-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/contrat_db
+    username: agir
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    preferIpAddress: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

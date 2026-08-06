@@ -1,0 +1,143 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Supervision du Portefeuille de Crédit</h4>
+    <p class="text-secondary">Indicateurs de risque, encours global et qualité du portefeuille (NPL).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/credit/scoring">
+      <i class="btn-icon-prepend" data-feather="settings"></i>
+      Moteur de Scoring
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/credit/demandes">
+      <i class="btn-icon-prepend" data-feather="file-text"></i>
+      Traiter les demandes
+    </button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100 border-0 shadow-sm border-start border-primary border-4">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Encours Total (Gross Portfolio)</p>
+        <h3 class="fw-bold mb-0 text-primary">{{ stats.encoursTotal }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100 border-0 shadow-sm border-start border-success border-4">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Décaissé ce mois</p>
+        <h3 class="fw-bold mb-0">{{ stats.decaisseMois }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100 border-0 shadow-sm border-start border-danger border-4">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Taux de Défaut (NPL > 90j)</p>
+            <h3 class="fw-bold mb-0 text-danger">{{ stats.tauxNPL }}</h3>
+          </div>
+          <i data-feather="alert-triangle" class="icon-lg text-danger opacity-50"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100 border-0 shadow-sm border-start border-info border-4">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Taux de Recouvrement</p>
+        <h3 class="fw-bold mb-0 text-info">{{ stats.tauxRecouvrement }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Répartition par Secteur</h6>
+        <apx-chart
+          [series]="portfolioChartOptions.series"
+          [chart]="portfolioChartOptions.chart"
+          [colors]="portfolioChartOptions.colors"
+          [labels]="portfolioChartOptions.labels"
+          [legend]="portfolioChartOptions.legend"
+          [dataLabels]="portfolioChartOptions.dataLabels"
+          [plotOptions]="portfolioChartOptions.plotOptions"
+          [stroke]="portfolioChartOptions.stroke">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="card-title mb-0">Évolution du Risque (Taux NPL)</h6>
+          <span class="badge bg-light text-success border"><i data-feather="trending-down" class="icon-xs me-1"></i> Baisse du risque</span>
+        </div>
+        <apx-chart
+          [series]="nplTrendChartOptions.series"
+          [chart]="nplTrendChartOptions.chart"
+          [colors]="nplTrendChartOptions.colors"
+          [xaxis]="nplTrendChartOptions.xaxis"
+          [yaxis]="nplTrendChartOptions.yaxis"
+          [stroke]="nplTrendChartOptions.stroke"
+          [fill]="nplTrendChartOptions.fill"
+          [dataLabels]="nplTrendChartOptions.dataLabels">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h6 class="card-title mb-0">Derniers Crédits Approuvés</h6>
+          <a routerLink="/agir-finance/credit/demandes" class="text-muted fs-13px">Voir toutes les demandes</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Référence</th>
+                <th>Emprunteur</th>
+                <th>Score</th>
+                <th>Montant</th>
+                <th>Taux</th>
+                <th>Durée</th>
+                <th>Date d'Approbation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let loan of recentApprovals">
+                <td class="text-muted"><a [routerLink]="['/agir-finance/credit/detail', loan.ref]">{{ loan.ref }}</a></td>
+                <td class="fw-medium">{{ loan.client }}</td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-success]="loan.score === 'A+' || loan.score === 'A'" 
+                    [class.bg-warning]="loan.score === 'B'"
+                    [class.bg-danger]="loan.score === 'C'">
+                    Score {{ loan.score }}
+                  </span>
+                </td>
+                <td class="fw-bold">{{ loan.montant }}</td>
+                <td>{{ loan.taux }}</td>
+                <td>{{ loan.duree }}</td>
+                <td class="text-muted">{{ loan.date }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

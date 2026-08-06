@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Gestion des Filiales & Agences (Cross-Border)</h4>
+    <p class="text-secondary">Pilotage de l'expansion géographique d'AGIR Finance à travers l'UEMOA.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Nouvelle Agence / Filiale
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Réseau International & National</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Code</th>
+                <th>Nom de l'Entité</th>
+                <th>Type</th>
+                <th>Pays / Région</th>
+                <th>Portefeuille Crédit</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let ag of agences">
+                <td class="fw-bold">{{ag.code}}</td>
+                <td>{{ag.nom}}</td>
+                <td><span class="badge bg-light text-dark border">{{ag.type}}</span></td>
+                <td>
+                  <i class="flag-icon" [ngClass]="{'flag-icon-ci': ag.region === 'Côte d\'Ivoire', 'flag-icon-ml': ag.region === 'Mali', 'flag-icon-bf': ag.region === 'Burkina Faso', 'flag-icon-sn': ag.region === 'Sénégal'}" class="me-2"></i>
+                  {{ag.region}}
+                </td>
+                <td class="fw-bold text-success">{{ag.ca}}</td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-success]="ag.statut === 'Opérationnel'" 
+                    [class.bg-warning]="ag.statut === 'En déploiement'"
+                    [class.bg-secondary]="ag.statut === 'Agrément en cours'">{{ag.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-2">Gérer</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body text-center py-5">
+        <i data-feather="globe" class="text-primary mb-3" style="width: 40px; height: 40px;"></i>
+        <h5>Consolidation Multi-Pays</h5>
+        <p class="text-muted w-75 mx-auto mt-2">Le module de consolidation multi-devises (XOF, USD, EUR) et la comptabilité inter-compagnies sont actifs pour permettre le pilotage centralisé depuis le siège (Abidjan).</p>
+      </div>
+    </div>
+  </div>
+</div>

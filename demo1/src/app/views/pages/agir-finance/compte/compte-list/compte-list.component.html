@@ -1,0 +1,161 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Liste des Comptes</h4>
+    <p class="text-secondary">Recherche et gestion des comptes clients (Courants, Épargne, Tontine).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" (click)="toggleAdvancedFilters()">
+      <i class="btn-icon-prepend" data-feather="filter"></i>
+      {{ showAdvancedFilters ? 'Masquer Filtres' : 'Filtres Avancés' }}
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="download"></i>
+      Exporter (CSV)
+    </button>
+  </div>
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #3498db;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Total Comptes</p>
+            <h4 class="fw-bold mb-0">{{ totalCount }}</h4>
+          </div>
+          <i data-feather="credit-card" class="icon-lg text-primary"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #2ecc71;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Comptes Courants</p>
+            <h4 class="fw-bold mb-0 text-success">{{ courantCount }}</h4>
+          </div>
+          <i data-feather="briefcase" class="icon-lg text-success"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100" style="border-left: 4px solid #f39c12;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Comptes Épargne</p>
+            <h4 class="fw-bold mb-0 text-warning">{{ epargneCount }}</h4>
+          </div>
+          <i data-feather="database" class="icon-lg text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100" style="border-left: 4px solid #e74c3c;">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-secondary fs-12px mb-1">Comptes Bloqués</p>
+            <h4 class="fw-bold mb-0 text-danger">{{ bloqueCount }}</h4>
+          </div>
+          <i data-feather="x-octagon" class="icon-lg text-danger"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filtres Avancés -->
+@if (showAdvancedFilters) {
+<div class="row mb-3">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Filtres Avancés</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Recherche libre</label>
+            <input type="text" class="form-control form-control-sm" placeholder="N° Compte, Client..." (keyup)="updateFilter($event)">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Type de Compte</label>
+            <select class="form-select form-select-sm" (change)="filterByType($event)">
+              <option value="">Tous les types</option>
+              <option value="Courant">Courant</option>
+              <option value="Épargne">Épargne</option>
+              <option value="Pro / Business">Pro / Business</option>
+              <option value="Tontine">Tontine</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Niveau KYC</label>
+            <select class="form-select form-select-sm">
+              <option value="">Tous</option>
+              <option value="Tier 1">Tier 1</option>
+              <option value="Tier 2">Tier 2</option>
+              <option value="Tier 3">Tier 3</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-sm btn-outline-secondary w-100" (click)="resetFilters()">
+              <i data-feather="refresh-cw" class="icon-sm me-1"></i> Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Annuaire des Comptes</h6>
+        <div class="table-responsive">
+          <ngx-datatable
+            #table
+            class="bootstrap"
+            [rows]="rows"
+            [loadingIndicator]="loadingIndicator"
+            [columnMode]="ColumnMode.force"
+            [footerHeight]="50"
+            [limit]="15"
+            rowHeight="auto"
+          >
+            <ngx-datatable-column name="N° Compte" prop="id"></ngx-datatable-column>
+            <ngx-datatable-column name="Nom du Client" prop="client"></ngx-datatable-column>
+            <ngx-datatable-column name="Type" prop="type"></ngx-datatable-column>
+            <ngx-datatable-column name="Solde Actuel" prop="solde">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="fw-bold text-primary">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Niveau KYC" prop="tier">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge bg-light text-dark border">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Statut" prop="statut">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge" [class.bg-success]="value === 'Actif'" [class.bg-danger]="value === 'Bloqué'">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Actions" [sortable]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <a [routerLink]="['/agir-finance/compte/detail', row.id]" class="btn btn-sm btn-outline-info me-2">Gérer</a>
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

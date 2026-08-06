@@ -1,0 +1,144 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Gestion des Plafonds & Limites</h4>
+    <p class="text-secondary">Ajustez les limites de transaction et contrôlez l'usage de la carte.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Enregistrer les Modifications
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Plafonds Dynamiques (30 Jours glissants)</h6>
+        
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted fw-bold">Plafond de Paiement (TPE / Ligne)</span>
+            <span class="text-primary fw-bold">{{plafondPaiement}} XOF</span>
+          </div>
+          <input type="range" class="form-range" min="50000" max="2000000" step="50000" [(ngModel)]="plafondPaiement">
+          <div class="d-flex justify-content-between mt-1 text-muted" style="font-size: 11px;">
+            <span>50,000</span>
+            <span>2,000,000</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted fw-bold">Plafond de Retrait (GAB)</span>
+            <span class="text-primary fw-bold">{{plafondRetrait}} XOF</span>
+          </div>
+          <input type="range" class="form-range" min="20000" max="1000000" step="10000" [(ngModel)]="plafondRetrait">
+          <div class="d-flex justify-content-between mt-1 text-muted" style="font-size: 11px;">
+            <span>20,000</span>
+            <span>1,000,000</span>
+          </div>
+        </div>
+        
+        <div class="alert alert-warning mt-4">
+          <i data-feather="alert-circle" class="icon-sm me-2"></i> Les augmentations de plafond prennent effet après une validation 3D-Secure ou approbation de l'agence.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Autorisations Spécifiques</h6>
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h6 class="mb-1">Paiements sur Internet</h6>
+            <p class="text-muted mb-0" style="font-size: 12px;">Autoriser les achats e-commerce (nécessite 3D-Secure)</p>
+          </div>
+          <div class="form-check form-switch form-switch-lg mb-0">
+            <input class="form-check-input" type="checkbox" [(ngModel)]="paiementEnLigne">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h6 class="mb-1">Paiements à l'Étranger</h6>
+            <p class="text-muted mb-0" style="font-size: 12px;">Autoriser les transactions hors zone UEMOA</p>
+          </div>
+          <div class="form-check form-switch form-switch-lg mb-0">
+            <input class="form-check-input" type="checkbox" [(ngModel)]="paiementEtranger">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h6 class="mb-1">Paiement Sans Contact (NFC)</h6>
+            <p class="text-muted mb-0" style="font-size: 12px;">Activer la puce NFC pour les paiements rapides</p>
+          </div>
+          <div class="form-check form-switch form-switch-lg mb-0">
+            <input class="form-check-input" type="checkbox" [(ngModel)]="paiementSansContact">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-start border-warning border-4">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-4">
+          <i data-feather="globe" class="text-warning icon-lg me-3"></i>
+          <div>
+            <h6 class="card-title mb-0">Contrôle Géographique & International</h6>
+            <p class="text-muted fs-12px mb-0">Règles strictes de géo-blocking pour limiter la fraude internationale.</p>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <h6 class="fs-13px fw-bold text-uppercase mb-3">Régions Autorisées</h6>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="geoAf" [(ngModel)]="geoAfrique">
+                <label class="form-check-label" for="geoAf">Afrique</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="geoEu" [(ngModel)]="geoEurope">
+                <label class="form-check-label" for="geoEu">Europe</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="geoAm" [(ngModel)]="geoAmeriques">
+                <label class="form-check-label" for="geoAm">Amériques</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="geoAs" [(ngModel)]="geoAsie">
+                <label class="form-check-label" for="geoAs">Asie & Océanie</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <h6 class="fs-13px fw-bold text-uppercase mb-3">Frais & Devises</h6>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="convDevise" [(ngModel)]="conversionDevise">
+              <label class="form-check-label fw-bold" for="convDevise">Conversion de devise dynamique</label>
+              <p class="text-muted fs-12px mt-1">Autoriser le réseau (VISA/Mastercard) à convertir automatiquement les paiements en USD ou EUR avec facturation en monnaie locale (XOF). Des frais de 2.5% s'appliquent.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-end mb-4">
+  <button class="btn btn-outline-secondary me-2">Annuler</button>
+  <button class="btn btn-primary" (click)="savePlafonds()">Sauvegarder les paramètres</button>
+</div>

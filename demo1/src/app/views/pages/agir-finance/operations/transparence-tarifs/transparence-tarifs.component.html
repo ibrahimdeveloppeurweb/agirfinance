@@ -1,0 +1,114 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Transparence Tarifaire (Module 7 : Zéro Frais Caché)</h4>
+    <p class="text-secondary">Gestion de la politique de tarification équitable et simulateur d'impact client.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Publier la Grille
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Configuration de la Grille "Zéro Frais Caché"</h6>
+
+        <form>
+          <div class="row mb-3 align-items-center">
+            <div class="col-sm-4">
+              <label class="form-label mb-0 fw-bold">Dépôts (Cash-In)</label>
+            </div>
+            <div class="col-sm-8">
+              <div class="input-group">
+                <input type="number" class="form-control text-success fw-bold" [(ngModel)]="fraisDepot" name="fraisDepot" readonly>
+                <span class="input-group-text">%</span>
+                <span class="input-group-text bg-light text-muted fs-12px">Gratuit pour inclusion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-sm-4">
+              <label class="form-label mb-0 fw-bold">Retraits (Cash-Out)</label>
+            </div>
+            <div class="col-sm-8">
+              <div class="input-group">
+                <input type="number" class="form-control" [(ngModel)]="fraisRetrait" name="fraisRetrait">
+                <span class="input-group-text">%</span>
+                <span class="input-group-text bg-light text-muted fs-12px">Plafonné à 1%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-sm-4">
+              <label class="form-label mb-0 fw-bold">Virements Internes</label>
+            </div>
+            <div class="col-sm-8">
+              <div class="input-group">
+                <input type="number" class="form-control text-success fw-bold" [(ngModel)]="fraisVirement" name="fraisVirement" readonly>
+                <span class="input-group-text">FCFA</span>
+                <span class="input-group-text bg-light text-muted fs-12px">Gratuit C2C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-sm-4">
+              <label class="form-label mb-0 fw-bold">Frais de Tenue de Compte</label>
+            </div>
+            <div class="col-sm-8">
+              <div class="input-group">
+                <input type="number" class="form-control text-success fw-bold" value="0" readonly>
+                <span class="input-group-text">FCFA</span>
+                <span class="input-group-text bg-light text-muted fs-12px">Supprimé (Module 7)</span>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+        <div class="alert alert-info d-flex align-items-center mt-4">
+          <i data-feather="info" class="icon-sm me-2"></i>
+          <span>Cette grille sera affichée directement dans l'application client avant chaque transaction.</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4 text-primary">Simulateur d'Impact Client</h6>
+        <p class="text-muted mb-4 fs-13px">Vérifiez l'affichage de transparence avant validation d'un retrait.</p>
+
+        <div class="mb-3">
+          <label class="form-label">Montant du Retrait (FCFA)</label>
+          <input type="number" class="form-control form-control-lg fw-bold text-center" [(ngModel)]="montantSimul" (keyup)="calculerSimulateur()" (change)="calculerSimulateur()">
+        </div>
+
+        <div class="p-3 bg-white border rounded">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Montant demandé</span>
+            <span class="fw-bold">{{montantSimul | number}} FCFA</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-danger">Frais de retrait ({{fraisRetrait}}%)</span>
+            <span class="fw-bold text-danger">- {{fraisSimul | number}} FCFA</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-dark">Ce qui sera déduit du compte</span>
+            <h5 class="mb-0 text-dark">{{montantSimul + fraisSimul | number}} FCFA</h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

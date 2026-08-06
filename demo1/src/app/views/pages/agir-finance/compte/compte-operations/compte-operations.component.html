@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Opérations Manuelles (Guichet)</h4>
+    <p class="text-secondary">Effectuer un dépôt ou un retrait directement sur le compte d'un client.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Saisie de l'Opération</h6>
+        <form class="mt-4">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Numéro de Compte</label>
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Ex: 001-C-0102">
+              <button class="btn btn-outline-secondary" type="button"><i data-feather="search" class="icon-sm"></i> Chercher</button>
+            </div>
+            <!-- Client info (Mock) -->
+            <div class="alert alert-success mt-2 py-2 fs-12px mb-0" role="alert">
+              Client trouvé : <strong>Kouassi Jean</strong> (Solde actuel : 150 000 FCFA)
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Type d'Opération</label>
+                <select class="form-select">
+                  <option value="depot">Dépôt d'Espèces</option>
+                  <option value="retrait">Retrait d'Espèces</option>
+                  <option value="virement">Virement Interne</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Montant (FCFA)</label>
+                <input type="number" class="form-control" placeholder="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Motif / Commentaire</label>
+            <textarea class="form-control" rows="2" placeholder="Saisir le motif de l'opération..."></textarea>
+          </div>
+          
+          <hr>
+          
+          <div class="mb-4">
+            <label class="form-label fw-bold text-danger"><i data-feather="lock" class="icon-sm me-1"></i> Code PIN de l'Agent</label>
+            <input type="password" class="form-control border-danger" placeholder="Saisissez votre code PIN à 4 chiffres" maxlength="4">
+            <small class="text-muted fs-12px mt-1 d-block">L'autorisation de l'agent est requise pour valider cette transaction.</small>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary me-2 w-100 mb-2">Valider la transaction</button>
+            <button class="btn btn-light w-100">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card bg-light border-0">
+      <div class="card-body">
+        <h6 class="card-title text-secondary mb-3"><i data-feather="shield" class="icon-sm me-2"></i>Règles de Conformité (Guichet)</h6>
+        <p class="text-muted fs-13px mb-3">Toutes les opérations manuelles sont tracées et auditées. Assurez-vous de respecter les plafonds du client.</p>
+        
+        <ul class="list-unstyled text-muted fs-13px">
+          <li class="mb-3 pb-3 border-bottom">
+            <strong class="d-block text-dark">Vérification d'Identité</strong>
+            Pour tout retrait supérieur à 100 000 FCFA, la présentation physique d'une pièce d'identité est exigée.
+          </li>
+          <li class="mb-3 pb-3 border-bottom">
+            <strong class="d-block text-dark">Limites Tier 1</strong>
+            Un compte "Tier 1" ne peut pas recevoir un dépôt qui ferait dépasser son solde total au-delà de 200 000 FCFA. Le système bloquera l'opération.
+          </li>
+          <li>
+            <strong class="d-block text-dark">Délit d'initié / Fraude</strong>
+            La saisie d'un faux code PIN entraînera le blocage temporaire du compte agent après 3 tentatives.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

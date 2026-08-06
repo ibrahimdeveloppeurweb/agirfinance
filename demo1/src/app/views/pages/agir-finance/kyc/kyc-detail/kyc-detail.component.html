@@ -1,0 +1,166 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/kyc/list">AGIR Finance</a></li>
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/kyc/list">Particuliers (KYC)</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Détail : {{ client.nom }} {{ client.prenom }}</li>
+  </ol>
+</nav>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h4 class="mb-1">{{ client.nom }} {{ client.prenom }} <span class="badge ms-2" [ngClass]="{'bg-success': client.statut === 'Validé', 'bg-warning': client.statut === 'En attente', 'bg-danger': client.statut === 'Rejeté'}">{{ client.statut }}</span></h4>
+            <p class="text-secondary mb-0">ID: {{ client.id }} | Niveau: {{ client.tier }}</p>
+          </div>
+          <div>
+            <button class="btn btn-outline-danger me-2" (click)="rejectKYC()" *ngIf="client.statut === 'En attente'"><i data-feather="x-circle" class="icon-sm me-1"></i> Rejeter</button>
+            <button class="btn btn-success" (click)="approveKYC()" *ngIf="client.statut === 'En attente'"><i data-feather="check-circle" class="icon-sm me-1"></i> Approuver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body p-0">
+        <ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs nav-tabs-line p-3 border-bottom">
+          <!-- Identité -->
+          <li [ngbNavItem]="1">
+            <a ngbNavLink>Identité & Coordonnées</a>
+            <ng-template ngbNavContent>
+              <div class="row mt-4 px-3">
+                <div class="col-md-6 mb-3">
+                  <label class="text-secondary fw-bold fs-12px text-uppercase">Nom Complet</label>
+                  <p class="fs-15px">{{ client.nom }} {{ client.prenom }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="text-secondary fw-bold fs-12px text-uppercase">Date de naissance</label>
+                  <p class="fs-15px">{{ client.dateNaissance }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="text-secondary fw-bold fs-12px text-uppercase">Téléphone</label>
+                  <p class="fs-15px">{{ client.telephone }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="text-secondary fw-bold fs-12px text-uppercase">Email</label>
+                  <p class="fs-15px">{{ client.email }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="text-secondary fw-bold fs-12px text-uppercase">Profession</label>
+                  <p class="fs-15px">{{ client.profession }}</p>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+          
+          <!-- Documents -->
+          <li [ngbNavItem]="2">
+            <a ngbNavLink>Documents & Biométrie</a>
+            <ng-template ngbNavContent>
+              <div class="row mt-4 px-3">
+                <div class="col-md-6 mb-4">
+                  <h6 class="mb-3">Pièce d'Identité (Recto/Verso)</h6>
+                  <div class="d-flex gap-3">
+                    <div class="bg-light p-4 text-center rounded border w-50">
+                      <i data-feather="image" class="text-secondary icon-lg mb-2"></i>
+                      <p class="mb-0 text-muted fs-12px">CNI_Recto.jpg</p>
+                    </div>
+                    <div class="bg-light p-4 text-center rounded border w-50">
+                      <i data-feather="image" class="text-secondary icon-lg mb-2"></i>
+                      <p class="mb-0 text-muted fs-12px">CNI_Verso.jpg</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <h6 class="mb-3">Comparaison Faciale (Liveness)</h6>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="bg-light p-4 text-center rounded border w-50">
+                      <i data-feather="camera" class="text-secondary icon-lg mb-2"></i>
+                      <p class="mb-0 text-muted fs-12px">Selfie_Live.jpg</p>
+                    </div>
+                    <div class="w-50 text-center">
+                      <h4 class="text-success mb-1">98%</h4>
+                      <p class="text-muted fs-12px">Correspondance Faciale</p>
+                      <span class="badge bg-success">Vérifié</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+
+          <!-- AML / CFT -->
+          <li [ngbNavItem]="3">
+            <a ngbNavLink>Conformité & AML</a>
+            <ng-template ngbNavContent>
+              <div class="row mt-4 px-3">
+                <div class="col-md-6">
+                  <div class="card bg-light border-0">
+                    <div class="card-body">
+                      <h6 class="mb-3">Score de Risque</h6>
+                      <h3 class="mb-2 text-warning">{{ client.riskScore }}</h3>
+                      <p class="text-muted fs-12px">Score calculé selon le pays, l'activité et le profil.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card bg-light border-0">
+                    <div class="card-body">
+                      <h6 class="mb-3">Contrôle Sanctions Internationales</h6>
+                      <div class="d-flex align-items-center mb-2">
+                        <i data-feather="check-circle" class="text-success icon-sm me-2"></i>
+                        <span>Liste OFAC : <strong>Clean</strong></span>
+                      </div>
+                      <div class="d-flex align-items-center mb-2">
+                        <i data-feather="check-circle" class="text-success icon-sm me-2"></i>
+                        <span>Liste ONU : <strong>Clean</strong></span>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <i data-feather="check-circle" class="text-success icon-sm me-2"></i>
+                        <span>Statut PPE (Politicien) : <strong>Négatif</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+
+          <!-- Historique -->
+          <li [ngbNavItem]="4">
+            <a ngbNavLink>Historique (Audit)</a>
+            <ng-template ngbNavContent>
+              <div class="mt-4 px-3">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Date & Heure</th>
+                        <th>Utilisateur / API</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let log of auditLogs">
+                        <td class="text-muted">{{ log.date }}</td>
+                        <td class="fw-medium">{{ log.user }}</td>
+                        <td>{{ log.action }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+        </ul>
+        <div [ngbNavOutlet]="nav" class="p-3"></div>
+      </div>
+    </div>
+  </div>
+</div>

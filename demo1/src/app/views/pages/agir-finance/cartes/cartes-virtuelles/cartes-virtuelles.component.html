@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Générer une Carte Virtuelle (VCC)</h4>
+    <p class="text-secondary">Émission instantanée d'une carte virtuelle pour des achats en ligne sécurisés.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Paramètres de la nouvelle carte</h6>
+        
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Client / Compte cible</label>
+            <select class="form-select">
+              <option>Sélectionner un client...</option>
+              <option value="1">KOFFI Amadou (CPT-001)</option>
+              <option value="2">SANOGO Awa (CPT-002)</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label d-block mb-2">Type d'usage</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="typeUsage" id="usageUnique" value="unique" [checked]="typeCarte === 'unique'" (change)="typeCarte = 'unique'">
+              <label class="form-check-label" for="usageUnique">Usage Unique (Éphémère)</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="typeUsage" id="usageMultiple" value="multiple" [checked]="typeCarte === 'multiple'" (change)="typeCarte = 'multiple'">
+              <label class="form-check-label" for="usageMultiple">Usage Multiple (Abonnements)</label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Plafond Maximum (XOF)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" [value]="montantPlafond" (input)="montantPlafond = +$any($event.target).value">
+              <span class="input-group-text">XOF</span>
+            </div>
+            <p class="text-muted mt-1" style="font-size: 11px;">La carte sera automatiquement rejetée pour toute transaction supérieure à ce montant.</p>
+          </div>
+
+          <div class="mb-3" *ngIf="typeCarte === 'unique'">
+            <label class="form-label">Durée de validité (en heures)</label>
+            <select class="form-select">
+              <option value="24">24 Heures</option>
+              <option value="48">48 Heures</option>
+              <option value="168">1 Semaine</option>
+            </select>
+          </div>
+
+          <div class="mt-4 pt-3 border-top">
+            <button type="submit" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center">
+              <i data-feather="zap" class="icon-sm me-2"></i> Générer Instantanément
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body d-flex align-items-center justify-content-center flex-column text-center">
+        
+        <!-- Simulation visuelle de la carte -->
+        <div class="credit-card-preview p-4 rounded-3 text-white text-start mb-4 shadow-lg position-relative overflow-hidden w-100" style="max-width: 350px; height: 210px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+          <!-- Effet hologramme / puce -->
+          <div class="d-flex justify-content-between mb-4">
+            <div style="width: 45px; height: 35px; background: #e0ca79; border-radius: 5px; opacity: 0.9;"></div>
+            <i data-feather="wifi" class="text-white opacity-75"></i>
+          </div>
+          
+          <h4 class="mb-4 font-monospace text-white opacity-50" style="letter-spacing: 2px;">**** **** **** ****</h4>
+          
+          <div class="d-flex justify-content-between align-items-end mt-4">
+            <div>
+              <p class="mb-0" style="font-size: 10px; opacity: 0.7;">TITULAIRE</p>
+              <h6 class="mb-0 text-white font-monospace">Nom Prénom</h6>
+            </div>
+            <div class="text-end">
+              <p class="mb-0" style="font-size: 10px; opacity: 0.7;">EXPIRE</p>
+              <h6 class="mb-0 text-white font-monospace">MM/AA</h6>
+            </div>
+          </div>
+          
+          <!-- Logo VISA/Mastercard simulation -->
+          <div class="position-absolute" style="bottom: 20px; right: 20px;">
+            <h5 class="mb-0 text-white font-italic fw-bold">VISA</h5>
+          </div>
+        </div>
+        
+        <h5 class="text-muted">Aperçu de la Carte Virtuelle</h5>
+        <p class="text-secondary" style="font-size: 13px;">La carte sera générée via le HSM de la plateforme (PCI-DSS compliant). Le PAN complet et le CVV ne seront affichés qu'une seule fois au client via l'application mobile ou l'espace web sécurisé.</p>
+        
+        <div class="alert alert-info mt-3 w-100 text-start" role="alert">
+          <i data-feather="info" class="icon-sm me-2"></i> Les cartes à usage unique (éphémères) réduisent le risque de fraude de 99% sur les achats en ligne.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

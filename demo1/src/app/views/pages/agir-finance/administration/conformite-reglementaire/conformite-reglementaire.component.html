@@ -1,0 +1,107 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Conformité & LBC/FT (Réglementaire)</h4>
+    <p class="text-secondary">Pilotage de la conformité réglementaire régionale (BCEAO, CENTIF-CI, ARTCI).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-danger btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="alert-triangle"></i>
+      Déclarer un Soupçon
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="file-text"></i>
+      Générer Reporting BCEAO
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Suivi des Déclarations & Reportings</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID Réf.</th>
+                <th>Type de Déclaration</th>
+                <th>Autorité Cible</th>
+                <th>Statut</th>
+                <th>Date d'Envoi</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dec of declarations">
+                <td class="fw-bold">{{dec.id}}</td>
+                <td>{{dec.type}}</td>
+                <td><span class="badge bg-light text-dark border">{{dec.cible}}</span></td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-success]="dec.statut === 'Validé' || dec.statut === 'Envoyé'" 
+                    [class.bg-warning]="dec.statut === 'En attente'">{{dec.statut}}</span>
+                </td>
+                <td>{{dec.date}}</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary">Consulter</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-warning border-3">
+      <div class="card-body">
+        <h6 class="card-title">Sanctions & Listes Noires LBC/FT</h6>
+        <p class="text-muted mb-3">Filtrage automatisé sur les listes de sanctions internationales et régionales.</p>
+        
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Dossiers sous investigation :</span>
+          <span class="badge bg-warning fs-6">14</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Correspondances positives confirmées :</span>
+          <span class="badge bg-danger fs-6">2</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Faux positifs rejetés (mois en cours) :</span>
+          <span class="fw-bold">45</span>
+        </div>
+        
+        <button class="btn btn-sm btn-outline-secondary w-100 mt-4">Accéder au module d'investigation</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-info border-3">
+      <div class="card-body">
+        <h6 class="card-title">Protection des Données (ARTCI)</h6>
+        <p class="text-muted mb-3">Conformité RGPD et ARTCI concernant les données biométriques et personnelles.</p>
+        
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Consentements explicites collectés :</span>
+          <span class="fw-bold text-success">99.8%</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Demandes d'effacement traitées :</span>
+          <span class="fw-bold">12</span>
+        </div>
+        
+        <div class="progress mt-4 mb-2" style="height: 5px;">
+          <div class="progress-bar bg-info" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p class="text-end text-muted" style="font-size: 12px;">Audit ARTCI OK (Validé 2026)</p>
+      </div>
+    </div>
+  </div>
+</div>

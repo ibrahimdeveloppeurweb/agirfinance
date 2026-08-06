@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Enrôler un Référent (Caution Morale)</h4>
+    <p class="text-secondary">Le référent communautaire (Chef de village, Responsable d'association) pourra se porter garant moral pour ses membres.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/groupe/caution">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour à l'annuaire
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">Informations du Référent</h6>
+        
+        <form class="forms-sample" (ngSubmit)="submitEnrol()">
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label class="form-label">Nom Complet du Référent <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="Ex: Koffi Amadou" [(ngModel)]="newReferentNom" name="nom" required>
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label class="form-label">Téléphone</label>
+              <input type="text" class="form-control" placeholder="+225 00 00 00 00 00" [(ngModel)]="newReferentTelephone" name="telephone">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label class="form-label">Communauté ou Organisation</label>
+              <input type="text" class="form-control" placeholder="Ex: Syndicat des artisans de Yopougon" [(ngModel)]="newReferentCommunaute" name="communaute">
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label class="form-label">Fonction (Chef, Leader...)</label>
+              <input type="text" class="form-control" placeholder="Chef de la communauté" [(ngModel)]="newReferentFonction" name="fonction">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary me-2" [disabled]="!newReferentNom">Enregistrer le Référent</button>
+          <button type="button" class="btn btn-secondary" routerLink="/agir-finance/groupe/caution">Annuler</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

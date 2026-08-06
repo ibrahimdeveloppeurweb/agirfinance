@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Cartographie & Géolocalisation</h4>
+    <p class="text-secondary">Couverture territoriale du réseau d'Agents Bancaires AGIR Finance.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body text-center p-5 bg-light d-flex flex-column justify-content-center align-items-center" style="min-height: 400px;">
+        <i data-feather="map" class="text-muted mb-3" style="width: 64px; height: 64px; opacity: 0.5;"></i>
+        <h5 class="text-muted">Intégration Carte Interactive (Simulation)</h5>
+        <p class="text-secondary mt-2">La carte Google Maps / Mapbox s'affichera ici pour géolocaliser les points de services actifs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Répartition par Région</h6>
+        
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0" *ngFor="let r of regions">
+            <div>
+              <span class="d-block fw-bold">{{r.nom}}</span>
+              <small class="text-muted">{{r.statut}}</small>
+            </div>
+            <span class="badge bg-primary rounded-pill">{{r.agents}}</span>
+          </li>
+        </ul>
+
+        <div class="alert alert-warning mt-4 d-flex">
+          <i data-feather="alert-circle" class="icon-sm me-2 mt-1"></i>
+          <span class="fs-13px">La région de <strong>Man</strong> est identifiée comme une <strong>zone blanche</strong>. Objectif de recrutement : +20 agents ce trimestre.</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

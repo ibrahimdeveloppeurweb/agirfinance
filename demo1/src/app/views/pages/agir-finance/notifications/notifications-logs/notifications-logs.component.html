@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Historique & Logs des Envois</h4>
+    <p class="text-secondary">Traçabilité complète de tous les messages envoyés aux clients (Audit Trail).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button class="btn btn-primary mb-2 mb-md-0 me-2" (click)="toggleFilters()">
+      {{ showFilters ? 'Masquer Filtres' : 'Afficher Filtres' }}
+    </button>
+  </div>
+</div>
+
+<!-- FILTRES DE RECHERCHE -->
+<div class="row mb-4" *ngIf="showFilters">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-uppercase fs-12px fw-bold text-muted mb-3">Filtres de Recherche</h6>
+        <div class="row align-items-end">
+          <div class="col-md-4 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Recherche libre (Numéro, Email)</label>
+            <input type="text" class="form-control" placeholder="Rechercher..." [(ngModel)]="searchTerm">
+          </div>
+          <div class="col-md-3 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Type de Canal</label>
+            <select class="form-select" [(ngModel)]="canalFiltre">
+              <option value="Tous">Tous</option>
+              <option value="SMS">SMS</option>
+              <option value="Push">Push</option>
+              <option value="Email">Email</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Statut</label>
+            <select class="form-select" [(ngModel)]="statutFiltre">
+              <option value="Tous">Tous</option>
+              <option value="Délivré">Délivré</option>
+              <option value="Échoué">Échoué / Rejeté</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Date / Heure</th>
+                <th>Canal</th>
+                <th>Destinataire</th>
+                <th>Contenu du message</th>
+                <th>Coût (Est.)</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>24/07/2026 08:15:02</td>
+                <td><span class="badge bg-primary">SMS</span></td>
+                <td>+225 0758961234</td>
+                <td><small class="text-muted">AGIR Finance: Votre dépôt de 15,000 XOF a...</small></td>
+                <td>0.012 €</td>
+                <td><span class="badge bg-success">Délivré</span></td>
+              </tr>
+              <tr>
+                <td>24/07/2026 08:12:45</td>
+                <td><span class="badge bg-info">Email</span></td>
+                <td>k.jean&#64;example.com</td>
+                <td><small class="text-muted">Votre relevé mensuel de Juin 2026 est di...</small></td>
+                <td>0.000 €</td>
+                <td><span class="badge bg-success">Ouvert</span></td>
+              </tr>
+              <tr>
+                <td>24/07/2026 08:05:10</td>
+                <td><span class="badge bg-primary">SMS</span></td>
+                <td>+221 771234567</td>
+                <td><small class="text-muted">Code de validation: 845921. Ne le partag...</small></td>
+                <td>0.015 €</td>
+                <td><span class="badge bg-danger">Rejeté (Opérateur)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="mt-4">
+          <ul class="pagination justify-content-end mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>

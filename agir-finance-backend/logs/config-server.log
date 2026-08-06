@@ -1,0 +1,121 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:51:53.832Z  INFO 6552 --- [config-server] [           main] c.a.c.ConfigServerApplication            : Starting ConfigServerApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 6552 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/config-server/target/config-server-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:51:53.836Z  INFO 6552 --- [config-server] [           main] c.a.c.ConfigServerApplication            : The following 1 profile is active: "native"
+2026-07-20T13:51:55.029Z  INFO 6552 --- [config-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=603c99bf-a262-3043-bd6b-e701582edfaf
+2026-07-20T13:51:55.332Z  INFO 6552 --- [config-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8888 (http)
+2026-07-20T13:51:55.347Z  INFO 6552 --- [config-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:51:55.347Z  INFO 6552 --- [config-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:51:55.380Z  INFO 6552 --- [config-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1481 ms
+2026-07-20T13:51:56.569Z  INFO 6552 --- [config-server] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:51:56.760Z  WARN 6552 --- [config-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:51:56.767Z  INFO 6552 --- [config-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-20T13:51:56.819Z  INFO 6552 --- [config-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:51:56.859Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:51:56.865Z  INFO 6552 --- [config-server] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:51:56.877Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:51:57.517Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:51:57.520Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:51:57.525Z  INFO 6552 --- [config-server] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:51:57.528Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555517526 with initial instances count: 0
+2026-07-20T13:51:57.532Z  INFO 6552 --- [config-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application CONFIG-SERVER with eureka with status UP
+2026-07-20T13:51:57.535Z  INFO 6552 --- [config-server] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555517535, current=UP, previous=STARTING]
+2026-07-20T13:51:57.539Z  INFO 6552 --- [config-server] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVER/192.168.1.14:config-server:8888: registering service...
+2026-07-20T13:51:57.563Z  INFO 6552 --- [config-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8888 (http) with context path '/'
+2026-07-20T13:51:57.565Z  INFO 6552 --- [config-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8888
+2026-07-20T13:51:57.591Z  INFO 6552 --- [config-server] [           main] c.a.c.ConfigServerApplication            : Started ConfigServerApplication in 4.339 seconds (process running for 5.033)
+2026-07-20T13:51:57.825Z  INFO 6552 --- [config-server] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVER/192.168.1.14:config-server:8888 - registration status: 204
+2026-07-20T13:52:23.879Z  INFO 6552 --- [config-server] [nio-8888-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-20T13:52:23.879Z  INFO 6552 --- [config-server] [nio-8888-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-07-20T13:52:23.880Z  INFO 6552 --- [config-server] [nio-8888-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-07-20T13:52:23.937Z  INFO 6552 --- [config-server] [nio-8888-exec-1] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-07-20T13:52:27.520Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:52:27.543Z  INFO 6552 --- [config-server] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:52:27.882Z  INFO 6552 --- [config-server] [nio-8888-exec-2] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:32.805Z  INFO 6552 --- [config-server] [nio-8888-exec-3] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:37.186Z  INFO 6552 --- [config-server] [nio-8888-exec-4] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:41.543Z  INFO 6552 --- [config-server] [nio-8888-exec-5] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:45.376Z  INFO 6552 --- [config-server] [nio-8888-exec-6] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:50.206Z  INFO 6552 --- [config-server] [nio-8888-exec-7] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:54.750Z  INFO 6552 --- [config-server] [nio-8888-exec-8] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:52:59.486Z  INFO 6552 --- [config-server] [nio-8888-exec-9] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:53:03.527Z  INFO 6552 --- [config-server] [io-8888-exec-10] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:53:07.951Z  INFO 6552 --- [config-server] [nio-8888-exec-1] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:53:11.806Z  INFO 6552 --- [config-server] [nio-8888-exec-2] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:53:16.980Z  INFO 6552 --- [config-server] [nio-8888-exec-3] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'class path resource [config-repo/application.yml]' via location 'classpath:/config-repo/'
+2026-07-20T13:56:56.922Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:01:56.921Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:06:56.937Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:11:56.934Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:16:57.197Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:21:57.201Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:26:57.251Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:31:57.015Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:36:57.007Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:41:57.046Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:46:57.039Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:51:57.028Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:56:57.109Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:01:57.099Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:06:57.139Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:11:57.142Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:16:57.156Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:21:57.145Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:26:57.299Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:31:57.295Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:36:57.343Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:41:57.381Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:46:57.374Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:51:57.420Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:56:57.441Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:01:57.465Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:06:57.461Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:11:57.329Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:16:57.322Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:21:57.307Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:26:57.320Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:31:57.310Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:36:57.334Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:41:57.340Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:46:57.344Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:51:57.328Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:57.232Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:01:57.215Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:06:57.240Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:11:57.639Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:16:57.672Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:21:57.683Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:26:57.731Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:31:57.735Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:36:57.765Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:41:57.764Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:46:57.537Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:51:57.529Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:56:57.563Z  INFO 6552 --- [config-server] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:58.189Z  INFO 6552 --- [config-server] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application CONFIG-SERVER with eureka with status DOWN
+2026-07-20T18:00:58.190Z  INFO 6552 --- [config-server] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458190, current=DOWN, previous=UP]
+2026-07-20T18:00:58.196Z  INFO 6552 --- [config-server] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVER/192.168.1.14:config-server:8888: registering service...
+2026-07-20T18:00:58.247Z  INFO 6552 --- [config-server] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVER/192.168.1.14:config-server:8888 - registration status: 204
+2026-07-20T18:00:58.358Z  INFO 6552 --- [config-server] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.371Z  INFO 6552 --- [config-server] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.465Z  INFO 6552 --- [config-server] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

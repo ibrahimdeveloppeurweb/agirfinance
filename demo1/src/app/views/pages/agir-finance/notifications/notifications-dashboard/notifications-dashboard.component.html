@@ -1,0 +1,93 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Tableau de Bord - Notifications & Communications</h4>
+    <p class="text-secondary">Pilotage des envois SMS, Push et Emails transactionnels de la plateforme.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" (click)="nouvelleCampagne()">
+      <i class="btn-icon-prepend" data-feather="send"></i>
+      Campagne SMS
+    </button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-3 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #6c757d;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">SMS Envoyés (Aujourd'hui)</p>
+        <h4 class="fw-bold mb-1">4,250</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #2ecc71;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Push Notifications</p>
+        <h4 class="fw-bold mb-1 text-success">12,400</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #3498db;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Emails Transactionnels</p>
+        <h4 class="fw-bold mb-1 text-info">850</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 stretch-card grid-margin mb-md-0">
+    <div class="card h-100 shadow-sm" style="border-top: none; border-right: none; border-bottom: none; border-left: 4px solid #e74c3c;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1 text-uppercase">Échecs de livraison</p>
+        <h4 class="fw-bold mb-1 text-danger">32</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Aperçu du Trafic SMS Récent</h6>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Date/Heure</th>
+                <th>Destinataire</th>
+                <th>Type d'Alerte</th>
+                <th>Passerelle</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Il y a 2 min</td>
+                <td>+225 075896...</td>
+                <td>OTP Inscription</td>
+                <td>Twilio</td>
+                <td><span class="badge bg-success">Délivré</span></td>
+              </tr>
+              <tr>
+                <td>Il y a 5 min</td>
+                <td>+221 771234...</td>
+                <td>Alerte Découvert</td>
+                <td>Orange SMS</td>
+                <td><span class="badge bg-success">Délivré</span></td>
+              </tr>
+              <tr>
+                <td>Il y a 14 min</td>
+                <td>+228 901122...</td>
+                <td>Rappel Échéance</td>
+                <td>MTN API</td>
+                <td><span class="badge bg-danger">Échoué</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

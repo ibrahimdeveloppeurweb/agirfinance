@@ -1,0 +1,174 @@
+<nav class="page-breadcrumb d-flex justify-content-between align-items-center">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/operations/historique">Opérations</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Détails de la transaction</li>
+  </ol>
+  <button class="btn btn-primary btn-sm" routerLink="/agir-finance/operations/historique">
+    <i class="feather icon-arrow-left me-1"></i> Retour à l'historique
+  </button>
+</nav>
+
+<div class="row">
+  <div class="col-lg-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h4 class="card-title mb-1">Transaction {{ transactionId }}</h4>
+            <p class="text-muted fs-14px">Effectuée le 22/07/2026 à 11:30</p>
+          </div>
+          <div>
+            <span class="badge bg-success p-2 fs-14px rounded-pill"><i class="feather icon-check-circle me-1"></i> Réussi</span>
+          </div>
+        </div>
+
+        <div class="row mb-4 p-4 rounded bg-light border">
+          <div class="col-md-4 text-center border-end">
+            <p class="text-muted mb-1 fs-12px text-uppercase">Montant de l'opération</p>
+            <h3 class="text-success fw-bold mb-0">+ 15 000 FCFA</h3>
+          </div>
+          <div class="col-md-4 text-center border-end">
+            <p class="text-muted mb-1 fs-12px text-uppercase">Frais appliqués</p>
+            <h4 class="text-dark fw-bold mb-0">0 FCFA</h4>
+          </div>
+          <div class="col-md-4 text-center">
+            <p class="text-muted mb-1 fs-12px text-uppercase">Montant Final</p>
+            <h3 class="text-dark fw-bold mb-0">15 000 FCFA</h3>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <h6 class="card-title text-muted text-uppercase fs-12px mb-3">Informations de l'émetteur</h6>
+            <div class="d-flex align-items-center mb-2">
+              <div class="bg-primary-subtle text-primary rounded p-2 me-3">
+                <i class="feather icon-user" style="font-size: 20px;"></i>
+              </div>
+              <div>
+                <h6 class="mb-1">Partenaire Externe (Mobile Money)</h6>
+                <p class="text-muted fs-14px mb-0">Réseau Orange - 22507XXXXXX</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <h6 class="card-title text-muted text-uppercase fs-12px mb-3">Informations du bénéficiaire</h6>
+            <div class="d-flex align-items-center mb-2">
+              <div class="bg-success-subtle text-success rounded p-2 me-3">
+                <i class="feather icon-briefcase" style="font-size: 20px;"></i>
+              </div>
+              <div>
+                <h6 class="mb-1">Kouassi Jean (CPT-001)</h6>
+                <p class="text-muted fs-14px mb-0">Compte Courant - Agence Plateau</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <h6 class="card-title text-muted text-uppercase fs-12px mb-3 mt-4">Détails Techniques</h6>
+        <div class="row">
+          <div class="col-md-6">
+            <table class="table table-borderless table-sm fs-14px">
+              <tbody>
+                <tr>
+                  <td class="text-muted ps-0">ID Transaction :</td>
+                  <td class="fw-bold text-end">{{ transactionId }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted ps-0">Canal :</td>
+                  <td class="fw-bold text-end">Mobile Money (Dépôt)</td>
+                </tr>
+                <tr>
+                  <td class="text-muted ps-0">Réf. Externe :</td>
+                  <td class="fw-bold text-end">OM-45892</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <table class="table table-borderless table-sm fs-14px">
+              <tbody>
+                <tr>
+                  <td class="text-muted ps-0">Statut Rapprochement :</td>
+                  <td class="fw-bold text-end"><span class="badge bg-success-subtle text-success">Rapproché</span></td>
+                </tr>
+                <tr>
+                  <td class="text-muted ps-0">Opérateur :</td>
+                  <td class="fw-bold text-end">Système Automatique</td>
+                </tr>
+                <tr>
+                  <td class="text-muted ps-0">Date de valeur :</td>
+                  <td class="fw-bold text-end">22/07/2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-4">Chronologie de l'opération</h4>
+        
+        <div class="position-relative ms-2 mt-2">
+          <!-- Ligne verticale arrière-plan -->
+          <div class="position-absolute h-100 border-start border-2 border-secondary opacity-25" style="left: 14px; top: 15px; z-index: 0;"></div>
+          
+          <!-- Item 1 -->
+          <div class="d-flex mb-4 position-relative" style="z-index: 1;">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px;">
+              <i class="feather icon-check fs-12px"></i>
+            </div>
+            <div class="ms-3 pt-1">
+              <h6 class="mb-1 fw-bold text-dark">Opération initiée</h6>
+              <p class="text-muted fs-12px mb-1">22/07/2026 à 11:29:45</p>
+              <p class="fs-13px mb-0">Demande de dépôt reçue depuis le partenaire externe.</p>
+            </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="d-flex mb-4 position-relative" style="z-index: 1;">
+            <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px;">
+              <i class="feather icon-clock fs-12px"></i>
+            </div>
+            <div class="ms-3 pt-1">
+              <h6 class="mb-1 fw-bold text-dark">Vérification et Contrôle</h6>
+              <p class="text-muted fs-12px mb-1">22/07/2026 à 11:29:50</p>
+              <p class="fs-13px mb-0">Contrôle de limite et AML validé avec succès.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="d-flex position-relative" style="z-index: 1;">
+            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px;">
+              <i class="feather icon-check fs-12px"></i>
+            </div>
+            <div class="ms-3 pt-1">
+              <h6 class="mb-1 fw-bold text-dark">Crédit effectué</h6>
+              <p class="text-muted fs-12px mb-1">22/07/2026 à 11:30:05</p>
+              <p class="fs-13px mb-0">Le compte CPT-001 a été crédité de 15 000 FCFA.</p>
+            </div>
+          </div>
+        </div>
+        
+        <hr class="my-4">
+        
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-primary btn-icon-text">
+            <i class="feather icon-printer btn-icon-prepend"></i> Imprimer le reçu
+          </button>
+          <button class="btn btn-outline-danger btn-icon-text">
+            <i class="feather icon-alert-triangle btn-icon-prepend"></i> Signaler un problème
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

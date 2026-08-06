@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Trésorerie Centrale & ALM (Asset Liability Management)</h4>
+    <p class="text-secondary">Gestion globale de la liquidité institutionnelle, des comptes Nostro et des risques de taux/change.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-success btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="bar-chart-2"></i>
+      Projection de Liquidité
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="repeat"></i>
+      Nouvelle Opération de Tréso
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Comptes de Correspondance (Nostro)</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Institution Bancaire</th>
+                <th>Devise</th>
+                <th>Solde Disponible</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of comptesNostro">
+                <td class="fw-bold">{{c.banque}}</td>
+                <td><span class="badge bg-light text-dark border">{{c.devise}}</span></td>
+                <td class="text-primary fw-bold">{{c.solde}}</td>
+                <td>
+                  <span class="badge bg-success">{{c.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary">Relevé Swift</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Indicateurs ALM</h6>
+        
+        <div class="mt-4">
+          <p class="text-muted mb-1">Ratio de Liquidité à 30 jours (LCR)</p>
+          <div class="d-flex justify-content-between align-items-end">
+            <h4 class="text-success mb-0">145%</h4>
+            <span class="text-muted" style="font-size: 12px;">Min exigé: 100%</span>
+          </div>
+          <div class="progress mt-2 mb-4" style="height: 5px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <p class="text-muted mb-1">Ratio de Financement Stable (NSFR)</p>
+          <div class="d-flex justify-content-between align-items-end">
+            <h4 class="text-info mb-0">112%</h4>
+            <span class="text-muted" style="font-size: 12px;">Min exigé: 100%</span>
+          </div>
+          <div class="progress mt-2" style="height: 5px;">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

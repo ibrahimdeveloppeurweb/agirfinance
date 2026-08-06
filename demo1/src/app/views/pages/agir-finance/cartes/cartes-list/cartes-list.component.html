@@ -1,0 +1,157 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Liste des Cartes Bancaires</h4>
+    <p class="text-secondary">Gestion du portefeuille de cartes physiques et virtuelles émises.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button class="btn btn-primary mb-2 mb-md-0 me-2" (click)="toggleFilters()">
+      {{ showFilters ? 'Masquer Filtres' : 'Afficher Filtres' }}
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/cartes/virtuelles">
+      Émettre une carte
+    </button>
+  </div>
+</div>
+
+<!-- STATS WIDGETS -->
+<div class="row mb-4">
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #6c757d;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1">Total Cartes</p>
+        <h4 class="fw-bold mb-0">14,250</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #2ecc71;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1">Cartes Physiques</p>
+        <h4 class="fw-bold mb-0 text-success">8,420</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100" style="border-left: 4px solid #f39c12;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1">Cartes Virtuelles (VCC)</p>
+        <h4 class="fw-bold mb-0 text-warning">5,830</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100" style="border-left: 4px solid #e74c3c;">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px mb-1">Cartes Bloquées / Expirées</p>
+        <h4 class="fw-bold mb-0 text-danger">145</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTRES DE RECHERCHE -->
+<div class="row mb-4" *ngIf="showFilters">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-uppercase fs-12px fw-bold text-muted mb-3">Filtres de Recherche</h6>
+        <div class="row align-items-end">
+          <div class="col-md-4 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Recherche libre</label>
+            <input type="text" class="form-control" placeholder="Titulaire, 4 chiffres..." [(ngModel)]="searchTerm">
+          </div>
+          <div class="col-md-3 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Statut</label>
+            <select class="form-select" [(ngModel)]="statutFiltre">
+              <option value="Tous">Tous</option>
+              <option value="Active">Active</option>
+              <option value="Bloquée">Bloquée</option>
+              <option value="Expirée">Expirée</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3 mb-md-0">
+            <label class="form-label text-muted fs-12px">Réseau</label>
+            <select class="form-select" [(ngModel)]="reseauFiltre">
+              <option value="Tous">Tous</option>
+              <option value="VISA">VISA</option>
+              <option value="Mastercard">Mastercard</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="card-title text-uppercase fs-12px fw-bold text-muted mb-0">Liste des Cartes</h6>
+          <div>
+            <button class="btn btn-sm me-2" [ngClass]="{'btn-primary': activeFilter === 'Toutes', 'btn-outline-secondary': activeFilter !== 'Toutes'}" (click)="setFilter('Toutes')">Toutes</button>
+            <button class="btn btn-sm me-2" [ngClass]="{'btn-primary': activeFilter === 'Physique', 'btn-outline-secondary': activeFilter !== 'Physique'}" (click)="setFilter('Physique')">Physiques</button>
+            <button class="btn btn-sm" [ngClass]="{'btn-primary': activeFilter === 'Virtuelle', 'btn-outline-secondary': activeFilter !== 'Virtuelle'}" (click)="setFilter('Virtuelle')">Virtuelles</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Numéro</th>
+                <th>Titulaire</th>
+                <th>Type</th>
+                <th>Réseau</th>
+                <th>Solde / Plafond Dispo.</th>
+                <th>Expiration</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of cartesFiltrees">
+                <td class="fw-bold font-monospace">{{c.numeros}}</td>
+                <td>{{c.titulaire}}</td>
+                <td>
+                  <span class="badge" [ngClass]="{'bg-primary': c.type === 'Virtuelle', 'bg-dark': c.type === 'Physique'}">{{c.type}}</span>
+                </td>
+                <td>
+                  <i class="me-2" [ngClass]="{'text-primary': c.reseau === 'VISA', 'text-warning': c.reseau === 'Mastercard'}" [attr.data-feather]="'credit-card'"></i>
+                  {{c.reseau}}
+                </td>
+                <td class="fw-bold text-success">{{c.solde}}</td>
+                <td>{{c.expiration}}</td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-success]="c.statut === 'Active'" 
+                    [class.bg-danger]="c.statut === 'Bloquée'"
+                    [class.bg-secondary]="c.statut === 'Expirée'">{{c.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary" [routerLink]="['/agir-finance/cartes/detail', c.id]">Détails & Gérer</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <nav aria-label="Page navigation" class="mt-4">
+          <ul class="pagination justify-content-end mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+</div>

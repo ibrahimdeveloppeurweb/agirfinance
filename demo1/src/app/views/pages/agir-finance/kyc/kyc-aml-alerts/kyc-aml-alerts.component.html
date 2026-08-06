@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0 text-danger">Alertes AML & Conformité</h4>
+    <p class="text-secondary">Examen des correspondances (Hits) sur les listes de sanctions internationales (OFAC, ONU) et PEP.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 border-top border-danger border-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h6 class="card-title text-danger mb-0">Dossiers Nécessitant Investigation</h6>
+          <span class="badge bg-danger rounded-pill fs-12px">{{ rows.length }} Alertes Actives</span>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-xl-3 col-md-4">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              placeholder="Rechercher par nom..."
+              (keyup)="updateFilter($event)"
+            />
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <ngx-datatable
+            #table
+            class="bootstrap"
+            [rows]="rows"
+            [loadingIndicator]="loadingIndicator"
+            [columnMode]="ColumnMode.force"
+            [footerHeight]="50"
+            [limit]="10"
+            rowHeight="auto"
+          >
+            <ngx-datatable-column name="Réf. Alerte" prop="id"></ngx-datatable-column>
+            <ngx-datatable-column name="Nom Client / Entité" prop="client"></ngx-datatable-column>
+            <ngx-datatable-column name="Type" prop="typeId"></ngx-datatable-column>
+            <ngx-datatable-column name="Liste Correspondante" prop="matchList">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="fw-bold">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Similarité" prop="similarity"></ngx-datatable-column>
+            <ngx-datatable-column name="Niveau de Risque" prop="risk">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge" [class.bg-danger]="value === 'Critique'" [class.bg-warning]="value === 'Élevé'">{{value}}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column name="Actions" [sortable]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <button class="btn btn-sm btn-outline-danger me-2">Investiguer</button>
+                <button class="btn btn-sm btn-light">Faux Positif</button>
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

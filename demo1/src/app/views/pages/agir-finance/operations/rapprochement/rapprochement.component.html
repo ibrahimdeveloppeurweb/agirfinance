@@ -1,0 +1,107 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Rapprochement Bancaire (Réconciliation)</h4>
+    <p class="text-secondary">Comparaison automatique entre notre Grand Livre et les relevés des opérateurs télécoms / BCEAO.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="upload"></i>
+      Importer Relevé Partenaire
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" (click)="lancerRapprochement()" [disabled]="statutGlobal === 'Terminé'">
+      <i class="btn-icon-prepend" data-feather="play"></i>
+      Lancer la Réconciliation
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Transactions Système</h6>
+        <h3 class="mb-0">1,452</h3>
+        <p class="text-muted mt-2 fs-12px">Total enregistré dans AGIR Finance</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-info border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Transactions Partenaires</h6>
+        <h3 class="mb-0">1,451</h3>
+        <p class="text-muted mt-2 fs-12px">Déclarées par MTN, Orange, BCEAO</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-success border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Rapprochées à 100%</h6>
+        <h3 class="mb-0 text-success">1,449</h3>
+        <p class="text-muted mt-2 fs-12px">Transactions identiques</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-danger border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Écarts Détectés (Suspense)</h6>
+        <h3 class="mb-0 text-danger">3</h3>
+        <p class="text-muted mt-2 fs-12px">Nécessitent une action manuelle</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h6 class="card-title mb-0">Rapport des Écarts (Exceptions) - {{dateFilter}}</h6>
+          <span class="badge" [class.bg-warning]="statutGlobal === 'En cours'" [class.bg-success]="statutGlobal === 'Terminé'">{{statutGlobal}}</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>ID Exception</th>
+                <th>Partenaire</th>
+                <th>Réf. Interne</th>
+                <th>Montant Interne</th>
+                <th>Montant Partenaire</th>
+                <th>Motif de l'Écart</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of ecarts">
+                <td class="fw-bold">{{e.id}}</td>
+                <td>{{e.source}}</td>
+                <td>{{e.tx_interne}}</td>
+                <td class="text-primary">{{e.montant_interne | number}} FCFA</td>
+                <td class="text-info">{{e.montant_partenaire | number}} FCFA</td>
+                <td>
+                  <span class="badge bg-danger-subtle text-danger">{{e.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-2">Régulariser</button>
+                  <button class="btn btn-xs btn-outline-danger">Annuler</button>
+                </td>
+              </tr>
+              <tr *ngIf="ecarts.length === 0">
+                <td colspan="7" class="text-center text-muted py-4">Aucun écart détecté.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="full-screen-bg">
+  <div class="card auth-card shadow">
+    <div class="card-body p-5 text-center">
+      
+      <h3 class="mb-3 text-dark fw-bold">Vérification</h3>
+      <p class="text-muted mb-4 fs-14px">Veuillez entrer le code de validation envoyé au +225 05...9526</p>
+
+      <h5 *ngIf="timeLeft > 0" class="fw-bold mb-4 text-dark">Temps restant : {{ timerDisplay }}</h5>
+      <h5 *ngIf="timeLeft === 0" class="fw-bold mb-4">
+        <a href="javascript:void(0)" class="text-primary text-decoration-none" (click)="resendCode()">Renvoyer le code</a>
+      </h5>
+
+      <div class="d-flex justify-content-center gap-2 mb-3">
+        <input type="text" maxlength="1" class="form-control otp-input text-center fw-bold fs-4" [(ngModel)]="otpCodes[0]" (keyup)="onKeyUp($event, 0)" #otpInput>
+        <input type="text" maxlength="1" class="form-control otp-input text-center fw-bold fs-4" [(ngModel)]="otpCodes[1]" (keyup)="onKeyUp($event, 1)" #otpInput>
+        <input type="text" maxlength="1" class="form-control otp-input text-center fw-bold fs-4" [(ngModel)]="otpCodes[2]" (keyup)="onKeyUp($event, 2)" #otpInput>
+        <input type="text" maxlength="1" class="form-control otp-input text-center fw-bold fs-4" [(ngModel)]="otpCodes[3]" (keyup)="onKeyUp($event, 3)" #otpInput>
+      </div>
+
+      <div *ngIf="errorMessage" class="text-danger fs-14px mb-3">
+        {{ errorMessage }}
+      </div>
+      
+    </div>
+  </div>
+</div>

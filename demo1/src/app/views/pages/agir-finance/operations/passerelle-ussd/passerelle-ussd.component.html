@@ -1,0 +1,121 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Passerelle USSD & SMS (Inclusion Rurale)</h4>
+    <p class="text-secondary">Monitoring des accès hors-ligne via la syntaxe *144# et gestion des alertes SMS.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-danger btn-icon-text mb-2 mb-md-0 me-2" (click)="restartGateway()">
+      <i class="btn-icon-prepend" data-feather="power"></i>
+      Redémarrer Serveur USSD
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-success border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Statut du Serveur</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0 text-success">{{statutServeur}}</h3>
+          <span class="badge bg-success-subtle text-success border border-success">En ligne</span>
+        </div>
+        <p class="text-muted mt-2 fs-12px">Ping: {{tempsReponse}}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Sessions Actives</h6>
+        <h3 class="mb-0">{{sessionsActives}}</h3>
+        <p class="text-muted mt-2 fs-12px">Utilisateurs connectés au menu *144#</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-warning border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Quota SMS du mois</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0 text-warning">84%</h3>
+        </div>
+        <div class="progress mt-2" style="height: 5px;">
+          <div class="progress-bar bg-warning" role="progressbar" style="width: 84%"></div>
+        </div>
+        <p class="text-muted mt-2 fs-12px">42,000 / 50,000 SMS envoyés</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Logs Temps Réel (Menu USSD)</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>Heure</th>
+                <th>Téléphone</th>
+                <th>Session</th>
+                <th>Requête Client</th>
+                <th>Réponse Serveur</th>
+                <th>Statut HTTP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let l of logs">
+                <td class="text-muted">{{l.heure}}</td>
+                <td class="fw-bold">{{l.tel}}</td>
+                <td><small>{{l.session}}</small></td>
+                <td class="text-primary">{{l.requete}}</td>
+                <td><small>{{l.reponse}}</small></td>
+                <td>
+                  <span class="badge" [class.bg-success]="l.statut.includes('200')" [class.bg-danger]="l.statut.includes('504')">{{l.statut}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Configuration SMS</h6>
+        
+        <div class="mb-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="smsDepot" checked>
+            <label class="form-check-label" for="smsDepot">Alerte SMS sur Dépôt</label>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="smsRetrait" checked>
+            <label class="form-check-label" for="smsRetrait">Alerte SMS sur Retrait</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="smsConnexion">
+            <label class="form-check-label" for="smsConnexion">Alerte Nouvelle Connexion</label>
+          </div>
+        </div>
+
+        <button class="btn btn-outline-primary btn-sm mt-3 w-100">Enregistrer les préférences</button>
+      </div>
+    </div>
+  </div>
+</div>

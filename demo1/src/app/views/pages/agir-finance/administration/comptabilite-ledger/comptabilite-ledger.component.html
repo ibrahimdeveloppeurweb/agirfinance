@@ -1,0 +1,117 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Grand Livre & Comptabilité</h4>
+    <p class="text-secondary">Balance générale et journalisation en partie double de tous les flux financiers de l'IMF.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" (click)="toggleAdvancedFilters()">
+      <i class="btn-icon-prepend" data-feather="filter"></i>
+      {{ showAdvancedFilters ? 'Masquer Filtres' : 'Filtres' }}
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="download"></i>
+      Exporter (Excel / CSV)
+    </button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-start border-success border-4">
+      <div class="card-body">
+        <p class="text-muted mb-1">Total Actif (Dépôts & Float)</p>
+        <h3 class="mb-0">1,450,000,000 FCFA</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-start border-danger border-4">
+      <div class="card-body">
+        <p class="text-muted mb-1">Total Passif (Crédits & Engagements)</p>
+        <h3 class="mb-0">820,500,000 FCFA</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-start border-primary border-4">
+      <div class="card-body">
+        <p class="text-muted mb-1">Produit Net Bancaire (PNB)</p>
+        <h3 class="mb-0">45,200,000 FCFA</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filtres Avancés -->
+@if (showAdvancedFilters) {
+<div class="row mb-3">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Filtres Comptables</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Période</label>
+            <input type="date" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Type de Compte</label>
+            <select class="form-select form-select-sm">
+              <option value="">Tous les comptes</option>
+              <option value="Client">Comptes Clients</option>
+              <option value="Agent">Comptes Agents (Commissions)</option>
+              <option value="Banque">Trésorerie & Float BCEAO</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fs-12px text-secondary mb-1">Recherche de Transaction</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Réf, Compte Débit / Crédit...">
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-sm btn-primary w-100">Appliquer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Journalisation des Opérations (Ledger Central)</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Date & Réf</th>
+                <th>Libellé de l'écriture</th>
+                <th>Compte Débité (Source)</th>
+                <th>Compte Crédité (Dest)</th>
+                <th class="text-end">Montant (FCFA)</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let entry of ledgerEntries">
+                <td>
+                  <span class="d-block text-muted fs-12px">{{entry.date}}</span>
+                  <span class="fw-bold">{{entry.ref}}</span>
+                </td>
+                <td>{{entry.libelle}}</td>
+                <td><span class="badge bg-light text-dark border">{{entry.compteDebit}}</span></td>
+                <td><span class="badge bg-light text-dark border">{{entry.compteCredit}}</span></td>
+                <td class="text-end fw-bold">{{entry.montant | number}}</td>
+                <td>
+                  <span class="badge bg-success">{{entry.statut}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

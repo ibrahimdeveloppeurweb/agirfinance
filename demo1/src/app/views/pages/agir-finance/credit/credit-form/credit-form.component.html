@@ -1,0 +1,129 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Saisir une Demande de Crédit</h4>
+    <p class="text-secondary">Initier une demande de financement. L'algorithme se chargera de calculer le score comportemental du client.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/credit/demandes">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour aux demandes
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        
+        <form>
+          <!-- Étape 1 : Identification KYC -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3"><i data-feather="user-check" class="icon-sm me-2"></i>1. Identification du Client (KYC)</h6>
+          
+          <div class="mb-4 bg-light p-3 rounded border">
+            <label class="form-label fw-bold">Numéro KYC ou Téléphone du Client</label>
+            <div class="input-group mb-2">
+              <input type="text" class="form-control" placeholder="Rechercher par N° KYC, Nom, ou Mobile Money" [(ngModel)]="clientKycId" name="clientKycId">
+              <button class="btn btn-outline-primary" type="button"><i data-feather="search" class="icon-sm"></i> Vérifier Éligibilité</button>
+            </div>
+            <small class="text-muted">Seuls les clients ayant un profil KYC de niveau <b>Tier 1 (minimum)</b> peuvent solliciter un micro-crédit.</small>
+          </div>
+
+          <!-- Étape 2 : Détails du Financement -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 mt-4"><i data-feather="briefcase" class="icon-sm me-2"></i>2. Paramètres du Financement</h6>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Type de Produit</label>
+              <select class="form-select" [(ngModel)]="produit" name="produit">
+                <option value="">-- Sélectionner le produit --</option>
+                <option value="Micro-crédit">Micro-crédit (Particuliers)</option>
+                <option value="Crédit Agricole">Crédit Agricole (Saisonnier)</option>
+                <option value="Crédit Groupe">Crédit de Groupe (Caution Solidaire / Tontine)</option>
+                <option value="Crédit PME">Crédit PME (B2B)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Montant Demandé</label>
+              <div class="input-group">
+                <input type="number" class="form-control" [(ngModel)]="montant" name="montant">
+                <span class="input-group-text">FCFA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Durée (Mois)</label>
+              <input type="number" class="form-control" [(ngModel)]="duree" name="duree" min="1" max="60">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Taux d'intérêt Annuel Indiqué (%)</label>
+              <div class="input-group">
+                <input type="number" class="form-control bg-light" [(ngModel)]="taux" name="taux" readonly>
+                <span class="input-group-text">%</span>
+              </div>
+              <small class="text-muted mt-1 d-block">Le taux est défini dynamiquement par la matrice de risque globale.</small>
+            </div>
+          </div>
+
+          <!-- Étape 3 : Soumission -->
+          <hr>
+          
+          <div class="alert alert-info d-flex align-items-center mb-4" role="alert">
+            <i data-feather="info" class="icon-lg me-3"></i>
+            <div class="fs-13px">
+              <strong>Politique "Zéro Frais Caché" & Inclusion :</strong> 
+              En soumettant cette demande, aucun frais de dossier occulte ne sera prélevé au client. L'algorithme AGIR Finance va immédiatement scanner l'historique transactionnel (Flux) et la réputation (Communauté Tontine) pour attribuer un <b>Score Comportemental</b> instantané.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary fw-bold px-4" routerLink="/agir-finance/credit/demandes">
+            <i data-feather="cpu" class="icon-sm me-2"></i>Soumettre la Demande à l'IA
+          </button>
+          
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Règles d'Octroi</h6>
+        
+        <ul class="list-unstyled">
+          <li class="mb-3 border-bottom pb-3">
+            <div class="d-flex align-items-start">
+              <i data-feather="check-circle" class="text-success icon-sm me-2 mt-1"></i>
+              <div>
+                <span class="fw-bold fs-13px d-block">Scoring Comportemental (IA)</span>
+                <span class="text-muted fs-12px">L'IA analyse les flux financiers sur les 6 derniers mois. Pas de flux, pas de crédit.</span>
+              </div>
+            </div>
+          </li>
+          <li class="mb-3 border-bottom pb-3">
+            <div class="d-flex align-items-start">
+              <i data-feather="users" class="text-primary icon-sm me-2 mt-1"></i>
+              <div>
+                <span class="fw-bold fs-13px d-block">Caution Morale Obligatoire</span>
+                <span class="text-muted fs-12px">Pour les petits montants sans garantie matérielle, l'appartenance à un "Groupe Solidaire" valide est requise.</span>
+              </div>
+            </div>
+          </li>
+          <li class="mb-0">
+            <div class="d-flex align-items-start">
+              <i data-feather="shield-off" class="text-danger icon-sm me-2 mt-1"></i>
+              <div>
+                <span class="fw-bold fs-13px d-block">Blocage Automatique</span>
+                <span class="text-muted fs-12px">Un client figurant dans le registre des impayés (NPL > 30j) voit sa nouvelle demande automatiquement rejetée.</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</div>

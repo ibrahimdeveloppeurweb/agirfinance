@@ -1,0 +1,63 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Ajouter un Agent (Franchisé)</h4>
+    <p class="text-secondary">Remplissez les informations KYC pour enregistrer un nouveau point de service.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <form>
+          <h6 class="text-primary mb-3">Informations de l'Enseigne</h6>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Nom de l'enseigne / Boutique</label>
+              <input type="text" class="form-control" placeholder="Ex: Boutique Diallo">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Type d'activité</label>
+              <select class="form-select">
+                <option>Alimentation Générale</option>
+                <option>Pharmacie</option>
+                <option>Coopérative</option>
+                <option>Station Service</option>
+              </select>
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3 mt-4">Responsable (Agent)</h6>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Nom et Prénoms</label>
+              <input type="text" class="form-control" placeholder="Ex: Amadou Diallo">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Numéro de Téléphone</label>
+              <input type="text" class="form-control" placeholder="+225 ...">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3 mt-4">Localisation</h6>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Ville / Commune</label>
+              <input type="text" class="form-control" placeholder="Ex: Abidjan (Abobo)">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Quartier / Repère</label>
+              <input type="text" class="form-control" placeholder="Ex: Carrefour Samaké">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3" routerLink="/agir-finance/franchises/list">Enregistrer l'Agent</button>
+          <button type="button" class="btn btn-outline-secondary mt-3 ms-2" routerLink="/agir-finance/franchises/list">Annuler</button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

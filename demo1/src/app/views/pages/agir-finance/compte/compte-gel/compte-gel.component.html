@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Gels de Fonds & Saisies-Arrêts</h4>
+    <p class="text-secondary">Bloquer spécifiquement un montant sur un compte suite à une injonction légale, fiscale ou judiciaire.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-danger border-3">
+      <div class="card-body">
+        <h6 class="card-title text-danger"><i data-feather="lock" class="icon-sm me-2"></i>Nouveau Gel (Saisie)</h6>
+        <form class="mt-4">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Compte Cible</label>
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Numéro de compte">
+              <button class="btn btn-outline-secondary" type="button">Chercher</button>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Montant à Geler (FCFA)</label>
+            <input type="number" class="form-control" placeholder="Montant">
+            <small class="text-muted fs-12px mt-1 d-block">Le solde disponible du client sera réduit de ce montant, mais le compte restera actif.</small>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Origine de la réquisition</label>
+            <select class="form-select">
+              <option>Saisie-Arrêt (Tribunal)</option>
+              <option>Avis à Tiers Détenteur (Impôts)</option>
+              <option>Gel Conservatoire (Anti-Blanchiment / CENTIF)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Référence du Document (Obligatoire)</label>
+            <input type="text" class="form-control" placeholder="Ex: Ordonnance N° 2026/05">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold">Joindre le document légal</label>
+            <input class="form-control" type="file">
+          </div>
+
+          <button type="submit" class="btn btn-danger w-100">Appliquer le gel immédiat</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Registre des Saisies et Gels en cours</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Réf. Saisie</th>
+                <th>Compte</th>
+                <th>Client</th>
+                <th>Montant Gelé</th>
+                <th>Motif Légal</th>
+                <th>Date Début</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let hold of activeHolds">
+                <td class="fw-medium text-muted">{{ hold.id }}</td>
+                <td><a [routerLink]="['/agir-finance/compte/detail', hold.account]">{{ hold.account }}</a></td>
+                <td>{{ hold.client }}</td>
+                <td class="fw-bold text-danger">{{ hold.amount }}</td>
+                <td class="fs-13px">{{ hold.reason }}</td>
+                <td>{{ hold.dateStart }}</td>
+                <td>
+                  <span class="badge" [class.bg-danger]="hold.status === 'Actif'" [class.bg-secondary]="hold.status === 'Levé'">
+                    {{ hold.status }}
+                  </span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary" *ngIf="hold.status === 'Actif'">Mainlevée</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="alert alert-warning mt-4 d-flex align-items-center" role="alert">
+          <i data-feather="alert-triangle" class="icon-md me-3"></i>
+          <div>
+            <strong>Important (Réglementaire) :</strong> La mainlevée d'une saisie ne peut être effectuée que sur présentation d'un document officiel d'annulation (Ordonnance de mainlevée, Quittance fiscale). L'action sera enregistrée dans l'audit trail.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

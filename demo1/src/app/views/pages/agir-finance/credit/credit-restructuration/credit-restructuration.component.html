@@ -1,0 +1,96 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Restructuration & Rééchelonnement (Refinancement)</h4>
+    <p class="text-secondary">Renégocier la dette d'un client en défaut pour baisser sa charge mensuelle et reprendre les paiements.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-warning border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Dossier en Difficulté</h6>
+        
+        <div class="mb-3">
+          <label class="form-label fw-bold">Sélectionner le Crédit NPL</label>
+          <select class="form-select border-danger text-danger fw-bold">
+            <option>CRD-2025-089 (Transport Koffi) - NPL > 90j</option>
+            <option>CRD-2024-550 (Diaby Ibrahim) - Défaut Sévère</option>
+          </select>
+        </div>
+
+        <div class="p-3 bg-light rounded border mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Capital Restant Dû :</span>
+            <span class="fw-bold text-danger">{{ resteInitial | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Mensualité Actuelle :</span>
+            <span class="fw-bold">{{ mensualiteInitiale | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Retard Cumulé :</span>
+            <span class="badge bg-danger">{{ retard }}</span>
+          </div>
+        </div>
+
+        <h6 class="card-title mb-3">Conditions du Rééchelonnement</h6>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Nouvelle Durée (Rallongement)</label>
+          <div class="input-group">
+            <input type="number" class="form-control" [(ngModel)]="newDuree" (input)="calculerNouvelleMensualite()" min="1">
+            <span class="input-group-text">Mois</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-bold">Taux d'intérêt de restructuration (Pénalité)</label>
+          <div class="input-group">
+            <input type="number" class="form-control" [(ngModel)]="newTaux" (input)="calculerNouvelleMensualite()" step="0.5">
+            <span class="input-group-text">% annuel</span>
+          </div>
+        </div>
+
+        <button class="btn btn-warning w-100 fw-bold">Générer le Nouveau Contrat</button>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body text-center d-flex flex-column justify-content-center align-items-center">
+        
+        <h5 class="text-secondary mb-4">Impact de la Restructuration</h5>
+
+        <div class="row w-100 justify-content-center">
+          <div class="col-md-5 mb-4">
+            <div class="p-4 bg-white rounded shadow-sm border border-danger">
+              <span class="d-block text-muted text-uppercase fs-12px mb-2">Ancienne Mensualité (Insupportable)</span>
+              <h3 class="text-danger fw-bold mb-0">{{ mensualiteInitiale | number:'1.0-0' }}</h3>
+              <span class="text-muted fs-12px">FCFA / mois</span>
+            </div>
+          </div>
+          
+          <div class="col-md-2 d-flex align-items-center justify-content-center mb-4">
+            <i data-feather="arrow-right" class="icon-lg text-secondary"></i>
+          </div>
+
+          <div class="col-md-5 mb-4">
+            <div class="p-4 bg-white rounded shadow-sm border border-success">
+              <span class="d-block text-muted text-uppercase fs-12px mb-2">Nouvelle Mensualité (Allégée)</span>
+              <h3 class="text-success fw-bold mb-0">{{ newMensualite | number:'1.0-0' }}</h3>
+              <span class="text-muted fs-12px">FCFA / mois</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-muted fs-13px max-w-400px mt-3">
+          Le rééchelonnement de la dette annule l'ancien échéancier. Le client sort du statut <strong>NPL</strong> et repart sur un nouveau cycle de remboursement sain. Un frais de dossier de restructuration peut s'appliquer.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>

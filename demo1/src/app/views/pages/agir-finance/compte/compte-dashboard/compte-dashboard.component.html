@@ -1,0 +1,135 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Tableau de bord : Comptes & Liquidité</h4>
+    <p class="text-secondary">Supervision globale des dépôts, retraits et flux financiers.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/compte/operations">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Opération Manuelle
+    </button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Liquidité Globale</p>
+        <h3 class="fw-bold mb-0 text-primary">{{ stats.totalLiquidite }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 mb-md-0">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Total Comptes Actifs</p>
+        <h3 class="fw-bold mb-0">{{ stats.totalComptes }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Nouveaux Comptes (Auj.)</p>
+        <h3 class="fw-bold mb-0 text-success">+{{ stats.nouveauxComptes }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body py-3">
+        <p class="text-secondary fs-12px text-uppercase fw-bold mb-1">Volume TRX (Auj.)</p>
+        <h3 class="fw-bold mb-0">{{ stats.volumeJour }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Répartition par Type de Compte</h6>
+        <apx-chart
+          [series]="accountTypesChartOptions.series"
+          [chart]="accountTypesChartOptions.chart"
+          [colors]="accountTypesChartOptions.colors"
+          [labels]="accountTypesChartOptions.labels"
+          [legend]="accountTypesChartOptions.legend"
+          [dataLabels]="accountTypesChartOptions.dataLabels"
+          [plotOptions]="accountTypesChartOptions.plotOptions"
+          [stroke]="accountTypesChartOptions.stroke">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Cashflow : Dépôts vs Retraits (7 derniers jours)</h6>
+        <apx-chart
+          [series]="cashflowChartOptions.series"
+          [chart]="cashflowChartOptions.chart"
+          [colors]="cashflowChartOptions.colors"
+          [xaxis]="cashflowChartOptions.xaxis"
+          [yaxis]="cashflowChartOptions.yaxis"
+          [plotOptions]="cashflowChartOptions.plotOptions"
+          [dataLabels]="cashflowChartOptions.dataLabels"
+          [stroke]="cashflowChartOptions.stroke"
+          [fill]="cashflowChartOptions.fill"
+          [legend]="cashflowChartOptions.legend">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h6 class="card-title mb-0">Dernières Transactions (Toute l'agence)</h6>
+          <a routerLink="/agir-finance/compte/list" class="text-muted fs-13px">Voir tout</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Réf.</th>
+                <th>Compte</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th>Date</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let trx of recentTransactions">
+                <td class="text-muted">{{ trx.ref }}</td>
+                <td><a [routerLink]="['/agir-finance/compte/detail', trx.compte]">{{ trx.compte }}</a></td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-success]="trx.type === 'Dépôt'" 
+                    [class.bg-danger]="trx.type === 'Retrait'"
+                    [class.bg-info]="trx.type === 'Virement'">
+                    {{ trx.type }}
+                  </span>
+                </td>
+                <td class="fw-bold" [ngClass]="{'text-success': trx.montant.startsWith('+'), 'text-danger': trx.montant.startsWith('-')}">{{ trx.montant }}</td>
+                <td>{{ trx.date }}</td>
+                <td>
+                  <i data-feather="check-circle" class="icon-sm text-success" *ngIf="trx.statut === 'Succès'"></i>
+                  <i data-feather="clock" class="icon-sm text-warning" *ngIf="trx.statut === 'En attente'"></i>
+                  {{ trx.statut }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

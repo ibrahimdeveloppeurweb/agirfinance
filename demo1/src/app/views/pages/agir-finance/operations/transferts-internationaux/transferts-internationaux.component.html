@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Transferts Internationaux & Remittances</h4>
+    <p class="text-secondary">Réception de fonds de la diaspora (Western Union, Ria, MoneyGram, SWIFT).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-info btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/compte/devises">
+      <i class="btn-icon-prepend" data-feather="dollar-sign"></i>
+      Taux de Change
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <h6 class="card-title mb-4">Paiement d'un mandat reçu</h6>
+
+        <div class="mb-4">
+          <label class="form-label fw-bold">Partenaire</label>
+          <div class="d-flex gap-3">
+            <div class="operator-card border rounded p-3 text-center cursor-pointer flex-fill" 
+                 [class.border-warning]="partenaire === 'ria'" [class.bg-warning-subtle]="partenaire === 'ria'"
+                 (click)="setPartenaire('ria')">
+              <h6 class="mb-0">Ria</h6>
+            </div>
+            <div class="operator-card border rounded p-3 text-center cursor-pointer flex-fill" 
+                 [class.border-primary]="partenaire === 'wu'" [class.bg-primary-subtle]="partenaire === 'wu'"
+                 (click)="setPartenaire('wu')">
+              <h6 class="mb-0">Western Union</h6>
+            </div>
+            <div class="operator-card border rounded p-3 text-center cursor-pointer flex-fill" 
+                 [class.border-danger]="partenaire === 'moneygram'" [class.bg-danger-subtle]="partenaire === 'moneygram'"
+                 (click)="setPartenaire('moneygram')">
+              <h6 class="mb-0">MoneyGram</h6>
+            </div>
+            <div class="operator-card border rounded p-3 text-center cursor-pointer flex-fill" 
+                 [class.border-secondary]="partenaire === 'swift'" [class.bg-secondary-subtle]="partenaire === 'swift'"
+                 (click)="setPartenaire('swift')">
+              <h6 class="mb-0">SWIFT</h6>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-12">
+            <label class="form-label">Code de transfert (MTCN / PIN) <span class="text-danger">*</span></label>
+            <input type="text" class="form-control form-control-lg fw-bold text-center letter-spacing-2" placeholder="XXXX-XXXX-XXXX" [(ngModel)]="codeTransfert">
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Montant Devise</label>
+            <div class="input-group">
+              <input type="number" class="form-control fw-bold" placeholder="0.00" [(ngModel)]="montantDevise" (keyup)="calculerConversion()" (change)="calculerConversion()">
+              <select class="form-select" style="max-width: 100px;" [(ngModel)]="devise" (change)="calculerConversion()">
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Équivalent FCFA (Crédité sur compte)</label>
+            <div class="input-group">
+              <input type="text" class="form-control fw-bold text-success" readonly [value]="montantFCFA">
+              <span class="input-group-text bg-light">FCFA</span>
+            </div>
+            <small class="text-muted d-block mt-1">Taux du jour : 1 {{devise}} = {{tauxChange}} FCFA</small>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Expéditeur (Identité)</label>
+            <input type="text" class="form-control" placeholder="Nom et Prénom" [(ngModel)]="nomExpediteur">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Numéro Compte Bénéficiaire</label>
+            <input type="text" class="form-control" placeholder="CPT-..." [(ngModel)]="nomBeneficiaire">
+          </div>
+        </div>
+
+        <div class="alert alert-warning d-flex align-items-center">
+          <i data-feather="shield" class="icon-sm me-2"></i>
+          <span>La vérification LBC/FT (AML) sera effectuée automatiquement par la passerelle de conformité.</span>
+        </div>
+
+        <div class="d-grid mt-4">
+          <button class="btn btn-primary btn-lg" [disabled]="!codeTransfert || !montantDevise || !nomBeneficiaire">
+            Traiter le mandat et Créditer le compte
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Derniers Transferts Traités</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr>
+                <th class="fs-12px text-muted">Référence</th>
+                <th class="fs-12px text-muted">Devise</th>
+                <th class="fs-12px text-muted">FCFA</th>
+                <th class="fs-12px text-muted">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let t of recentTransfers">
+                <td>
+                  <span class="d-block fw-bold fs-13px">{{t.id}}</span>
+                  <small class="text-muted">{{t.date}}</small>
+                </td>
+                <td class="align-middle fw-bold">{{t.devise}}</td>
+                <td class="align-middle text-success fw-bold">{{t.fcfa}}</td>
+                <td class="align-middle">
+                  <span class="badge" [class.bg-success]="t.statut === 'Payé'" [class.bg-warning]="t.statut === 'En attente'">{{t.statut}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

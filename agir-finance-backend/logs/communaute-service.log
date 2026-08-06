@@ -1,0 +1,141 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:52:55.970Z  INFO 6929 --- [communaute-service] [           main] c.a.c.CommunauteServiceApplication       : Starting CommunauteServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 6929 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/communaute-service/target/communaute-service-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:52:55.993Z  INFO 6929 --- [communaute-service] [           main] c.a.c.CommunauteServiceApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T13:52:56.139Z  INFO 6929 --- [communaute-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-07-20T13:52:56.139Z  INFO 6929 --- [communaute-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=communaute-service, profiles=[default], label=null, version=null, state=null
+2026-07-20T13:52:59.396Z  INFO 6929 --- [communaute-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-20T13:53:00.006Z  INFO 6929 --- [communaute-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 584 ms. Found 1 JPA repository interface.
+2026-07-20T13:53:01.656Z  INFO 6929 --- [communaute-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=f32272b7-9eca-3599-aedf-419cb16b59a8
+2026-07-20T13:53:03.334Z  INFO 6929 --- [communaute-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8098 (http)
+2026-07-20T13:53:03.422Z  INFO 6929 --- [communaute-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:53:03.422Z  INFO 6929 --- [communaute-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:53:03.539Z  INFO 6929 --- [communaute-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 7386 ms
+2026-07-20T13:53:04.845Z  INFO 6929 --- [communaute-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-20T13:53:05.039Z  INFO 6929 --- [communaute-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-07-20T13:53:07.504Z  INFO 6929 --- [communaute-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-20T13:53:07.641Z  INFO 6929 --- [communaute-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-20T13:53:08.313Z  INFO 6929 --- [communaute-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4281a26f
+2026-07-20T13:53:08.317Z  INFO 6929 --- [communaute-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-20T13:53:08.425Z  WARN 6929 --- [communaute-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-20T13:53:08.510Z  INFO 6929 --- [communaute-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/communaute-service_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 15.18
+	Default catalog/schema: communaute-service_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-07-20T13:53:12.030Z  INFO 6929 --- [communaute-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-20T13:53:12.261Z  INFO 6929 --- [communaute-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T13:53:12.519Z  INFO 6929 --- [communaute-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-20T13:53:13.241Z  WARN 6929 --- [communaute-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-20T13:53:16.611Z  WARN 6929 --- [communaute-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 8c9ba9b2-0e96-45a6-8e8c-044d07f0a355
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-07-20T13:53:16.777Z  INFO 6929 --- [communaute-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-20T13:53:17.505Z  INFO 6929 --- [communaute-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-07-20T13:53:17.742Z  INFO 6929 --- [communaute-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:53:17.884Z  WARN 6929 --- [communaute-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:53:18.054Z  INFO 6929 --- [communaute-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:53:18.136Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:53:18.148Z  INFO 6929 --- [communaute-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:53:18.312Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:53:19.315Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:53:19.320Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:53:19.325Z  INFO 6929 --- [communaute-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:53:19.329Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555599328 with initial instances count: 5
+2026-07-20T13:53:19.337Z  INFO 6929 --- [communaute-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application COMMUNAUTE-SERVICE with eureka with status UP
+2026-07-20T13:53:19.339Z  INFO 6929 --- [communaute-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555599339, current=UP, previous=STARTING]
+2026-07-20T13:53:19.342Z  INFO 6929 --- [communaute-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COMMUNAUTE-SERVICE/192.168.1.14:communaute-service:8098: registering service...
+2026-07-20T13:53:19.422Z  INFO 6929 --- [communaute-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8098 (http) with context path '/'
+2026-07-20T13:53:19.424Z  INFO 6929 --- [communaute-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8098
+2026-07-20T13:53:19.425Z  INFO 6929 --- [communaute-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COMMUNAUTE-SERVICE/192.168.1.14:communaute-service:8098 - registration status: 204
+2026-07-20T13:53:19.509Z  INFO 6929 --- [communaute-service] [           main] c.a.c.CommunauteServiceApplication       : Started CommunauteServiceApplication in 27.815 seconds (process running for 29.671)
+2026-07-20T13:58:18.365Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:03:18.362Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:08:18.377Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:13:18.372Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:18:18.638Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:23:18.640Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:28:18.689Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:30:38.934Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s869ms), soft-evicting connections from pool.
+2026-07-20T14:33:18.447Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:38:18.439Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:43:18.479Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:48:18.467Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:53:18.454Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:58:18.538Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:03:18.526Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:08:18.570Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:13:18.574Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:18:18.592Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:23:18.743Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:28:18.742Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:33:18.791Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:38:18.791Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:43:18.826Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:48:18.820Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:53:18.864Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:58:18.886Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:03:18.913Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:08:18.907Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:10:09.646Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s870ms), soft-evicting connections from pool.
+2026-07-20T16:13:18.778Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:18:18.764Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:23:18.753Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:28:18.760Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:33:18.769Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:38:18.771Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:43:18.778Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:48:18.779Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:53:18.762Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:09.719Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s866ms), soft-evicting connections from pool.
+2026-07-20T16:58:18.663Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:03:18.647Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:08:18.675Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:13:19.081Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:18:19.113Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:23:19.127Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:28:19.173Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:33:19.180Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:38:19.204Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:43:19.213Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:45:10.231Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s774ms), soft-evicting connections from pool.
+2026-07-20T17:48:18.988Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:53:18.978Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:58:18.997Z  INFO 6929 --- [communaute-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:45.556Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@68b6e5bc (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:48.616Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@2fdc1c6f (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:51.107Z  WARN 6929 --- [communaute-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@67ccf7cc (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:58.134Z  INFO 6929 --- [communaute-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application COMMUNAUTE-SERVICE with eureka with status DOWN
+2026-07-20T18:00:58.135Z  INFO 6929 --- [communaute-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458135, current=DOWN, previous=UP]
+2026-07-20T18:00:58.140Z  INFO 6929 --- [communaute-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COMMUNAUTE-SERVICE/192.168.1.14:communaute-service:8098: registering service...
+2026-07-20T18:00:58.200Z  INFO 6929 --- [communaute-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COMMUNAUTE-SERVICE/192.168.1.14:communaute-service:8098 - registration status: 204
+2026-07-20T18:00:58.262Z  INFO 6929 --- [communaute-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.399Z  INFO 6929 --- [communaute-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.447Z  INFO 6929 --- [communaute-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T18:00:58.473Z  INFO 6929 --- [communaute-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-20T18:01:00.693Z  INFO 6929 --- [communaute-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-20T18:01:00.696Z  INFO 6929 --- [communaute-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

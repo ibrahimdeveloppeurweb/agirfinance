@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Gestion de l'Agent</h4>
+    <p class="text-secondary">Supervision des opérations et de la liquidité de ce point de service.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-secondary btn-icon-text mb-2 mb-md-0 me-2" routerLink="/agir-finance/franchises/list">
+      <i class="btn-icon-prepend" data-feather="arrow-left"></i>
+      Retour
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="dollar-sign"></i>
+      Approvisionner Float
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body text-center">
+        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+          <i data-feather="briefcase" style="width: 40px; height: 40px;"></i>
+        </div>
+        <h5 class="mb-1">Boutique Diallo</h5>
+        <p class="text-muted">AGT-0012</p>
+        
+        <div class="mt-4 text-start">
+          <p><strong>Responsable :</strong> Amadou Diallo</p>
+          <p><strong>Téléphone :</strong> +225 01020304</p>
+          <p><strong>Localisation :</strong> Abidjan, Abobo</p>
+          <p><strong>Statut :</strong> <span class="badge bg-success">Actif</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Trésorerie & Opérations (Temps Réel)</h6>
+        
+        <div class="row">
+          <div class="col-sm-6 mb-3">
+            <div class="border rounded p-3 bg-light">
+              <p class="text-muted mb-1">Float (E-Money) Disponible</p>
+              <h3 class="text-primary mb-0">250,000 FCFA</h3>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <div class="border rounded p-3 bg-light">
+              <p class="text-muted mb-1">Espèces (Cash) Collecté</p>
+              <h3 class="text-success mb-0">120,000 FCFA</h3>
+            </div>
+          </div>
+        </div>
+
+        <h6 class="card-title mt-4 mb-3">Dernières Transactions</h6>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Client</th>
+                <th>Montant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12/07/2026</td>
+                <td><span class="badge bg-success">Dépôt</span></td>
+                <td>Kouakou M.</td>
+                <td class="fw-bold">15,000 FCFA</td>
+              </tr>
+              <tr>
+                <td>12/07/2026</td>
+                <td><span class="badge bg-warning text-dark">Retrait</span></td>
+                <td>Touré A.</td>
+                <td class="fw-bold">5,000 FCFA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

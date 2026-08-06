@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Comptes Inactifs & Déshérence</h4>
+    <p class="text-secondary">Gestion du cycle de vie des comptes sans activité, relance et transferts réglementaires (BCEAO).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2">
+      <i class="btn-icon-prepend" data-feather="mail"></i>
+      Campagne de Relance (SMS)
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <ul class="nav nav-pills mb-4">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Tous les inactifs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Inactifs (> 6 mois)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Dormants (> 1 an)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger fw-bold" href="#">Déshérence (> 10 ans)</a>
+          </li>
+        </ul>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Compte</th>
+                <th>Client</th>
+                <th>Solde Actuel</th>
+                <th>Dernière Activité</th>
+                <th>Jours d'inactivité</th>
+                <th>Statut Réglementaire</th>
+                <th>Actions Requises</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let acc of dormants">
+                <td class="fw-medium">{{ acc.account }}</td>
+                <td>{{ acc.client }}</td>
+                <td class="fw-bold">{{ acc.balance }}</td>
+                <td class="text-muted">{{ acc.lastActive }}</td>
+                <td><span class="badge bg-light text-dark border">{{ acc.inactivityDays }} jours</span></td>
+                <td>
+                  <span class="badge" 
+                    [class.bg-warning]="acc.status.includes('Inactif')" 
+                    [class.bg-orange]="acc.status.includes('Dormant')" 
+                    [class.bg-danger]="acc.status.includes('Déshérence')">
+                    {{ acc.status }}
+                  </span>
+                </td>
+                <td>
+                  <button *ngIf="acc.status.includes('Déshérence')" class="btn btn-sm btn-danger text-white">Transférer BCEAO</button>
+                  <button *ngIf="!acc.status.includes('Déshérence')" class="btn btn-sm btn-outline-info">Notifier Client</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

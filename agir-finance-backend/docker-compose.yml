@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_USER: agir
+      POSTGRES_PASSWORD: password
+      POSTGRES_MULTIPLE_DATABASES: "compte-service_db,kyc-service_db,mobilemoney-service_db,notification-service_db,dashboard-service_db,virement-service_db,tarification-service_db,credit-service_db,communaute-service_db,groupe-service_db,contrat-service_db,franchise-service_db,carte-service_db"
+    ports:
+      - "5432:5432"
+    command: postgres -c max_connections=500
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-multiple-databases.sh:/docker-entrypoint-initdb.d/init-multiple-databases.sh
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@agirfinance.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+
+volumes:
+  postgres-data:

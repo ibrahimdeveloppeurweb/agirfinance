@@ -1,0 +1,146 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-07-20T13:53:18.684Z  INFO 7140 --- [dashboard-service] [           main] c.a.d.DashboardServiceApplication        : Starting DashboardServiceApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 7140 (/Users/mac/Documents/GBAT-MICRO/agir-finance-backend/dashboard-service/target/dashboard-service-0.0.1-SNAPSHOT.jar started by mac in /Users/mac/Documents/GBAT-MICRO/agir-finance-backend)
+2026-07-20T13:53:18.693Z  INFO 7140 --- [dashboard-service] [           main] c.a.d.DashboardServiceApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-07-20T13:53:18.992Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-07-20T13:53:18.992Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=dashboard-service, profiles=[default], label=null, version=null, state=null
+2026-07-20T13:53:22.500Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-20T13:53:22.504Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-20T13:53:22.993Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 443 ms. Found 1 JPA repository interface.
+2026-07-20T13:53:23.052Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-20T13:53:23.055Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-20T13:53:23.095Z  INFO 7140 --- [dashboard-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.agirfinance.dashboard_service.repository.DashboardPreferencesRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-20T13:53:23.096Z  INFO 7140 --- [dashboard-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 0 Redis repository interfaces.
+2026-07-20T13:53:24.084Z  INFO 7140 --- [dashboard-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=08664498-0588-3535-b90a-e76c4844f698
+2026-07-20T13:53:25.243Z  INFO 7140 --- [dashboard-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-07-20T13:53:25.289Z  INFO 7140 --- [dashboard-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-20T13:53:25.290Z  INFO 7140 --- [dashboard-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2026-07-20T13:53:25.385Z  INFO 7140 --- [dashboard-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 6373 ms
+2026-07-20T13:53:26.305Z  INFO 7140 --- [dashboard-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-20T13:53:26.459Z  INFO 7140 --- [dashboard-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-07-20T13:53:27.897Z  INFO 7140 --- [dashboard-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-20T13:53:27.984Z  INFO 7140 --- [dashboard-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-20T13:53:28.441Z  INFO 7140 --- [dashboard-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7dcc0296
+2026-07-20T13:53:28.444Z  INFO 7140 --- [dashboard-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-20T13:53:28.529Z  WARN 7140 --- [dashboard-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-20T13:53:28.587Z  INFO 7140 --- [dashboard-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/dashboard-service_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 15.18
+	Default catalog/schema: dashboard-service_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-07-20T13:53:30.569Z  INFO 7140 --- [dashboard-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-20T13:53:30.736Z  INFO 7140 --- [dashboard-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T13:53:30.895Z  WARN 7140 --- [dashboard-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-20T13:53:30.990Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'compte-service' URL not provided. Will try picking an instance via load-balancing.
+2026-07-20T13:53:31.089Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'credit-service' URL not provided. Will try picking an instance via load-balancing.
+2026-07-20T13:53:31.175Z  INFO 7140 --- [dashboard-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-20T13:53:32.161Z  WARN 7140 --- [dashboard-service] [           main] i.n.r.d.DnsServerAddressStreamProviders  : Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
+2026-07-20T13:53:32.787Z  WARN 7140 --- [dashboard-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: b4966186-867b-49c8-8760-2780b2393532
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-07-20T13:53:32.853Z  INFO 7140 --- [dashboard-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-07-20T13:53:33.131Z  INFO 7140 --- [dashboard-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-07-20T13:53:33.206Z  INFO 7140 --- [dashboard-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-07-20T13:53:33.237Z  WARN 7140 --- [dashboard-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-20T13:53:33.315Z  INFO 7140 --- [dashboard-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49999 (http) with context path '/'
+2026-07-20T13:53:33.316Z  INFO 7140 --- [dashboard-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 49999
+2026-07-20T13:53:33.320Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-07-20T13:53:33.352Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-07-20T13:53:33.356Z  INFO 7140 --- [dashboard-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-07-20T13:53:33.367Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-07-20T13:53:33.683Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-07-20T13:53:33.685Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-07-20T13:53:33.687Z  INFO 7140 --- [dashboard-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-07-20T13:53:33.688Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1784555613687 with initial instances count: 13
+2026-07-20T13:53:33.692Z  INFO 7140 --- [dashboard-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DASHBOARD-SERVICE with eureka with status UP
+2026-07-20T13:53:33.693Z  INFO 7140 --- [dashboard-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784555613693, current=UP, previous=STARTING]
+2026-07-20T13:53:33.694Z  INFO 7140 --- [dashboard-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DASHBOARD-SERVICE/192.168.1.14:dashboard-service:0: registering service...
+2026-07-20T13:53:33.712Z  INFO 7140 --- [dashboard-service] [           main] c.a.d.DashboardServiceApplication        : Started DashboardServiceApplication in 21.129 seconds (process running for 23.674)
+2026-07-20T13:53:33.736Z  INFO 7140 --- [dashboard-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DASHBOARD-SERVICE/192.168.1.14:dashboard-service:0 - registration status: 204
+2026-07-20T13:58:33.413Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:03:33.406Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:08:33.423Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:13:33.419Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:18:33.686Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:23:33.690Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:28:33.738Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:33:33.499Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:38:33.485Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:43:33.528Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:48:33.515Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:53:33.501Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T14:58:33.580Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:03:33.574Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:08:33.614Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:13:33.617Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:18:33.632Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:23:33.780Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:28:33.777Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:33:33.825Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:38:33.818Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:43:33.856Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:48:33.850Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:53:33.896Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T15:58:33.918Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:03:33.946Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:08:33.940Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:10:29.617Z  WARN 7140 --- [dashboard-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s870ms), soft-evicting connections from pool.
+2026-07-20T16:13:33.807Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:18:33.792Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:23:33.778Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:28:33.789Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:33:33.806Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:38:33.808Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:43:33.816Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:48:33.816Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:53:33.803Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T16:56:29.722Z  WARN 7140 --- [dashboard-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s868ms), soft-evicting connections from pool.
+2026-07-20T16:58:33.708Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:03:33.693Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:08:33.720Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:13:34.129Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:18:34.162Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:23:34.173Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:28:34.216Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:33:34.224Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:38:34.239Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:43:34.245Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:45:00.219Z  WARN 7140 --- [dashboard-service] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s773ms), soft-evicting connections from pool.
+2026-07-20T17:48:34.014Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:53:34.006Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T17:58:34.020Z  INFO 7140 --- [dashboard-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-07-20T18:00:43.478Z  WARN 7140 --- [dashboard-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@3b51a55d (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-07-20T18:00:58.110Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application DASHBOARD-SERVICE with eureka with status DOWN
+2026-07-20T18:00:58.111Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1784570458111, current=DOWN, previous=UP]
+2026-07-20T18:00:58.115Z  INFO 7140 --- [dashboard-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DASHBOARD-SERVICE/192.168.1.14:dashboard-service:0: registering service...
+2026-07-20T18:00:58.196Z  INFO 7140 --- [dashboard-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DASHBOARD-SERVICE/192.168.1.14:dashboard-service:0 - registration status: 204
+2026-07-20T18:00:58.214Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-20T18:00:58.277Z  INFO 7140 --- [dashboard-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-07-20T18:00:58.505Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-20T18:00:58.551Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-07-20T18:00:58.623Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-07-20T18:00:58.624Z  INFO 7140 --- [dashboard-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...

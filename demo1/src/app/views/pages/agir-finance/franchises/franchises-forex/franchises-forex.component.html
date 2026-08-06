@@ -1,0 +1,73 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Change & Devises Frontalières (Forex)</h4>
+    <p class="text-secondary">Pilotage centralisé des taux de conversion pour les agents aux frontières (hors zone CFA).</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Taux de Change Appliqués aux Agents</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Paire / Devise</th>
+                <th>Devise Locale</th>
+                <th>Taux Achat (par l'agent)</th>
+                <th>Taux Vente (par l'agent)</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let d of devises">
+                <td class="fw-bold">{{d.paire}}</td>
+                <td class="text-muted">{{d.nom}}</td>
+                <td class="text-success fw-bold">{{d.tauxAchat}}</td>
+                <td class="text-danger fw-bold">{{d.tauxVente}}</td>
+                <td>
+                  <span class="badge bg-success">{{d.statut}}</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary">Mettre à jour</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-warning mt-4 d-flex">
+          <i data-feather="alert-circle" class="icon-sm me-2 mt-1"></i>
+          <span class="fs-13px">L'écart entre le taux d'achat et le taux de vente (le spread) constitue la <strong>marge partagée</strong> entre AGIR Finance et l'agent frontalier.</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4 text-primary">Calculateur Rapide</h6>
+        
+        <div class="mb-3">
+          <label class="form-label">Montant en CFA (XOF)</label>
+          <input type="number" class="form-control" placeholder="10000">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Convertir en :</label>
+          <select class="form-select">
+            <option>Franc Guinéen (GNF)</option>
+            <option>Cedi Ghanéen (GHS)</option>
+            <option>Dollar Libérien (LRD)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100">Simuler la Conversion</button>
+      </div>
+    </div>
+  </div>
+</div>

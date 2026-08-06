@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Commissions & Performances</h4>
+    <p class="text-secondary">Rémunération des franchisés basée sur le volume et la qualité de crédit.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="dollar-sign"></i>
+      Payer les Commissions
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-7 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Paiements du mois (Top 3)</h6>
+        
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Agent</th>
+                <th>Comm. de Base (0.5%)</th>
+                <th>Bonus Qualité (+0.2%)</th>
+                <th>Total à Payer</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of agentsCommissions">
+                <td class="fw-bold">{{c.nom}}</td>
+                <td>{{c.base | number}} FCFA</td>
+                <td [class.text-success]="c.bonus > 0" [class.text-muted]="c.bonus === 0">{{c.bonus | number}} FCFA</td>
+                <td class="fw-bold text-primary">{{c.total | number}} FCFA</td>
+                <td>
+                  <span class="badge" [class.bg-success]="c.statut === 'Payé'" [class.bg-warning]="c.statut === 'En attente'">{{c.statut}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info mt-4 d-flex">
+          <i data-feather="info" class="icon-sm me-2 mt-1"></i>
+          <span class="fs-13px">Le <strong>Bonus Qualité</strong> (Performance Collective) est accordé si le taux de recouvrement des clients inscrits via cet agent dépasse 95%.</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body">
+        <h6 class="card-title mb-4 text-primary">Simulateur de Rémunération</h6>
+        <p class="text-muted mb-4 fs-13px">Estimez la commission d'un agent pour le mois prochain.</p>
+
+        <div class="mb-3">
+          <label class="form-label">Volume de Dépôts/Retraits traités (FCFA)</label>
+          <input type="number" class="form-control fw-bold" [(ngModel)]="volumeDernierMois" (change)="calculer()" (keyup)="calculer()">
+        </div>
+
+        <div class="p-3 bg-white border rounded">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Taux de base</span>
+            <span class="fw-bold">{{tauxDeBase}} %</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-success">Bonus "Bon Payeurs"</span>
+            <span class="fw-bold text-success">+ {{bonusRemboursement}} %</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-dark">Commission Totale Estimée</span>
+            <h5 class="mb-0 text-primary">{{commissionCalculee | number}} FCFA</h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

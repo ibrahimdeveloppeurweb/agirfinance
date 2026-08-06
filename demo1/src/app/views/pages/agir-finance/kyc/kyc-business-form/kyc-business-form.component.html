@@ -1,0 +1,111 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/kyc/dashboard">AGIR Finance</a></li>
+    <li class="breadcrumb-item"><a routerLink="/agir-finance/kyc/business">Entreprises (KYB)</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Nouveau dossier B2B</li>
+  </ol>
+</nav>
+
+<div class="row">
+  <div class="col-md-8 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Informations de l'Entreprise</h6>
+        <form>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Nom de l'Entreprise / Raison Sociale</label>
+                <input type="text" class="form-control" placeholder="Ex: Transports Ivoire SA">
+              </div>
+            </div><!-- Col -->
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Numéro RCCM</label>
+                <input type="text" class="form-control" placeholder="Ex: CI-ABJ-2020-B-1234">
+              </div>
+            </div><!-- Col -->
+          </div><!-- Row -->
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Numéro Compte Contribuable (NCC)</label>
+                <input type="text" class="form-control" placeholder="Numéro d'identification fiscale">
+              </div>
+            </div><!-- Col -->
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Secteur d'Activité</label>
+                <select class="form-select">
+                  <option selected disabled>Choisir un secteur</option>
+                  <option value="1">Transport & Logistique</option>
+                  <option value="2">Commerce & Distribution</option>
+                  <option value="3">Agro-industrie</option>
+                  <option value="4">Services</option>
+                </select>
+              </div>
+            </div><!-- Col -->
+          </div><!-- Row -->
+          
+          <hr class="my-4">
+          <h6 class="card-title mb-4">Représentant Légal (UBO)</h6>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Nom et Prénoms du Représentant</label>
+                <input type="text" class="form-control" placeholder="Nom complet">
+              </div>
+            </div><!-- Col -->
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <label class="form-label">Fonction (Titre)</label>
+                <input type="text" class="form-control" placeholder="Ex: Gérant, PDG">
+              </div>
+            </div><!-- Col -->
+          </div><!-- Row -->
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary me-2">Enregistrer le dossier KYB</button>
+            <button class="btn btn-secondary" routerLink="/agir-finance/kyc/business">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Pièces requises pour le KYB</h6>
+        <p class="text-muted fs-13px mb-4">Veuillez joindre les documents numérisés pour validation :</p>
+        
+        <div class="mb-3">
+          <label class="form-label fs-12px fw-bold">1. Extrait RCCM</label>
+          <input type="file" class="form-control" accept=".pdf,.jpg,.png">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fs-12px fw-bold">2. Attestation de Régularité Fiscale</label>
+          <input type="file" class="form-control" accept=".pdf,.jpg,.png">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fs-12px fw-bold">3. Statuts de l'entreprise</label>
+          <input type="file" class="form-control" accept=".pdf,.jpg,.png">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fs-12px fw-bold">4. Pièce d'Identité (Représentant)</label>
+          <input type="file" class="form-control" accept=".pdf,.jpg,.png">
+        </div>
+        
+        <div class="alert alert-warning mt-4 fs-12px" role="alert">
+          <i data-feather="info" class="icon-sm me-1"></i>
+          Les formats acceptés sont PDF, JPG et PNG. Taille max : 5Mo par fichier.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

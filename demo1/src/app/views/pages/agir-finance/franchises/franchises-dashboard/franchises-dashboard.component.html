@@ -1,0 +1,125 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Tableau de bord Agents Bancaires</h4>
+    <p class="text-secondary">Supervision du réseau de points de service (franchises).</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-primary border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Total Agents Agréés</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0">{{totalAgents}}</h3>
+        </div>
+        <p class="text-muted mt-2 fs-12px">+45 ce mois-ci</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-success border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Agents Actifs Aujourd'hui</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0 text-success">{{agentsActifs}}</h3>
+        </div>
+        <p class="text-muted mt-2 fs-12px">Ont effectué au moins 1 transaction</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-info border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Volume d'Opérations (Mois)</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0 text-info">{{volumeMensuel}} M</h3>
+        </div>
+        <p class="text-muted mt-2 fs-12px">Millions FCFA traités par le réseau</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm border-top border-warning border-3">
+      <div class="card-body">
+        <h6 class="card-title mb-2 fs-13px text-uppercase">Couverture Rurale</h6>
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 class="mb-0 text-warning">{{tauxCouvertureRurale}}%</h3>
+        </div>
+        <p class="text-muted mt-2 fs-12px">Objectif BCEAO: >30%</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Top 5 - Agents Performants</h6>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Localité</th>
+                <th>Volume (FCFA)</th>
+                <th>Commissions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Boutique Diallo</td><td>Abobo</td><td class="text-primary">12.5 M</td><td>62,500</td></tr>
+              <tr><td>Pharmacie Santé</td><td>Bouaké</td><td class="text-primary">9.8 M</td><td>49,000</td></tr>
+              <tr><td>Coop. Agricole</td><td>Korhogo</td><td class="text-primary">8.2 M</td><td>41,000</td></tr>
+              <tr><td>Station Total</td><td>Yopougon</td><td class="text-primary">7.5 M</td><td>37,500</td></tr>
+              <tr><td>Cyber Multiservices</td><td>Cocody</td><td class="text-primary">6.9 M</td><td>34,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-4">Alertes Liquidité (Trésorerie basse)</h6>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Solde E-Money</th>
+                <th>Statut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alimentation Gén.</td>
+                <td class="text-danger fw-bold">15,000 FCFA</td>
+                <td><span class="badge bg-danger">Critique</span></td>
+                <td><button class="btn btn-xs btn-outline-primary">Appro</button></td>
+              </tr>
+              <tr>
+                <td>Boutique Koffi</td>
+                <td class="text-warning fw-bold">85,000 FCFA</td>
+                <td><span class="badge bg-warning">Bas</span></td>
+                <td><button class="btn btn-xs btn-outline-primary">Appro</button></td>
+              </tr>
+              <tr>
+                <td>Orange Money Point</td>
+                <td class="text-warning fw-bold">92,000 FCFA</td>
+                <td><span class="badge bg-warning">Bas</span></td>
+                <td><button class="btn btn-xs btn-outline-primary">Appro</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

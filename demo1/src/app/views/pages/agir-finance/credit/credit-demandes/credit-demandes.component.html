@@ -1,0 +1,161 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Demandes de Crédit & Origination</h4>
+    <p class="text-secondary">Traitement des requêtes de financement basées sur le Scoring Comportemental.</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-outline-primary btn-icon-text mb-2 mb-md-0 me-2" (click)="toggleAdvancedFilters()">
+      <i class="btn-icon-prepend" data-feather="filter"></i>
+      {{ showAdvancedFilters ? 'Masquer Filtres' : 'Filtres Avancés' }}
+    </button>
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" routerLink="/agir-finance/credit/new">
+      <i class="btn-icon-prepend" data-feather="plus"></i>
+      Saisir une nouvelle demande
+    </button>
+  </div>
+</div>
+
+<!-- Filtres Avancés -->
+@if (showAdvancedFilters) {
+<div class="row mb-3">
+  <div class="col-md-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title mb-3">Filtres Avancés</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Recherche libre</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Rechercher Demandeur, Réf..." (keyup)="updateFilter($event)">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Produit</label>
+            <select class="form-select form-select-sm" [(ngModel)]="filterType" (change)="applyFilters()">
+              <option value="">Tous les produits</option>
+              <option value="Micro-crédit">Micro-crédit</option>
+              <option value="Crédit Groupe">Crédit Groupe (Tontine)</option>
+              <option value="Agricole">Agricole</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Score</label>
+            <select class="form-select form-select-sm" [(ngModel)]="filterScore" (change)="applyFilters()">
+              <option value="">Tous les scores</option>
+              <option value="A">A (Excellent)</option>
+              <option value="B">B (Bon)</option>
+              <option value="C">C (Moyen)</option>
+              <option value="D">D (Risque)</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fs-12px text-secondary mb-1">Recommandation IA</label>
+            <select class="form-select form-select-sm" [(ngModel)]="filterRecommandation" (change)="applyFilters()">
+              <option value="">Toutes</option>
+              <option value="Approbation Auto">Approbation Auto</option>
+              <option value="Revue Manuelle">Revue Manuelle</option>
+              <option value="Risque Élevé">Risque Élevé</option>
+            </select>
+          </div>
+          <div class="col-md-12 d-flex justify-content-end">
+            <button class="btn btn-sm btn-outline-secondary" (click)="resetFilters()">
+              <i data-feather="refresh-cw" class="icon-sm me-1"></i> Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<div class="row">
+  <div class="col-12 stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        
+        <ul class="nav nav-tabs mb-4">
+          <li class="nav-item">
+            <a class="nav-link active cursor-pointer" (click)="filterByStatus('')">Toutes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cursor-pointer text-warning fw-bold" (click)="filterByStatus('En attente')">En attente (Revue)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cursor-pointer text-success" (click)="filterByStatus('Approuvé')">Approuvées</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cursor-pointer text-danger" (click)="filterByStatus('Rejeté')">Rejetées</a>
+          </li>
+        </ul>
+
+        <div class="table-responsive">
+          <ngx-datatable
+            #table
+            class="bootstrap"
+            [rows]="rows"
+            [loadingIndicator]="loadingIndicator"
+            [columnMode]="ColumnMode.force"
+            [footerHeight]="50"
+            [limit]="10"
+            rowHeight="auto"
+          >
+            <ngx-datatable-column name="Réf. Demande" prop="id" [width]="100">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="text-muted">{{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+            
+            <ngx-datatable-column name="Client (Demandeur)" prop="client"></ngx-datatable-column>
+            
+            <ngx-datatable-column name="Produit" prop="type"></ngx-datatable-column>
+            
+            <ngx-datatable-column name="Montant Demandé" prop="montant">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <strong>{{ value }}</strong>
+              </ng-template>
+            </ngx-datatable-column>
+            
+            <ngx-datatable-column name="Durée" prop="duree" [width]="80"></ngx-datatable-column>
+
+            <ngx-datatable-column name="Score Global" prop="score" [width]="80">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge" 
+                  [class.bg-success]="value === 'A'" 
+                  [class.bg-info]="value === 'B'"
+                  [class.bg-warning]="value === 'C'"
+                  [class.bg-danger]="value === 'D'">
+                  {{ value }}
+                </span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column name="Recommandation IA" prop="aiDecision">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="fs-12px"><i data-feather="cpu" class="icon-xs me-1"></i> {{ value }}</span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column name="Statut" prop="status">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <span class="badge" 
+                  [class.bg-warning]="value === 'En attente'" 
+                  [class.bg-success]="value === 'Approuvé'"
+                  [class.bg-danger]="value === 'Rejeté'">
+                  {{ value }}
+                </span>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column name="Actions" [sortable]="false" [width]="120">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <button class="btn btn-sm btn-outline-primary" *ngIf="row.status === 'En attente'" [routerLink]="['/agir-finance/credit/analyse', row.id]">Analyser</button>
+                <button class="btn btn-sm btn-light border" *ngIf="row.status !== 'En attente'" [routerLink]="['/agir-finance/credit/analyse', row.id]">Consulter</button>
+              </ng-template>
+            </ngx-datatable-column>
+
+          </ngx-datatable>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

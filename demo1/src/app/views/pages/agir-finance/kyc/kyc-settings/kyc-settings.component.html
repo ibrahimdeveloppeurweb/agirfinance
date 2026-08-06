@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+  <div>
+    <h4 class="mb-3 mb-md-0">Paramètres KYC & Conformité</h4>
+    <p class="text-secondary">Configuration des règles d'approbation automatique et du calcul de risque (Scoring).</p>
+  </div>
+  <div class="d-flex align-items-center flex-wrap text-nowrap">
+    <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0">
+      <i class="btn-icon-prepend" data-feather="save"></i>
+      Sauvegarder
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Règles d'Approbation Automatique</h6>
+        <form class="mt-3">
+          <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" id="autoApproveTier1" checked>
+            <label class="form-check-label" for="autoApproveTier1">Approbation automatique Tier 1 (Allégé)</label>
+            <small class="d-block text-muted">Si activé, les comptes avec numéro de téléphone vérifié sont approuvés instantanément sans intervention humaine.</small>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" id="faceMatchThreshold" checked>
+            <label class="form-check-label" for="faceMatchThreshold">Validation Biométrique Stricte</label>
+            <small class="d-block text-muted">Rejette automatiquement les dossiers dont la correspondance Faciale (Selfie vs CNI) est inférieure au seuil.</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Seuil de correspondance Faciale (%)</label>
+            <input type="number" class="form-control" value="85">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 grid-margin stretch-card">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Paramètres AML (Sanctions)</h6>
+        <form class="mt-3">
+          <div class="mb-3">
+            <label class="form-label">Seuil de similarité de nom (Fuzzy Matching)</label>
+            <input type="range" class="form-range" min="50" max="100" value="85" id="similarityRange">
+            <div class="d-flex justify-content-between text-muted fs-12px">
+              <span>50% (Génère beaucoup d'alertes)</span>
+              <span>85%</span>
+              <span>100% (Correspondance exacte)</span>
+            </div>
+          </div>
+          
+          <div class="form-check form-switch mb-3 mt-4">
+            <input type="checkbox" class="form-check-input" id="blockPEP" checked>
+            <label class="form-check-label" for="blockPEP">Bloquer automatiquement les PEP</label>
+            <small class="d-block text-muted">Les Personnes Politiquement Exposées nécessiteront une validation manuelle d'un superviseur.</small>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input type="checkbox" class="form-check-input" id="scanDaily" checked>
+            <label class="form-check-label" for="scanDaily">Scan Quotidien du portefeuille</label>
+            <small class="d-block text-muted">Rescanner toute la base de données client chaque nuit contre les listes de sanctions mises à jour.</small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
